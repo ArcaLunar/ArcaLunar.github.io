@@ -202,9 +202,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -223,17 +226,17 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7b1845d">1. Motivation</a></li>
-<li><a href="#orgdae8f04">2. Proximal Policy Optimization</a>
+<li><a href="#org39896ed">1. Motivation</a></li>
+<li><a href="#orgbef2494">2. Proximal Policy Optimization</a>
 <ul>
-<li><a href="#orge7f1f4c">2.1. Generalized Advantage Estimation</a></li>
+<li><a href="#org65ec56e">2.1. Generalized Advantage Estimation</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org7b1845d" class="outline-2">
-<h2 id="org7b1845d"><span class="section-number-2">1.</span> Motivation</h2>
+<div id="outline-container-org39896ed" class="outline-2">
+<h2 id="org39896ed"><span class="section-number-2">1.</span> Motivation</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 In traditional RL, we have state \(s_{t}\), action \(a_{t}\), reward \(r_{t}\) and policy \(\pi_{\theta}(a|s)\). We want to maximize the expected cumulative reward:
@@ -268,8 +271,8 @@ This comes the challenge: <span class="underline">a single gradient update could
 </p>
 </div>
 </div>
-<div id="outline-container-orgdae8f04" class="outline-2">
-<h2 id="orgdae8f04"><span class="section-number-2">2.</span> Proximal Policy Optimization</h2>
+<div id="outline-container-orgbef2494" class="outline-2">
+<h2 id="orgbef2494"><span class="section-number-2">2.</span> Proximal Policy Optimization</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Let&rsquo;s apply the <b>importance sampling</b> trick<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup>. Define importance weight
@@ -294,11 +297,11 @@ L^{\text{CLIP}}(\theta) = \mathbb{E}_{t}\left[ \min \left( w_{t}(\theta)\hat{A}_
 \end{equation}
 
 <p>
-The key part is the clipping \([1-\epsilon, 1+\epsilon])\). Given \(\hat{A}_{t}\) could be both positive and negative, this clipping constrains \(\hat{A}_{t}\) at a region.
+The key part is the clipping \([1-\epsilon, 1+\epsilon])\). Given \(\hat{A}_{t}\) could be both positive and negative, this clipping constrains \(\hat{A}_{t}\) within a narrow region.
 </p>
 </div>
-<div id="outline-container-orge7f1f4c" class="outline-3">
-<h3 id="orge7f1f4c"><span class="section-number-3">2.1.</span> Generalized Advantage Estimation</h3>
+<div id="outline-container-org65ec56e" class="outline-3">
+<h3 id="org65ec56e"><span class="section-number-3">2.1.</span> Generalized Advantage Estimation</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Monte-Carlo style estimation of advantage is

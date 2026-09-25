@@ -200,9 +200,12 @@
 <link rel="stylesheet" type="text/css" href="../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../.assets/favicon.png"/>
 <script src="../../../.assets/foldable-lists.js"></script>
 <script src="../../../.assets/home.js"></script>
 <script src="../../../.assets/article.js"></script>
@@ -217,16 +220,16 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org28fa823">1. Point</a></li>
-<li><a href="#org307e09a">2. Motion</a>
+<li><a href="#org5e4231a">1. Point</a></li>
+<li><a href="#org553e8ac">2. Motion</a>
 <ul>
-<li><a href="#org8788887">2.1. Motion by Characters</a></li>
-<li><a href="#org806a57e">2.2. Motion by Words</a></li>
-<li><a href="#org24655a5">2.3. Motion to an End of the Buffer</a></li>
-<li><a href="#org63cb1f4">2.4. Motion by Text Lines</a></li>
-<li><a href="#org60b7fe3">2.5. Motion by Screen Lines</a></li>
-<li><a href="#orgac43d6b">2.6. Motion over Balanced Expressions</a></li>
-<li><a href="#org4d75bd9">2.7. Skipping Characters</a></li>
+<li><a href="#orgaef3234">2.1. Motion by Characters</a></li>
+<li><a href="#orgfd53bdf">2.2. Motion by Words</a></li>
+<li><a href="#orgc1d7046">2.3. Motion to an End of the Buffer</a></li>
+<li><a href="#org48543ce">2.4. Motion by Text Lines</a></li>
+<li><a href="#orga2de40a">2.5. Motion by Screen Lines</a></li>
+<li><a href="#org4198ed9">2.6. Motion over Balanced Expressions</a></li>
+<li><a href="#org918ea41">2.7. Skipping Characters</a></li>
 </ul>
 </li>
 </ul>
@@ -235,8 +238,8 @@
 <p>
 A <i>position</i> is the index <span class="underline">between 2 characters or before the 1st character</span> in the text of a buffer. It starts from 1 (which is before the 1st characer). Positions can also be represented by <i>markers</i>, special objects that relocate automatically when text is inserted or deleted.
 </p>
-<div id="outline-container-org28fa823" class="outline-2">
-<h2 id="org28fa823"><span class="section-number-2">1.</span> Point</h2>
+<div id="outline-container-org5e4231a" class="outline-2">
+<h2 id="org5e4231a"><span class="section-number-2">1.</span> Point</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Commands move point through texts to allow editing and insertion at different places.
@@ -263,15 +266,15 @@ Each window also have a value of point, which is independent of the value of poi
 </dl>
 </div>
 </div>
-<div id="outline-container-org307e09a" class="outline-2">
-<h2 id="org307e09a"><span class="section-number-2">2.</span> Motion</h2>
+<div id="outline-container-org553e8ac" class="outline-2">
+<h2 id="org553e8ac"><span class="section-number-2">2.</span> Motion</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Motion functions change the value of point.
 </p>
 </div>
-<div id="outline-container-org8788887" class="outline-3">
-<h3 id="org8788887"><span class="section-number-3">2.1.</span> Motion by Characters</h3>
+<div id="outline-container-orgaef3234" class="outline-3">
+<h3 id="orgaef3234"><span class="section-number-3">2.1.</span> Motion by Characters</h3>
 <div class="outline-text-3" id="text-2-1">
 <dl class="org-dl">
 <dt><code>goto-char POSITION</code></dt><dd><p>
@@ -302,8 +305,8 @@ In an <span class="underline">interactive</span> call, <code>COUNT</code> is the
 </dl>
 </div>
 </div>
-<div id="outline-container-org806a57e" class="outline-3">
-<h3 id="org806a57e"><span class="section-number-3">2.2.</span> Motion by Words</h3>
+<div id="outline-container-orgfd53bdf" class="outline-3">
+<h3 id="orgfd53bdf"><span class="section-number-3">2.2.</span> Motion by Words</h3>
 <div class="outline-text-3" id="text-2-2">
 <dl class="org-dl">
 <dt><code>forward-word &amp;optional COUNT</code></dt><dd></dd>
@@ -322,24 +325,24 @@ In an <span class="underline">interactive</span> call, <code>COUNT</code> is the
 </dl>
 </div>
 </div>
-<div id="outline-container-org24655a5" class="outline-3">
-<h3 id="org24655a5"><span class="section-number-3">2.3.</span> Motion to an End of the Buffer</h3>
+<div id="outline-container-orgc1d7046" class="outline-3">
+<h3 id="orgc1d7046"><span class="section-number-3">2.3.</span> Motion to an End of the Buffer</h3>
 </div>
 
-<div id="outline-container-org63cb1f4" class="outline-3">
-<h3 id="org63cb1f4"><span class="section-number-3">2.4.</span> Motion by Text Lines</h3>
+<div id="outline-container-org48543ce" class="outline-3">
+<h3 id="org48543ce"><span class="section-number-3">2.4.</span> Motion by Text Lines</h3>
 </div>
 
-<div id="outline-container-org60b7fe3" class="outline-3">
-<h3 id="org60b7fe3"><span class="section-number-3">2.5.</span> Motion by Screen Lines</h3>
+<div id="outline-container-orga2de40a" class="outline-3">
+<h3 id="orga2de40a"><span class="section-number-3">2.5.</span> Motion by Screen Lines</h3>
 </div>
 
-<div id="outline-container-orgac43d6b" class="outline-3">
-<h3 id="orgac43d6b"><span class="section-number-3">2.6.</span> Motion over Balanced Expressions</h3>
+<div id="outline-container-org4198ed9" class="outline-3">
+<h3 id="org4198ed9"><span class="section-number-3">2.6.</span> Motion over Balanced Expressions</h3>
 </div>
 
-<div id="outline-container-org4d75bd9" class="outline-3">
-<h3 id="org4d75bd9"><span class="section-number-3">2.7.</span> Skipping Characters</h3>
+<div id="outline-container-org918ea41" class="outline-3">
+<h3 id="org918ea41"><span class="section-number-3">2.7.</span> Skipping Characters</h3>
 </div>
 </div>
 </div>

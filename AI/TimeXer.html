@@ -200,9 +200,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -220,31 +223,31 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org5989f71">1. Problem Settings</a></li>
-<li><a href="#orgfe6e5a8">2. TimeXer Solution</a>
+<li><a href="#org63c5f34">1. Problem Settings</a></li>
+<li><a href="#orgab4da4b">2. TimeXer Solution</a>
 <ul>
-<li><a href="#org1ec670a">2.1. Endogenous Embedding</a></li>
-<li><a href="#org03d7cb5">2.2. Exogenous Embedding</a></li>
-<li><a href="#orge834b86">2.3. Inter- and Intra-Attention</a>
+<li><a href="#org1ea9f74">2.1. Endogenous Embedding</a></li>
+<li><a href="#org76963e0">2.2. Exogenous Embedding</a></li>
+<li><a href="#org42ecdf6">2.3. Inter- and Intra-Attention</a>
 <ul>
-<li><a href="#org6139a8b">2.3.1. Endogenous Self-Attention</a></li>
-<li><a href="#org3377e10">2.3.2. Exogenous-Endogenous Cross-Attention</a></li>
+<li><a href="#org0fbab68">2.3.1. Endogenous Self-Attention</a></li>
+<li><a href="#org17232fc">2.3.2. Exogenous-Endogenous Cross-Attention</a></li>
 </ul>
 </li>
-<li><a href="#orge601007">2.4. Forecasting Loss</a></li>
-<li><a href="#orga83144a">2.5. Parallel Multivariate Forecasting</a></li>
+<li><a href="#org972b02a">2.4. Forecasting Loss</a></li>
+<li><a href="#org03893e7">2.5. Parallel Multivariate Forecasting</a></li>
 </ul>
 </li>
-<li><a href="#orgfeafd33">3. Experiments</a>
+<li><a href="#org8900e4e">3. Experiments</a>
 <ul>
-<li><a href="#orgce64776">3.1. Alternative Embedding Approach</a></li>
+<li><a href="#org67b00d4">3.1. Alternative Embedding Approach</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org5989f71" class="outline-2">
-<h2 id="org5989f71"><span class="section-number-2">1.</span> Problem Settings</h2>
+<div id="outline-container-org63c5f34" class="outline-2">
+<h2 id="org63c5f34"><span class="section-number-2">1.</span> Problem Settings</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Suppose endogenous time series \( \mathbf{x}_{1:T} = \set{\mathbf{x}_{1}, \mathbf{x}_{2},\dots,\mathbf{x}_{T}} \) where \( \mathbf{x}_{i} \) denotes the value at \(i\)-th time point and \(T\) is the <i>look back window length</i> of the endogenous variable.
@@ -265,15 +268,15 @@ The goal of a <b>forecasting</b> model \(\mathcal{F}_{\theta}\) is to predict th
 </p>
 </div>
 </div>
-<div id="outline-container-orgfe6e5a8" class="outline-2">
-<h2 id="orgfe6e5a8"><span class="section-number-2">2.</span> TimeXer Solution</h2>
+<div id="outline-container-orgab4da4b" class="outline-2">
+<h2 id="orgab4da4b"><span class="section-number-2">2.</span> TimeXer Solution</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 TimeXer utilizes Transformers and uses self-attention and cross-attention to capture temporal-wise and variate-wise dependencies.
 </p>
 </div>
-<div id="outline-container-org1ec670a" class="outline-3">
-<h3 id="org1ec670a"><span class="section-number-3">2.1.</span> Endogenous Embedding</h3>
+<div id="outline-container-org1ea9f74" class="outline-3">
+<h3 id="org1ea9f74"><span class="section-number-3">2.1.</span> Endogenous Embedding</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 TimeXer uses <b>non-overlapping patch-wise</b> representation.
@@ -296,11 +299,11 @@ Suppose \(P\) is patch length and \(N = \lfloor \frac{T}{P} \rfloor\) number of 
 </p>
 </div>
 </div>
-<div id="outline-container-org03d7cb5" class="outline-3">
-<h3 id="org03d7cb5"><span class="section-number-3">2.2.</span> Exogenous Embedding</h3>
+<div id="outline-container-org76963e0" class="outline-3">
+<h3 id="org76963e0"><span class="section-number-3">2.2.</span> Exogenous Embedding</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
-Interaction of different variables can be captured more naturally by variate-level representations, which are adaptive to common issues, <a href="#orgce64776">see Alternative Embedding Approach</a>.
+Interaction of different variables can be captured more naturally by variate-level representations, which are adaptive to common issues, <a href="#org67b00d4">see Alternative Embedding Approach</a>.
 </p>
 
 <p>
@@ -314,15 +317,15 @@ Here, \(\mathrm{VariateEmbed}:\mathbb{R}^{T_{ex}} \mapsto \mathbb{R}^{D}\) is a 
 </p>
 </div>
 </div>
-<div id="outline-container-orge834b86" class="outline-3">
-<h3 id="orge834b86"><span class="section-number-3">2.3.</span> Inter- and Intra-Attention</h3>
+<div id="outline-container-org42ecdf6" class="outline-3">
+<h3 id="org42ecdf6"><span class="section-number-3">2.3.</span> Inter- and Intra-Attention</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 TimeXer developed distinct attention mechanism for learning endogenous and exogenous relationships.
 </p>
 </div>
-<div id="outline-container-org6139a8b" class="outline-4">
-<h4 id="org6139a8b"><span class="section-number-4">2.3.1.</span> Endogenous Self-Attention</h4>
+<div id="outline-container-org0fbab68" class="outline-4">
+<h4 id="org0fbab68"><span class="section-number-4">2.3.1.</span> Endogenous Self-Attention</h4>
 <div class="outline-text-4" id="text-2-3-1">
 <p>
 TimeXer learns the relationships between endogenous variables through 3 approaches:
@@ -349,8 +352,8 @@ Here, \(\ell\in\set{0,\cdots, L-1}\) denotes the \(\ell\)-th TimeXer block and \
 </p>
 </div>
 </div>
-<div id="outline-container-org3377e10" class="outline-4">
-<h4 id="org3377e10"><span class="section-number-4">2.3.2.</span> Exogenous-Endogenous Cross-Attention</h4>
+<div id="outline-container-org17232fc" class="outline-4">
+<h4 id="org17232fc"><span class="section-number-4">2.3.2.</span> Exogenous-Endogenous Cross-Attention</h4>
 <div class="outline-text-4" id="text-2-3-2">
 <p>
 Cross-attention is popular in multi-modal learning to capture token-wise dependencies between different modailties.
@@ -361,7 +364,7 @@ Cross-attention layers in TimeXer uses <span class="underline">endogenous global
 </p>
 
 \begin{equation}
-\label{org632c293}
+\label{orge65b83c}
 \widehat{\mathbf{G}}_{en, upd}^{\ell} = \mathrm{LayerNorm}(\widehat{\mathbf{G}}_{en}^{\ell} + \mathrm{CrossAttn}(\widehat{\mathbf{G}}_{en}^{\ell}, \mathbf{V}_{ex}))
 \end{equation}
 
@@ -370,7 +373,7 @@ Then, we&rsquo;ll transform all temporal tokens \(\mathbf{P}_{en}^{\ell}\) and l
 </p>
 
 \begin{equation}
-\label{org7d398ab}
+\label{orgb77c28b}
 \begin{split}
 \mathbf{P}^{\ell+1}_{en} &= \mathrm{FFN}(\widehat{\mathbf{P}}^{\ell}_{en}) \\
 \mathbf{G}_{en}^{\ell+1} &= \mathrm{FFN}(\widehat{\mathbf{G}}^{\ell}_{en})
@@ -383,8 +386,8 @@ We write the above Transformer block [BROKEN LINK: eqref:crossattn] and [BROKEN 
 </div>
 </div>
 </div>
-<div id="outline-container-orge601007" class="outline-3">
-<h3 id="orge601007"><span class="section-number-3">2.4.</span> Forecasting Loss</h3>
+<div id="outline-container-org972b02a" class="outline-3">
+<h3 id="org972b02a"><span class="section-number-3">2.4.</span> Forecasting Loss</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 Since exogenous variables are not required to be predicted, TimeXer directly applies a <b>linear projector</b> on the output endogenous embedding of last layer \( [\mathbf{P}_{en}^{L}, \mathbf{G}_{en}^{L}] \). The loss is measured by <span class="underline">L2 squared loss</span> between prediction and ground truth.
@@ -397,8 +400,8 @@ Since exogenous variables are not required to be predicted, TimeXer directly app
 </p>
 </div>
 </div>
-<div id="outline-container-orga83144a" class="outline-3">
-<h3 id="orga83144a"><span class="section-number-3">2.5.</span> Parallel Multivariate Forecasting</h3>
+<div id="outline-container-org03893e7" class="outline-3">
+<h3 id="org03893e7"><span class="section-number-3">2.5.</span> Parallel Multivariate Forecasting</h3>
 <div class="outline-text-3" id="text-2-5">
 <p>
 Multivariate forecasting can be viewed as predicting each variable, with all other variables treated as exogenous variables. So we can assume the <i>independence</i>, and apply TimeXer multiple times for multivariate prediction.
@@ -406,12 +409,12 @@ Multivariate forecasting can be viewed as predicting each variable, with all oth
 </div>
 </div>
 </div>
-<div id="outline-container-orgfeafd33" class="outline-2">
-<h2 id="orgfeafd33"><span class="section-number-2">3.</span> Experiments</h2>
+<div id="outline-container-org8900e4e" class="outline-2">
+<h2 id="org8900e4e"><span class="section-number-2">3.</span> Experiments</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-orgce64776" class="outline-3">
-<h3 id="orgce64776"><span class="section-number-3">3.1.</span> Alternative Embedding Approach</h3>
+<div id="outline-container-org67b00d4" class="outline-3">
+<h3 id="org67b00d4"><span class="section-number-3">3.1.</span> Alternative Embedding Approach</h3>
 </div>
 </div>
 </div>

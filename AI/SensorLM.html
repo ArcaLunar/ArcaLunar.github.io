@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -222,15 +225,15 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgdf9978f">1. Challenges</a></li>
-<li><a href="#org32b9884">2. Solution</a>
+<li><a href="#orgaa2a5ab">1. Challenges</a></li>
+<li><a href="#org7fb3b37">2. Solution</a>
 <ul>
-<li><a href="#orge108793">2.1. Dataset Construction</a></li>
-<li><a href="#org640ff62">2.2. Hierarchical Sensor Caption Generation</a></li>
-<li><a href="#org4740446">2.3. SensorLM</a>
+<li><a href="#orga4506fa">2.1. Dataset Construction</a></li>
+<li><a href="#org5425703">2.2. Hierarchical Sensor Caption Generation</a></li>
+<li><a href="#org9c94d63">2.3. SensorLM</a>
 <ul>
-<li><a href="#org69f8db8">2.3.1. Model Architecture</a></li>
-<li><a href="#orgd70275d">2.3.2. Pretraining Objective</a></li>
+<li><a href="#orgbfdb452">2.3.1. Model Architecture</a></li>
+<li><a href="#org7f056d8">2.3.2. Pretraining Objective</a></li>
 </ul>
 </li>
 </ul>
@@ -238,8 +241,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdf9978f" class="outline-2">
-<h2 id="orgdf9978f"><span class="section-number-2">1.</span> Challenges</h2>
+<div id="outline-container-orgaa2a5ab" class="outline-2">
+<h2 id="orgaa2a5ab"><span class="section-number-2">1.</span> Challenges</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li>LLMs are unable to handle <i>high-dimensional, continuous, and temporal extensive</i> sensor data, which can easily exceed context length.</li>
@@ -257,20 +260,20 @@ Thus, this work contributes to
 </ol>
 </div>
 </div>
-<div id="outline-container-org32b9884" class="outline-2">
-<h2 id="org32b9884"><span class="section-number-2">2.</span> Solution</h2>
+<div id="outline-container-org7fb3b37" class="outline-2">
+<h2 id="org7fb3b37"><span class="section-number-2">2.</span> Solution</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-orge108793" class="outline-3">
-<h3 id="orge108793"><span class="section-number-3">2.1.</span> Dataset Construction</h3>
+<div id="outline-container-orga4506fa" class="outline-3">
+<h3 id="orga4506fa"><span class="section-number-3">2.1.</span> Dataset Construction</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Data are collected from wrist-worn wearable sensor data, raw data include time series signals.
 </p>
 </div>
 </div>
-<div id="outline-container-org640ff62" class="outline-3">
-<h3 id="org640ff62"><span class="section-number-3">2.2.</span> Hierarchical Sensor Caption Generation</h3>
+<div id="outline-container-org5425703" class="outline-3">
+<h3 id="org5425703"><span class="section-number-3">2.2.</span> Hierarchical Sensor Caption Generation</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 Captions are generated at 3 distinct levels:
@@ -295,23 +298,23 @@ Captions are generated at 3 distinct levels:
 </ul>
 </div>
 </div>
-<div id="outline-container-org4740446" class="outline-3">
-<h3 id="org4740446"><span class="section-number-3">2.3.</span> SensorLM</h3>
+<div id="outline-container-org9c94d63" class="outline-3">
+<h3 id="org9c94d63"><span class="section-number-3">2.3.</span> SensorLM</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 SensorLM uses a <i>sensor encoder</i> (ViT), text encoder and multimodal text decoder.
 </p>
 </div>
-<div id="outline-container-org69f8db8" class="outline-4">
-<h4 id="org69f8db8"><span class="section-number-4">2.3.1.</span> Model Architecture</h4>
+<div id="outline-container-orgbfdb452" class="outline-4">
+<h4 id="orgbfdb452"><span class="section-number-4">2.3.1.</span> Model Architecture</h4>
 <div class="outline-text-4" id="text-2-3-1">
 <p>
 The sensor encoder adaopts a ViT that <span class="underline">segment the sequence into patches, apply linear embeddings and process them through Transformer blocks</span> to local and long-range temporal dependencies. The text encoder is similar that encode text into unimodal representations. The multimodal text decoder is a casaully masked transformer that integrates both sensor embeddings (via cross-attention) and text features.
 </p>
 </div>
 </div>
-<div id="outline-container-orgd70275d" class="outline-4">
-<h4 id="orgd70275d"><span class="section-number-4">2.3.2.</span> Pretraining Objective</h4>
+<div id="outline-container-org7f056d8" class="outline-4">
+<h4 id="org7f056d8"><span class="section-number-4">2.3.2.</span> Pretraining Objective</h4>
 <div class="outline-text-4" id="text-2-3-2">
 <p>
 SensorLM combines both <i>contrastive</i> (as in CLIP) and <i>generative</i> (as in Cap) objectives. Given a batch of \( N \) sensor-language pairs \( \{ (x_{n}, y_{n}) \}_{n\in[N]} \), the <i>contrastive loss</i> \( \mathcal{L}_{con} \) is applied to <span class="underline">normalized unimodal text embeddings \( v_{i} \) from the text encoder</span> and <span class="underline">sensor embeddings \( s_{i} \) from the sensor encoder</span> via a <b>symmetric cross-modal objective</b>

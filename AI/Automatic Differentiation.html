@@ -200,9 +200,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -220,12 +223,12 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgcdbcb65">1. AutoGrad</a></li>
+<li><a href="#orgae36f04">1. AutoGrad</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcdbcb65" class="outline-2">
-<h2 id="orgcdbcb65"><span class="section-number-2">1.</span> AutoGrad</h2>
+<div id="outline-container-orgae36f04" class="outline-2">
+<h2 id="orgae36f04"><span class="section-number-2">1.</span> AutoGrad</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 AutoGrad is a method that can automatically compute the gradient/derivative of a program or function. It&rsquo;s principle is that <b>all numerical computation can be decomposed to basic operations</b> such that these operations can be easily composed to compute the gradient with <b>chain rule</b>.
@@ -245,7 +248,7 @@ f(x,w,b) = \frac{1}{\exp(-(wx+b)) + 1}
 The computation of \(f\) can be decomposed to basic ops and construct a <b>computation graph</b>.
 </p>
 
-<pre class="example" id="org09e23a4">
+<pre class="example" id="org08ce507">
 x --&gt; (*) --&gt; (+) --&gt; (*) --&gt; (exp) --&gt; (+) --&gt; (/) --&gt; f(x,w,b)
        ↑       ↑       ↑                 ↑       ↑
        w       b       -1                1       1

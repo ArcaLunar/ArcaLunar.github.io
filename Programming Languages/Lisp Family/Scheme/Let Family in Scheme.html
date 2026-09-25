@@ -202,9 +202,12 @@
 <link rel="stylesheet" type="text/css" href="../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../.assets/favicon.png"/>
 <script src="../../../.assets/foldable-lists.js"></script>
 <script src="../../../.assets/home.js"></script>
 <script src="../../../.assets/article.js"></script>
@@ -220,23 +223,23 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgec4b6c9">1. <code>let</code>: Parallel Binding</a></li>
-<li><a href="#org820da58">2. <code>let*</code>: Sequential Binding</a></li>
-<li><a href="#org54a3d05">3. <code>letrec</code></a></li>
-<li><a href="#org7cafab1">4. Named <code>let</code></a></li>
+<li><a href="#orgf6c5940">1. <code>let</code>: Parallel Binding</a></li>
+<li><a href="#orgd2f0492">2. <code>let*</code>: Sequential Binding</a></li>
+<li><a href="#org6392ccb">3. <code>letrec</code></a></li>
+<li><a href="#org8149f3d">4. Named <code>let</code></a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgec4b6c9" class="outline-2">
-<h2 id="orgec4b6c9"><span class="section-number-2">1.</span> <code>let</code>: Parallel Binding</h2>
+<div id="outline-container-orgf6c5940" class="outline-2">
+<h2 id="orgf6c5940"><span class="section-number-2">1.</span> <code>let</code>: Parallel Binding</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The bindings are <b>parallel</b>, i.e., latter bindings cannot use other bindings.
 </p>
 </div>
 </div>
-<div id="outline-container-org820da58" class="outline-2">
-<h2 id="org820da58"><span class="section-number-2">2.</span> <code>let*</code>: Sequential Binding</h2>
+<div id="outline-container-orgd2f0492" class="outline-2">
+<h2 id="orgd2f0492"><span class="section-number-2">2.</span> <code>let*</code>: Sequential Binding</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Latter bindings can use priorly defined bindings.
@@ -249,12 +252,12 @@ Latter bindings can use priorly defined bindings.
 </div>
 </div>
 </div>
-<div id="outline-container-org54a3d05" class="outline-2">
-<h2 id="org54a3d05"><span class="section-number-2">3.</span> <code>letrec</code></h2>
+<div id="outline-container-org6392ccb" class="outline-2">
+<h2 id="org6392ccb"><span class="section-number-2">3.</span> <code>letrec</code></h2>
 </div>
 
-<div id="outline-container-org7cafab1" class="outline-2">
-<h2 id="org7cafab1"><span class="section-number-2">4.</span> Named <code>let</code></h2>
+<div id="outline-container-org8149f3d" class="outline-2">
+<h2 id="org8149f3d"><span class="section-number-2">4.</span> Named <code>let</code></h2>
 <div class="outline-text-2" id="text-4">
 <p>
 I think it&rsquo;s easier to think of it as &ldquo;we define a function using <code>let</code>&rdquo;. And we can call this function in the body.

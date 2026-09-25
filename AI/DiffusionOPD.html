@@ -202,9 +202,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -223,21 +226,21 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org6023e49">1. A Simple Review of OPD for LLM</a>
+<li><a href="#org75cdd91">1. A Simple Review of OPD for LLM</a>
 <ul>
-<li><a href="#orgc925bdd">1.1. Why OPD</a></li>
+<li><a href="#org4131c03">1.1. Why OPD</a></li>
 </ul>
 </li>
-<li><a href="#orga0a6397">2. DiffusionOPD</a>
+<li><a href="#orgdf13b1c">2. DiffusionOPD</a>
 <ul>
-<li><a href="#org2127166">2.1. Unification of ODE and SDE</a></li>
+<li><a href="#orgef9c945">2.1. Unification of ODE and SDE</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org6023e49" class="outline-2">
-<h2 id="org6023e49"><span class="section-number-2">1.</span> A Simple Review of OPD for LLM</h2>
+<div id="outline-container-org75cdd91" class="outline-2">
+<h2 id="org75cdd91"><span class="section-number-2">1.</span> A Simple Review of OPD for LLM</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Let&rsquo;s just have a quick review on OPD for LLM. In LLM, the student model uses its own policy \(\pi_{\theta}\) to sample a full sequence \(x_{1:T}\). Then, for all student&rsquo;s prefixes \(x_{\lt t}\), we try to align student&rsquo;s distribution \(\pi_{\theta}(\cdot | x_{\lt t})\) and teacher&rsquo;s distribution \(\pi^{\ast}(\cdot | x_{\lt t})\). The point here is that, <span class="underline">teacher&rsquo;s distribution means that teacher computes the distribution of next token based on student&rsquo;s prefix sequence</span> (hence &ldquo;on-policy&rdquo;).
@@ -253,8 +256,8 @@ The loss objective is the sum of KL divergence at every step.
 \]
 </p>
 </div>
-<div id="outline-container-orgc925bdd" class="outline-3">
-<h3 id="orgc925bdd"><span class="section-number-3">1.1.</span> Why OPD</h3>
+<div id="outline-container-org4131c03" class="outline-3">
+<h3 id="org4131c03"><span class="section-number-3">1.1.</span> Why OPD</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Traditional RL faces two challenges:
@@ -267,8 +270,8 @@ Traditional RL faces two challenges:
 </div>
 </div>
 </div>
-<div id="outline-container-orga0a6397" class="outline-2">
-<h2 id="orga0a6397"><span class="section-number-2">2.</span> DiffusionOPD</h2>
+<div id="outline-container-orgdf13b1c" class="outline-2">
+<h2 id="orgdf13b1c"><span class="section-number-2">2.</span> DiffusionOPD</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 In Diffusion, each transition is actually a <b>Gaussian kernel</b>. So in the above loss formula, \(\pi^{\ast}\) is indeed a Gaussian.
@@ -294,8 +297,8 @@ Since in diffusion, the covariance matrix is often \(\sigma^{2} I\), the KL dive
 \]
 </p>
 </div>
-<div id="outline-container-org2127166" class="outline-3">
-<h3 id="org2127166"><span class="section-number-3">2.1.</span> Unification of ODE and SDE</h3>
+<div id="outline-container-orgef9c945" class="outline-3">
+<h3 id="orgef9c945"><span class="section-number-3">2.1.</span> Unification of ODE and SDE</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 For SDE, we can just match their mean (as above); for ODEs like flow matching, we can match their predicted velocity vector, therefore, the overall unified loss is

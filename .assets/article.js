@@ -1,7 +1,8 @@
 /* Article-page enhancements: the meta-description blurb under the title,
  * collapsible math callouts/admonitions/code blocks, code syntax
- * highlighting, and the footnote sidenote/card system. See callouts.css,
- * code.css and footnotes.css for the matching styles. */
+ * highlighting, the footnote sidenote/card system, and line-anchored
+ * code-walkthrough annotations (linenotes). See callouts.css, code.css,
+ * footnotes.css and linenotes.css for the matching styles. */
 document.addEventListener('DOMContentLoaded', function () {
   enhanceArticleDescription();
 
@@ -372,6 +373,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   enhanceCodeBlocks();
+  enhanceLinenotes();
 
   function enhanceCodeBlocks() {
     var codeBlocks = Array.prototype.slice.call(
@@ -534,6 +536,90 @@ document.addEventListener('DOMContentLoaded', function () {
           detail.pre.dataset.highlightState = 'unavailable';
         });
       });
+  }
+
+  // Vertically aligns each .org-linenote in a .org-linenotes-layer with the
+  // source line(s) it annotates. Code is monospace and never wraps
+  // (.org-src-container > pre has overflow:auto, not wrap), so a line's
+  // offset from the top of its <pre> is just paddingTop + (line-1) *
+  // lineHeight — this holds regardless of whether syntax highlighting (see
+  // enhanceCodeBlocks above) has run yet, since highlighting only recolors
+  // text inside <pre>, it never changes line layout.
+  function enhanceLinenotes() {
+    var groups = Array.prototype.slice
+      .call(document.querySelectorAll('.org-linenotes'))
+      .map(function (wrapper) {
+        // enhanceCodeBlocks (which has already run by this point) moves pre
+        // into a nested .org-code-content-inner wrapper for the
+        // collapse/expand animation, so it's no longer a direct child of
+        // .org-src-container.
+        var pre = wrapper.querySelector('.org-src-container pre.src');
+        var layer = wrapper.querySelector('.org-linenotes-layer');
+        var notes = Array.prototype.slice
+          .call(layer ? layer.querySelectorAll('.org-linenote') : [])
+          .map(function (el) {
+            return { el: el, line: parseInt(el.dataset.lineStart, 10) };
+          })
+          .sort(function (a, b) { return a.line - b.line; });
+        return { wrapper: wrapper, pre: pre, layer: layer, notes: notes };
+      })
+      .filter(function (g) { return g.pre && g.layer && g.notes.length; });
+
+    if (!groups.length) return;
+
+    var narrowViewport = window.matchMedia('(max-width: 600px)');
+    var layoutFrame = null;
+
+    function requestLayout() {
+      if (layoutFrame !== null) cancelAnimationFrame(layoutFrame);
+      layoutFrame = requestAnimationFrame(function () {
+        layoutFrame = null;
+        if (!narrowViewport.matches) groups.forEach(layoutGroup);
+      });
+    }
+
+    function layoutGroup(group) {
+      var wrapperRect = group.wrapper.getBoundingClientRect();
+      var preRect = group.pre.getBoundingClientRect();
+      var style = getComputedStyle(group.pre);
+      var paddingTop = parseFloat(style.paddingTop) || 0;
+      // code.css always sets an explicit numeric line-height on
+      // .org-src-container (inherited by pre), so this reliably resolves
+      // to a used px value; the fallback only guards a future style change.
+      var lineHeight = parseFloat(style.lineHeight) || preRect.height;
+      var baseTop = preRect.top - wrapperRect.top + paddingTop;
+
+      var items = group.notes.map(function (note) {
+        return { desiredTop: baseTop + (note.line - 1) * lineHeight, el: note.el };
+      });
+      var bottom = stackAnnotations(items, 10);
+      group.layer.style.setProperty(
+        '--org-linenotes-overflow',
+        Math.ceil(Math.max(0, bottom - preRect.height - paddingTop)) + 'px'
+      );
+    }
+
+    function applyLayoutMode() {
+      groups.forEach(function (g) {
+        g.wrapper.dataset.linenotesLayout = narrowViewport.matches ? 'stacked' : 'columns';
+      });
+      requestLayout();
+    }
+
+    if (typeof narrowViewport.addEventListener === 'function') {
+      narrowViewport.addEventListener('change', applyLayoutMode);
+    } else {
+      narrowViewport.addListener(applyLayoutMode);
+    }
+
+    window.addEventListener('resize', requestLayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestLayout);
+    if (typeof ResizeObserver === 'function') {
+      var observer = new ResizeObserver(requestLayout);
+      groups.forEach(function (g) { observer.observe(g.wrapper); });
+    }
+
+    applyLayoutMode();
   }
 
   function createCodeToggle(languageName, contentId) {
@@ -815,22 +901,32 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Positions each item.el at item.desiredTop (relative to a shared
+  // ancestor), pushing later items down when an earlier one's rendered
+  // height would make them overlap. items must be pre-sorted ascending by
+  // desiredTop. Returns the bottom edge (px) of the last positioned item,
+  // for computing how much extra space the layer needs to reserve.
+  function stackAnnotations(items, gap) {
+    var previousBottom = 0;
+    items.forEach(function (item) {
+      var top = Math.max(item.desiredTop, previousBottom);
+      item.el.style.top = Math.round(top) + 'px';
+      previousBottom = top + item.el.getBoundingClientRect().height + gap;
+    });
+    return previousBottom;
+  }
+
   function layoutSidenotes() {
     if (effectiveStyle() !== 'sidenote') return;
 
     var contentRect = contentRoot.getBoundingClientRect();
-    var previousBottom = 0;
-    var gap = 12;
-
-    mappedReferences.forEach(function (item) {
+    var items = mappedReferences.map(function (item) {
       var referenceRect = item.reference.getBoundingClientRect();
-      var desiredTop = referenceRect.top - contentRect.top;
-      var top = Math.max(desiredTop, previousBottom);
-      item.sidenote.style.top = Math.round(top) + 'px';
-      previousBottom = top + item.sidenote.getBoundingClientRect().height + gap;
+      return { desiredTop: referenceRect.top - contentRect.top, el: item.sidenote };
     });
+    var bottom = stackAnnotations(items, 12);
 
-    var overflow = Math.max(0, previousBottom - contentRect.height);
+    var overflow = Math.max(0, bottom - contentRect.height);
     contentRoot.style.setProperty('--org-sidenote-overflow', Math.ceil(overflow) + 'px');
   }
 

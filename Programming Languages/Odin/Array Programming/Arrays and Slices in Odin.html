@@ -200,9 +200,12 @@
 <link rel="stylesheet" type="text/css" href="../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../.assets/favicon.png"/>
 <script src="../../../.assets/foldable-lists.js"></script>
 <script src="../../../.assets/home.js"></script>
 <script src="../../../.assets/article.js"></script>
@@ -217,13 +220,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgdce57ee">1. Enumerated Arrays</a></li>
-<li><a href="#orgef02110">2. Small Array: Pseudo-Growing Fixed-Memory Array</a></li>
+<li><a href="#org729be77">1. Enumerated Arrays</a></li>
+<li><a href="#org7ab5638">2. Small Array: Pseudo-Growing Fixed-Memory Array</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdce57ee" class="outline-2">
-<h2 id="orgdce57ee"><span class="section-number-2">1.</span> Enumerated Arrays</h2>
+<div id="outline-container-org729be77" class="outline-2">
+<h2 id="org729be77"><span class="section-number-2">1.</span> Enumerated Arrays</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 We can use <span class="underline">enum member names</span> as indices for a fixed array.
@@ -262,8 +265,8 @@ We can also do <span class="underline">partial initialization</span>. All non-me
 </div>
 </div>
 </div>
-<div id="outline-container-orgef02110" class="outline-2">
-<h2 id="orgef02110"><span class="section-number-2">2.</span> Small Array: Pseudo-Growing Fixed-Memory Array</h2>
+<div id="outline-container-org7ab5638" class="outline-2">
+<h2 id="org7ab5638"><span class="section-number-2">2.</span> Small Array: Pseudo-Growing Fixed-Memory Array</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 ALthough it provides methods like <code>append()</code>, but in essence, it&rsquo;s a fixed array with maximum capacity and automatically keeps track of the length.

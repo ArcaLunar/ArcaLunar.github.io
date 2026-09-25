@@ -202,9 +202,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -223,13 +226,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc16881f">1. Motivation</a></li>
-<li><a href="#org7f556ac">2. Actor-Critic Architecture</a></li>
+<li><a href="#orgc5fc417">1. Motivation</a></li>
+<li><a href="#orgac60852">2. Actor-Critic Architecture</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc16881f" class="outline-2">
-<h2 id="orgc16881f"><span class="section-number-2">1.</span> Motivation</h2>
+<div id="outline-container-orgc5fc417" class="outline-2">
+<h2 id="orgc5fc417"><span class="section-number-2">1.</span> Motivation</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Actor-Critic is an improvement of the <a href="Reinforce.html#ID-9d30a10a-994d-41eb-a4ae-40fa2f8919bd">Reinforce</a> method. In Reinforce, the bottleneck is the <b>reward-to-go</b> \(G_{t}=\sum_{k=0}^{\infin} \gamma^{k}r_{t+k}\) in that
@@ -245,8 +248,8 @@ The benefit is that Reinforce method is unbiased. To lower the variance, we have
 </p>
 </div>
 </div>
-<div id="outline-container-org7f556ac" class="outline-2">
-<h2 id="org7f556ac"><span class="section-number-2">2.</span> Actor-Critic Architecture</h2>
+<div id="outline-container-orgac60852" class="outline-2">
+<h2 id="orgac60852"><span class="section-number-2">2.</span> Actor-Critic Architecture</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The actor-critic can be regarded as Reinforce plus <span class="underline">a learnable value function in place of the Monte-Carlo reward</span>.

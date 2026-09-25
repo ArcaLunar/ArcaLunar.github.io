@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../../.assets/favicon.png"/>
 <script src="../../../../.assets/foldable-lists.js"></script>
 <script src="../../../../.assets/home.js"></script>
 <script src="../../../../.assets/article.js"></script>
@@ -219,16 +222,16 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org256c8d1">1. Chain of Responsibility</a>
+<li><a href="#org161f990">1. Chain of Responsibility</a>
 <ul>
-<li><a href="#orgcac59bf">1.1. Scenarios</a></li>
+<li><a href="#org1e0edb3">1.1. Scenarios</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org256c8d1" class="outline-2">
-<h2 id="org256c8d1"><span class="section-number-2">1.</span> Chain of Responsibility</h2>
+<div id="outline-container-org161f990" class="outline-2">
+<h2 id="org161f990"><span class="section-number-2">1.</span> Chain of Responsibility</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Chain of responsibility is about <i>splitting</i> one large task with <i>sequential and complicated requirements</i> into <i>non-overlapping <b>handlers</b>.</i>
@@ -246,8 +249,8 @@ In addition to processing the request, handlers should <i>pass the request furth
 Another version of CoR is that, handlers check if they can process it, if yes, then ends here; otherwise, the request will be passed further. A typical scenario is UI interaction.
 </p>
 </div>
-<div id="outline-container-orgcac59bf" class="outline-3">
-<h3 id="orgcac59bf"><span class="section-number-3">1.1.</span> Scenarios</h3>
+<div id="outline-container-org1e0edb3" class="outline-3">
+<h3 id="org1e0edb3"><span class="section-number-3">1.1.</span> Scenarios</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Here, we cover some common scenarios that we can use chain of responsibility.

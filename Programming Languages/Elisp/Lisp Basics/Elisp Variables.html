@@ -200,9 +200,12 @@
 <link rel="stylesheet" type="text/css" href="../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../.assets/favicon.png"/>
 <script src="../../../.assets/foldable-lists.js"></script>
 <script src="../../../.assets/home.js"></script>
 <script src="../../../.assets/article.js"></script>
@@ -217,13 +220,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8274a5d">1. Global Variables</a></li>
-<li><a href="#org8169596">2. Local Variables</a></li>
+<li><a href="#orgd50f1bb">1. Global Variables</a></li>
+<li><a href="#org44a6581">2. Local Variables</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org8274a5d" class="outline-2">
-<h2 id="org8274a5d"><span class="section-number-2">1.</span> Global Variables</h2>
+<div id="outline-container-orgd50f1bb" class="outline-2">
+<h2 id="orgd50f1bb"><span class="section-number-2">1.</span> Global Variables</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 We can set (multiple) variables with <code>setq</code>, and it returns the last value. Latter expressions can contain earlier variables.
@@ -253,8 +256,8 @@ Moreover, we can use <code>defvar</code> to declare variables. It returns the <s
 </div>
 </div>
 </div>
-<div id="outline-container-org8169596" class="outline-2">
-<h2 id="org8169596"><span class="section-number-2">2.</span> Local Variables</h2>
+<div id="outline-container-org44a6581" class="outline-2">
+<h2 id="org44a6581"><span class="section-number-2">2.</span> Local Variables</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 We can use <code>let</code> to define local variables that are only available within <i>body</i>. Local variable declaration is a list of lists, where each list contains variable name and optional value (<code>nil</code> by default). The whole <code>let</code> expression returns the <i>body</i>&rsquo;s last expression&rsquo;s value. 

@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -222,28 +225,28 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb2ac990">1. Challenge</a></li>
-<li><a href="#orgc0bb70f">2. The Ferret Algorithm</a>
+<li><a href="#orga3275e1">1. Challenge</a></li>
+<li><a href="#org71b3a79">2. The Ferret Algorithm</a>
 <ul>
-<li><a href="#orgb54d814">2.1. Local Updates</a></li>
-<li><a href="#org6abab68">2.2. Projected Updates</a>
+<li><a href="#org7d7559f">2.1. Local Updates</a></li>
+<li><a href="#org1e8bd44">2.2. Projected Updates</a>
 <ul>
-<li><a href="#org84f4ea7">2.2.1. Reconstruction with Inversion</a></li>
-<li><a href="#org79b32cf">2.2.2. Reconstruction without Inversion</a></li>
-<li><a href="#orgeb7616f">2.2.3. Block-wise Reconstruction</a></li>
+<li><a href="#org7a9fa7c">2.2.1. Reconstruction with Inversion</a></li>
+<li><a href="#org3c03c6a">2.2.2. Reconstruction without Inversion</a></li>
+<li><a href="#org4aac6a1">2.2.3. Block-wise Reconstruction</a></li>
 </ul>
 </li>
-<li><a href="#orgf08d2be">2.3. Global Aggregation</a></li>
+<li><a href="#org0d97ee2">2.3. Global Aggregation</a></li>
 </ul>
 </li>
-<li><a href="#org5364083">3. Theoretical Analysis</a>
+<li><a href="#orgb00eb09">3. Theoretical Analysis</a>
 <ul>
-<li><a href="#orgb1d88c6">3.1. Reconstruction Analysis</a></li>
-<li><a href="#org7479f4a">3.2. Convergence Analysis</a></li>
-<li><a href="#org8c3cec3">3.3. Scalability</a></li>
+<li><a href="#org5f839ac">3.1. Reconstruction Analysis</a></li>
+<li><a href="#orgf258b26">3.2. Convergence Analysis</a></li>
+<li><a href="#org7091d7d">3.3. Scalability</a></li>
 </ul>
 </li>
-<li><a href="#org96d1ae1">4. Experiments</a></li>
+<li><a href="#org31bd790">4. Experiments</a></li>
 </ul>
 </div>
 </div>
@@ -264,16 +267,16 @@ The <i>contribution</i> can be summarized as:
 <p>
 <b>Notice</b>: this paper is based on <i>federated learning</i> setups, not <i>split federated learning</i>.
 </p>
-<div id="outline-container-orgb2ac990" class="outline-2">
-<h2 id="orgb2ac990"><span class="section-number-2">1.</span> Challenge</h2>
+<div id="outline-container-orga3275e1" class="outline-2">
+<h2 id="orga3275e1"><span class="section-number-2">1.</span> Challenge</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The problem is <i>full-parameter finetuning</i>. Naive full-parameter finetuning guarantees the convergence speed but suffers from <i>communication overheads</i>. Existing first order methods incur \(O(d)\) communication overheads, due to the need to transmit the whole model parameter, where \(d\) denotes the model size. Zero-th order methods can transmit less data in each communication round, but often incur more computational cost to <span class="underline">compensate the accuracy loss due to missing gradient</span>.
 </p>
 </div>
 </div>
-<div id="outline-container-orgc0bb70f" class="outline-2">
-<h2 id="orgc0bb70f"><span class="section-number-2">2.</span> The Ferret Algorithm</h2>
+<div id="outline-container-org71b3a79" class="outline-2">
+<h2 id="org71b3a79"><span class="section-number-2">2.</span> The Ferret Algorithm</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Ferret operates by repeatedly running 3 sequential steps over many communication rounds \(r\in[R]\) where \(R\) denotes the total number of rounds.
@@ -283,8 +286,8 @@ Ferret operates by repeatedly running 3 sequential steps over many communication
 At the beginning of the first round, each client initializes its local parameters with pretrained model parameters, i.e., \( \mathbf{w}_{1} \gets \mathbf{w}_{0} \).
 </p>
 </div>
-<div id="outline-container-orgb54d814" class="outline-3">
-<h3 id="orgb54d814"><span class="section-number-3">2.1.</span> Local Updates</h3>
+<div id="outline-container-org7d7559f" class="outline-3">
+<h3 id="org7d7559f"><span class="section-number-3">2.1.</span> Local Updates</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Each client performs \(T\) iterations of first-order optimization on its local loss function with optimizers like SGD, Adam, etc. Suppose \( \mathbf{w}_{r,0} := \mathbf{w}_{r} \) denoting the first local iteration starts from sync-ed model parameters at the beginning of \(r\)-th round. Then for SGD, each iteration can be expressed as
@@ -307,8 +310,8 @@ where \( \mathbf{x} \) denotes local dataset. Then, we&rsquo;re able to compute 
 </p>
 </div>
 </div>
-<div id="outline-container-org6abab68" class="outline-3">
-<h3 id="org6abab68"><span class="section-number-3">2.2.</span> Projected Updates</h3>
+<div id="outline-container-org1e8bd44" class="outline-3">
+<h3 id="org1e8bd44"><span class="section-number-3">2.2.</span> Projected Updates</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 After completing local updates, each client \(j\) randomly chooses a seed \( s^{(j)} \) to generate \(K\) new random bases, where \(K \ll d\) for the sake of communication efficiency. Each base \( \mathbf{v}_{r}^{(j)} \in \mathbb{R}^{d} \).
@@ -322,8 +325,8 @@ Then, we project \( \Delta_{r}^{(j)} \in \mathbb{R}^{d} \) into a \(K\)-dimensio
 The design of <i>seed</i> is to utilize its <b>pseudo-randomness</b> property to avoid transmitting the random bases.
 </p>
 </div>
-<div id="outline-container-org84f4ea7" class="outline-4">
-<h4 id="org84f4ea7"><span class="section-number-4">2.2.1.</span> Reconstruction with Inversion</h4>
+<div id="outline-container-org7a9fa7c" class="outline-4">
+<h4 id="org7a9fa7c"><span class="section-number-4">2.2.1.</span> Reconstruction with Inversion</h4>
 <div class="outline-text-4" id="text-2-2-1">
 <p>
 Let \( \Delta\in\mathbb{R}^{d} \) be the local update, and matrix \( \mathbf{V}=[\mathbf{v}_{1}\, \mathbf{v}_{2}\, \dots\, \mathbf{v}_{K}] \in \mathbb{R}^{d\times K} \) denotes the \(K\) random bases. Then we can form the <b>convex optimization problem</b> to determine the \(K\)-dimensional vector \(\gamma\).
@@ -347,8 +350,8 @@ which has a closed form, given the \( \mathbf{V} \) is singular with \( K \ll d 
 \end{equation}
 </div>
 </div>
-<div id="outline-container-org79b32cf" class="outline-4">
-<h4 id="org79b32cf"><span class="section-number-4">2.2.2.</span> Reconstruction without Inversion</h4>
+<div id="outline-container-org3c03c6a" class="outline-4">
+<h4 id="org3c03c6a"><span class="section-number-4">2.2.2.</span> Reconstruction without Inversion</h4>
 <div class="outline-text-4" id="text-2-2-2">
 <p>
 The above closed form requires computing inversion of a matrix. The total complexity will raise to \( O(K^{2}d + K^{3}) \) for time complexity and \( O(Kd) \) for memory complexity for solely \( M=\mathbf{V}^{\top}\mathbf{V} \).
@@ -367,12 +370,12 @@ where \( \rho:= 1-\frac{2\phi(1/\sqrt{d})/\sqrt{d}}{2\Phi(1/\sqrt{d})-1} \), \( 
 </p>
 </div>
 </div>
-<div id="outline-container-orgeb7616f" class="outline-4">
-<h4 id="orgeb7616f"><span class="section-number-4">2.2.3.</span> Block-wise Reconstruction</h4>
+<div id="outline-container-org4aac6a1" class="outline-4">
+<h4 id="org4aac6a1"><span class="section-number-4">2.2.3.</span> Block-wise Reconstruction</h4>
 </div>
 </div>
-<div id="outline-container-orgf08d2be" class="outline-3">
-<h3 id="orgf08d2be"><span class="section-number-3">2.3.</span> Global Aggregation</h3>
+<div id="outline-container-org0d97ee2" class="outline-3">
+<h3 id="org0d97ee2"><span class="section-number-3">2.3.</span> Global Aggregation</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 For global aggregation, we might have <b>ring allgather</b> or with a <b>centralized fed server</b>. But after all, one server (either fed server or each client) will have full information about the random seed \( s^{(j)} \) and corresponding projected local updates \( \mathbf{\gamma}^{(j)}_{r} \). We first reconstruct full-parameters updates \( \tilde{\Delta}_{r}^{(j)} \) from \( \gamma^{(j)}_{r} \)
@@ -396,12 +399,12 @@ Then, we compute the average of reconstructed updates, and apply it to <i>previo
 </div>
 </div>
 </div>
-<div id="outline-container-org5364083" class="outline-2">
-<h2 id="org5364083"><span class="section-number-2">3.</span> Theoretical Analysis</h2>
+<div id="outline-container-orgb00eb09" class="outline-2">
+<h2 id="orgb00eb09"><span class="section-number-2">3.</span> Theoretical Analysis</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-orgb1d88c6" class="outline-3">
-<h3 id="orgb1d88c6"><span class="section-number-3">3.1.</span> Reconstruction Analysis</h3>
+<div id="outline-container-org5f839ac" class="outline-3">
+<h3 id="org5f839ac"><span class="section-number-3">3.1.</span> Reconstruction Analysis</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 From equation (2), the reconstruction satisfies that
@@ -414,16 +417,16 @@ From equation (2), the reconstruction satisfies that
 </p>
 </div>
 </div>
-<div id="outline-container-org7479f4a" class="outline-3">
-<h3 id="org7479f4a"><span class="section-number-3">3.2.</span> Convergence Analysis</h3>
+<div id="outline-container-orgf258b26" class="outline-3">
+<h3 id="orgf258b26"><span class="section-number-3">3.2.</span> Convergence Analysis</h3>
 </div>
 
-<div id="outline-container-org8c3cec3" class="outline-3">
-<h3 id="org8c3cec3"><span class="section-number-3">3.3.</span> Scalability</h3>
+<div id="outline-container-org7091d7d" class="outline-3">
+<h3 id="org7091d7d"><span class="section-number-3">3.3.</span> Scalability</h3>
 </div>
 </div>
-<div id="outline-container-org96d1ae1" class="outline-2">
-<h2 id="org96d1ae1"><span class="section-number-2">4.</span> Experiments</h2>
+<div id="outline-container-org31bd790" class="outline-2">
+<h2 id="org31bd790"><span class="section-number-2">4.</span> Experiments</h2>
 </div>
 </div>
 <div id="postamble" class="status">

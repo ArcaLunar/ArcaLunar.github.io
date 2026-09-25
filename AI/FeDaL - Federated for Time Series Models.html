@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -222,12 +225,12 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org844db27">1. Challenge</a></li>
-<li><a href="#org20dc89d">2. Problem Formulation</a></li>
-<li><a href="#org2f706e1">3. <span class="todo TODO">TODO</span> Solution</a>
+<li><a href="#orge6a716c">1. Challenge</a></li>
+<li><a href="#org7fd2d0b">2. Problem Formulation</a></li>
+<li><a href="#orgc52a1fa">3. <span class="todo TODO">TODO</span> Solution</a>
 <ul>
-<li><a href="#orgbbcb4f7">3.1. Domain Bias Elimination (DBE)</a></li>
-<li><a href="#orge83e090">3.2. Global Bias Elimination (GBE)</a></li>
+<li><a href="#org42387dd">3.1. Domain Bias Elimination (DBE)</a></li>
+<li><a href="#orgdcba4a2">3.2. Global Bias Elimination (GBE)</a></li>
 </ul>
 </li>
 </ul>
@@ -236,8 +239,8 @@
 <p>
 FeDaL focuses on training time series foundation models (TSFMs) under federated settings. In short, FeDaL decomposes heterogeneous TS datasets into shared generalized knowledge and preserved personalized knowledge; it mitigates local and global biases through bias elimination. FeDaL also shows how data volume, client count and join rate affect model performance under decentralization.
 </p>
-<div id="outline-container-org844db27" class="outline-2">
-<h2 id="org844db27"><span class="section-number-2">1.</span> Challenge</h2>
+<div id="outline-container-orge6a716c" class="outline-2">
+<h2 id="orge6a716c"><span class="section-number-2">1.</span> Challenge</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The challenge that FeDaL is trying to handle is the conflict between general-purpose foundation model for time series and <i>heterogeneous and private</i> datasets.
@@ -254,8 +257,8 @@ The heterogeneity consists of:
 </ol>
 </div>
 </div>
-<div id="outline-container-org20dc89d" class="outline-2">
-<h2 id="org20dc89d"><span class="section-number-2">2.</span> Problem Formulation</h2>
+<div id="outline-container-org7fd2d0b" class="outline-2">
+<h2 id="org7fd2d0b"><span class="section-number-2">2.</span> Problem Formulation</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The problem can be formulated as follow: consider a federated foundation model settings with \(1\) server and \(N\) clients, where each client \(i\) holds a local time series dataset \(D_i\). These \(D_{i}\) are heterogeneous due to difference in sampling resolution, physical constraints and temporal dynamics.
@@ -276,23 +279,23 @@ where \(F_{i}\) denotes the local loss, \(n_i,n\) denotes local and total sample
 </p>
 </div>
 </div>
-<div id="outline-container-org2f706e1" class="outline-2">
-<h2 id="org2f706e1"><span class="section-number-2">3.</span> <span class="todo TODO">TODO</span> Solution</h2>
+<div id="outline-container-orgc52a1fa" class="outline-2">
+<h2 id="orgc52a1fa"><span class="section-number-2">3.</span> <span class="todo TODO">TODO</span> Solution</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 The core of FEDAL consists of <b>client-side Domain Bias Elimination</b> and <b>server-side Global Bias Elimination</b>.
 </p>
 </div>
-<div id="outline-container-orgbbcb4f7" class="outline-3">
-<h3 id="orgbbcb4f7"><span class="section-number-3">3.1.</span> Domain Bias Elimination (DBE)</h3>
+<div id="outline-container-org42387dd" class="outline-3">
+<h3 id="org42387dd"><span class="section-number-3">3.1.</span> Domain Bias Elimination (DBE)</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 DBE decomposes <b>latent representations</b> of masked input patches into <span class="underline">trend and seasonal</span> components, from which a <b>trainable bias vector</b> is learned. This vector is injected back during reconstruction, to suppress dataset-specific artifacts. Moreover, a <b>regularization term</b> aligns it with a global bias reference to disentangle non-transferable local patterns from generalizable temporal structures.
 </p>
 </div>
 </div>
-<div id="outline-container-orge83e090" class="outline-3">
-<h3 id="orge83e090"><span class="section-number-3">3.2.</span> Global Bias Elimination (GBE)</h3>
+<div id="outline-container-orgdcba4a2" class="outline-3">
+<h3 id="orgdcba4a2"><span class="section-number-3">3.2.</span> Global Bias Elimination (GBE)</h3>
 </div>
 </div>
 </div>

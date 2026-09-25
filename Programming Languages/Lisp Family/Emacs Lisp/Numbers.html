@@ -202,9 +202,12 @@
 <link rel="stylesheet" type="text/css" href="../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../.assets/favicon.png"/>
 <script src="../../../.assets/foldable-lists.js"></script>
 <script src="../../../.assets/home.js"></script>
 <script src="../../../.assets/article.js"></script>
@@ -220,46 +223,46 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org13b045f">1. Floating Points and Integers</a></li>
-<li><a href="#orgbdf90ee">2. Type Predicates for Numbers</a></li>
-<li><a href="#org6befc6b">3. Numeric Conversions</a></li>
-<li><a href="#org2ef81a4">4. Arithmetics</a></li>
-<li><a href="#org33ec872">5. Rounding</a></li>
-<li><a href="#org78dcd39">6. Bitwise Operations</a></li>
-<li><a href="#org7b2e784">7. Random Numbers</a></li>
+<li><a href="#org74ceba6">1. Floating Points and Integers</a></li>
+<li><a href="#orgbf01256">2. Type Predicates for Numbers</a></li>
+<li><a href="#org279418c">3. Numeric Conversions</a></li>
+<li><a href="#org0707883">4. Arithmetics</a></li>
+<li><a href="#orgdad9046">5. Rounding</a></li>
+<li><a href="#org64ab4fb">6. Bitwise Operations</a></li>
+<li><a href="#org150a108">7. Random Numbers</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org13b045f" class="outline-2">
-<h2 id="org13b045f"><span class="section-number-2">1.</span> Floating Points and Integers</h2>
+<div id="outline-container-org74ceba6" class="outline-2">
+<h2 id="org74ceba6"><span class="section-number-2">1.</span> Floating Points and Integers</h2>
 </div>
 
-<div id="outline-container-orgbdf90ee" class="outline-2">
-<h2 id="orgbdf90ee"><span class="section-number-2">2.</span> Type Predicates for Numbers</h2>
+<div id="outline-container-orgbf01256" class="outline-2">
+<h2 id="orgbf01256"><span class="section-number-2">2.</span> Type Predicates for Numbers</h2>
 </div>
 
-<div id="outline-container-org6befc6b" class="outline-2">
-<h2 id="org6befc6b"><span class="section-number-2">3.</span> Numeric Conversions</h2>
+<div id="outline-container-org279418c" class="outline-2">
+<h2 id="org279418c"><span class="section-number-2">3.</span> Numeric Conversions</h2>
 </div>
 
-<div id="outline-container-org2ef81a4" class="outline-2">
-<h2 id="org2ef81a4"><span class="section-number-2">4.</span> Arithmetics</h2>
+<div id="outline-container-org0707883" class="outline-2">
+<h2 id="org0707883"><span class="section-number-2">4.</span> Arithmetics</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 <code>mod dividend divisor</code> returns the value of dividend modulo divisor. The result has same sign as  divisor. This operator supports FP arguments, which rounds the quotient downward to an integer to compute the remainder.
 </p>
 </div>
 </div>
-<div id="outline-container-org33ec872" class="outline-2">
-<h2 id="org33ec872"><span class="section-number-2">5.</span> Rounding</h2>
+<div id="outline-container-orgdad9046" class="outline-2">
+<h2 id="orgdad9046"><span class="section-number-2">5.</span> Rounding</h2>
 </div>
 
-<div id="outline-container-org78dcd39" class="outline-2">
-<h2 id="org78dcd39"><span class="section-number-2">6.</span> Bitwise Operations</h2>
+<div id="outline-container-org64ab4fb" class="outline-2">
+<h2 id="org64ab4fb"><span class="section-number-2">6.</span> Bitwise Operations</h2>
 </div>
 
-<div id="outline-container-org7b2e784" class="outline-2">
-<h2 id="org7b2e784"><span class="section-number-2">7.</span> Random Numbers</h2>
+<div id="outline-container-org150a108" class="outline-2">
+<h2 id="org150a108"><span class="section-number-2">7.</span> Random Numbers</h2>
 <div class="outline-text-2" id="text-7">
 <p>
 We mainly use <code>random &amp;optional arg</code> function to generate pseudo-random numbers. To be more specific, <code>random</code> may have different behaviours dependent on the argument it accepts:

@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../.assets/favicon.png"/>
 <script src="../../../.assets/foldable-lists.js"></script>
 <script src="../../../.assets/home.js"></script>
 <script src="../../../.assets/article.js"></script>
@@ -218,9 +221,9 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgcb0ae4e">1. Functor</a></li>
-<li><a href="#orgbc5af02">2. Applicative</a></li>
-<li><a href="#org3cc6202">3. Monad</a></li>
+<li><a href="#orgfa61538">1. Functor</a></li>
+<li><a href="#orgc20f8ad">2. Applicative</a></li>
+<li><a href="#org3c00d82">3. Monad</a></li>
 </ul>
 </div>
 </div>
@@ -239,8 +242,8 @@ In Haskell, Functor, Applicative, and Monad describe how can we interact with va
 <p>
 Functors, Applicatives, and Monads answer the question that how can we interact with values wrapped in the context in different cases. 
 </p>
-<div id="outline-container-orgcb0ae4e" class="outline-2">
-<h2 id="orgcb0ae4e"><span class="section-number-2">1.</span> Functor</h2>
+<div id="outline-container-orgfa61538" class="outline-2">
+<h2 id="orgfa61538"><span class="section-number-2">1.</span> Functor</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The central operation is
@@ -258,8 +261,8 @@ The central operation is
 </p>
 </div>
 </div>
-<div id="outline-container-orgbc5af02" class="outline-2">
-<h2 id="orgbc5af02"><span class="section-number-2">2.</span> Applicative</h2>
+<div id="outline-container-orgc20f8ad" class="outline-2">
+<h2 id="orgc20f8ad"><span class="section-number-2">2.</span> Applicative</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The central operations are
@@ -279,8 +282,8 @@ Applicative is suitable for <span class="underline">combination of several <i>in
 </p>
 </div>
 </div>
-<div id="outline-container-org3cc6202" class="outline-2">
-<h2 id="org3cc6202"><span class="section-number-2">3.</span> Monad</h2>
+<div id="outline-container-org3c00d82" class="outline-2">
+<h2 id="org3c00d82"><span class="section-number-2">3.</span> Monad</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Monad can be used to model that <span class="underline">run one contextual computation, inspect its result, and then use it to decide or construct the next computation</span>.

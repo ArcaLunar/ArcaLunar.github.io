@@ -200,9 +200,12 @@
 <link rel="stylesheet" type="text/css" href="../../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../../.assets/favicon.png"/>
 <script src="../../../../.assets/foldable-lists.js"></script>
 <script src="../../../../.assets/home.js"></script>
 <script src="../../../../.assets/article.js"></script>
@@ -220,23 +223,23 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc786e37">1. Metrics for Scheduling</a></li>
-<li><a href="#org5f6bb51">2. Multi-Level Feedback Queue</a>
+<li><a href="#org9e5d033">1. Metrics for Scheduling</a></li>
+<li><a href="#org54caffd">2. Multi-Level Feedback Queue</a>
 <ul>
-<li><a href="#org6b127f0">2.1. Algorithm</a></li>
+<li><a href="#org4c46abb">2.1. Algorithm</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc786e37" class="outline-2">
-<h2 id="orgc786e37"><span class="section-number-2">1.</span> Metrics for Scheduling</h2>
+<div id="outline-container-org9e5d033" class="outline-2">
+<h2 id="org9e5d033"><span class="section-number-2">1.</span> Metrics for Scheduling</h2>
 <div class="outline-text-2" id="text-1">
 <hr />
 </div>
 </div>
-<div id="outline-container-org5f6bb51" class="outline-2">
-<h2 id="org5f6bb51"><span class="section-number-2">2.</span> Multi-Level Feedback Queue</h2>
+<div id="outline-container-org54caffd" class="outline-2">
+<h2 id="org54caffd"><span class="section-number-2">2.</span> Multi-Level Feedback Queue</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 MLFQ wants to handle 2 problems <i>without any knowledge</i> of the processes:
@@ -247,8 +250,8 @@ MLFQ wants to handle 2 problems <i>without any knowledge</i> of the processes:
 <li>responsive to interactive user, thus optimizing <i>response time</i></li>
 </ol>
 </div>
-<div id="outline-container-org6b127f0" class="outline-3">
-<h3 id="org6b127f0"><span class="section-number-3">2.1.</span> Algorithm</h3>
+<div id="outline-container-org4c46abb" class="outline-3">
+<h3 id="org4c46abb"><span class="section-number-3">2.1.</span> Algorithm</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 The algorithm are some rules to follow. MLFQ sets up several <b>queues</b> and assigns each queue with a <b>priority</b> and a predefined <i>time slice</i>, which tells how long each task in this queue runs on CPU.

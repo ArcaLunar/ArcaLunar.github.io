@@ -5,8 +5,9 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Essential Concepts in Quantum Computing</title>
+<title>Qubits and Measurement</title>
 <meta name="author" content="ArcaLunar" />
+<meta name="description" content="*Qubit* is the quantum system that we want to study and is in some quantum state. *Observable* is the physical quantity 物理量 that we want to query about and is represented by Hermitian matrices. *Measurement* is the actual action that we perform a query and read out a classic outcome." />
 <meta name="generator" content="Org Mode" />
 <style type="text/css">
   #content { max-width: 60em; margin: auto; }
@@ -201,9 +202,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -216,24 +220,31 @@
 <p class="site-nav"><a href="/">Blog</a> · <a href="/academic/">Academic</a></p>
 </div>
 <div id="content" class="content">
-<h1 class="title">Essential Concepts in Quantum Computing</h1>
+<h1 class="title">Qubits and Measurement</h1>
+<p class="article-desc"><b>Qubit</b> is the quantum system that we want to study and is in some quantum state. <b>Observable</b> is the physical quantity 物理量 that we want to query about and is represented by Hermitian matrices. <b>Measurement</b> is the actual action that we perform a query and read out a classic outcome.</p>
 <div id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org07fc377">1. Qubits</a></li>
-<li><a href="#orgfaf19b6">2. Measurement of Qubits</a></li>
+<li><a href="#org779da14">1. Qubits</a></li>
+<li><a href="#org86ed4bd">2. Measurement of Qubits</a>
+<ul>
+<li><a href="#orgca5b367">2.1. Bloch Sphere, Global Phase, and Relative Phase</a></li>
+<li><a href="#orga79f22f">2.2. Measurement in Any Arbitrary Basis</a></li>
+<li><a href="#orga16ebf7">2.3. Measurement of an Observable</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org07fc377" class="outline-2">
-<h2 id="org07fc377"><span class="section-number-2">1.</span> Qubits</h2>
+<div id="outline-container-org779da14" class="outline-2">
+<h2 id="org779da14"><span class="section-number-2">1.</span> Qubits</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The unit of computation is <b>qubit</b> (short for quantum bits). A qubit in a quantum computer consists of <span class="underline">two perfectly distinguishable statuses</span> of a (usually microscopic) quantum system. We usually use a unit vector to refer to the quantum state.
 </p>
 
-<div class="note" id="orga7c853d">
+<div class="note" id="org91ffd37">
 <p>
 <b>Notations in Quantum Computing</b>
 </p>
@@ -268,28 +279,139 @@ A qubit can be in other states than \( \ket{0} \) and \( \ket{1} \). In general,
 <p>
 The coefficients \(\alpha,\beta\) are called <b>amplitudes</b> of \( \ket{\psi} \).
 </p>
+
+<div class="note" id="org3b446b8">
+<p>
+<b>Some Important Conclusions</b>
+</p>
+
+<ol class="org-ol">
+<li>\( \braket{\psi|\phi}^{\star} = \braket{\phi|\psi} \). This implies \( |\braket{\psi|\phi}|^{2} = \braket{\psi|\phi}\braket{\phi|\psi} \)</li>
+</ol>
+
 </div>
 </div>
-<div id="outline-container-orgfaf19b6" class="outline-2">
-<h2 id="orgfaf19b6"><span class="section-number-2">2.</span> Measurement of Qubits</h2>
+</div>
+<div id="outline-container-org86ed4bd" class="outline-2">
+<h2 id="org86ed4bd"><span class="section-number-2">2.</span> Measurement of Qubits</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The outcome of a qubit cannot be read directly. We must perform a measurement.
 </p>
 
 <dl class="org-dl">
-<dt>Measurement</dt><dd>Each measurement can only produce one outcome \( \ket{0} \) or \( \ket{1} \). Although a single measurement can only have one outcome, different measurement may have different outcomes. But, we can <b>statistically</b> figure out the state of the qubit after a large amount of measurements, that is the Born&rsquo;s Rule.</dd>
+<dt>Measurement</dt><dd>Each measurement can only produce one outcome \( 0 \) or \( 1 \). Although a single measurement can only have one outcome, different measurement may have different outcomes. But, we can <b>statistically</b> figure out the state of the qubit after a large amount of measurements, that is the Born&rsquo;s Rule.</dd>
 </dl>
 
 <div class="theorem">
 <p>
-<b>Born&rsquo;s Rule</b>
+<b>Born&rsquo;s Rule (Basic)</b>
 </p>
 
 <p>
 The probability of getting the outcome \(x\) when measuring any quantum state \( \ket{\psi} \) in the computational basis is \[ \mathbb{P}(x) = | \braket{x|\psi} |^{2}, \quad x=0,1 \]
 </p>
 
+</div>
+
+<p>
+\(\ket{0}\) means that we can only get \(0\) when we measure it; while \(\ket{1}\) means we can only get \(1\) when measuring it.
+</p>
+</div>
+<div id="outline-container-orgca5b367" class="outline-3">
+<h3 id="orgca5b367"><span class="section-number-3">2.1.</span> Bloch Sphere, Global Phase, and Relative Phase</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+Any qubit can be visualized as a point \( (\theta, \phi) \) on a 2D sphere (named <i>Bloch sphere</i>).
+</p>
+
+<div class="note" id="orgc5f68e7">
+<p>
+<b>Induction of Bloch Sphere</b>
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-orga79f22f" class="outline-3">
+<h3 id="orga79f22f"><span class="section-number-3">2.2.</span> Measurement in Any Arbitrary Basis</h3>
+<div class="outline-text-3" id="text-2-2">
+<dl class="org-dl">
+<dt>Orthonormal qubit basis</dt><dd>Is a collection \( \{ \ket{\phi_{0}}, \ket{\phi_{1}} \} \) of 2 orthogonal states</dd>
+</dl>
+
+<p>
+<b>Measuring in an arbitrary basis</b> means the action to check whether the state is in \(\ket{\phi_{0}}\) or \(\ket{\phi_{1}}\).
+</p>
+
+<p>
+Some important basis:
+</p>
+
+<ul class="org-ul">
+<li><i>Hadamard basis (x-basis)</i>. \(\ket{\plusmn} = \frac{1}{\sqrt{2}}(\ket{0} \plusmn \ket{1})\)</li>
+<li><i>y-basis</i>. \(\ket{\plusmn i} = \frac{1}{\sqrt{2}}(\ket{0} \plusmn i\ket{1})\)</li>
+</ul>
+
+<div class="theorem">
+<p>
+<b>Born&rsquo;s Rule (Generalized)</b>
+</p>
+
+<p>
+The probability of getting outcome \(x\) when measuring any quantum state \( \ket{\psi} \) in basis \( \{ \ket{\phi_{0}}, \ket{\phi_{1}} \} \) is
+</p>
+
+<p>
+\[
+P(x) = |\braket{\phi_{x}|\psi}|^{2}
+\]
+</p>
+
+<p>
+for \(x=0,1\)
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-orga16ebf7" class="outline-3">
+<h3 id="orga16ebf7"><span class="section-number-3">2.3.</span> Measurement of an Observable</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+Suppose we have already know all the possible states of a qubit it can collapse into, say \(\{ \ket{\phi_{i}} \}\). If we measure the qubit, the qubit must collapse into one of these states and returns a real value (readout outcomes) \(h_{i}\).
+</p>
+
+<p>
+Note these possible states must be <b>orthonormal</b>. Therefore, we can use a single matrix to unify readout outcomes and corresponding states (orthonormal basis), i.e., the Hermitian<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup> matrix:
+</p>
+
+<p>
+\[
+H = \sum_{i} h_{i}\ket{\phi_{i}}\bra{\phi_{i}}
+\]
+</p>
+
+<p>
+Moreover, given a certain initial state \(\psi\), we can compute the expectation of outcomes \( \sum_{i} h_{i} p_{i} \), where \( p_{i} = |\braket{\psi|\phi_{i}}|^{2} \). Indeed,
+</p>
+
+<p>
+\[
+\sum_{i} h_{i} p_{i} = \braket{\psi|H|\psi}
+\]
+</p>
+
+<div class="eg" id="orgf2bf6da">
+<p>
+Take Schodinger&rsquo;s Cat as an example, all possible states are \(\ket{\text{alive}}, \ket{\text{dead}}\).
+</p>
+
+</div>
+
+<p>
+Note: the observable only collapses into one state, here, no measurement is performed. The Hermitian matrix describes a mixture of states inside this observable.
+</p>
 </div>
 </div>
 </div>
@@ -298,6 +420,10 @@ The probability of getting the outcome \(x\) when measuring any quantum state \(
 <div id="text-footnotes">
 
 <div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">The conjugate of a complex \( z = a + bi \) is \( z^{\star} = a - bi \).</p></div></div>
+
+<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+A Hermitian matrix \(A\) satisfies that \(A\) is equal to the conjugate transpose of self. Moreover, all eigenvalues of a Hermitian matrix are real.
+</p></div></div>
 
 
 </div>

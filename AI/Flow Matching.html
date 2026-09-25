@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -222,24 +225,24 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org68fbee5">1. Motivation</a></li>
-<li><a href="#orga37db02">2. Continuous Normalizing Flow</a></li>
-<li><a href="#orga717051">3. Condition Flow Matching (CFM)</a>
+<li><a href="#org53835c1">1. Motivation</a></li>
+<li><a href="#orge6712b2">2. Continuous Normalizing Flow</a></li>
+<li><a href="#org148d411">3. Condition Flow Matching (CFM)</a>
 <ul>
-<li><a href="#org153c6f8">3.1. Using Linear Interpolation to Simplify CFM</a></li>
+<li><a href="#orgb3cb5bf">3.1. Using Linear Interpolation to Simplify CFM</a></li>
 </ul>
 </li>
-<li><a href="#orgb5fa639">4. Flow Matching Algorithm</a>
+<li><a href="#orgb4a900a">4. Flow Matching Algorithm</a>
 <ul>
-<li><a href="#orgc8959a5">4.1. Training</a></li>
-<li><a href="#org9d7de23">4.2. Inference</a></li>
+<li><a href="#org8038bc2">4.1. Training</a></li>
+<li><a href="#org3388883">4.2. Inference</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org68fbee5" class="outline-2">
-<h2 id="org68fbee5"><span class="section-number-2">1.</span> Motivation</h2>
+<div id="outline-container-org53835c1" class="outline-2">
+<h2 id="org53835c1"><span class="section-number-2">1.</span> Motivation</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 In Diffusion models, we start from a sampled Gaussian noise, and then take multiple steps to gradually <b>denoise</b> to obtain a clean image.
@@ -250,8 +253,8 @@ How about directly transforming a noise into a clean image? Can&rsquo;t we just 
 </p>
 </div>
 </div>
-<div id="outline-container-orga37db02" class="outline-2">
-<h2 id="orga37db02"><span class="section-number-2">2.</span> Continuous Normalizing Flow</h2>
+<div id="outline-container-orge6712b2" class="outline-2">
+<h2 id="orge6712b2"><span class="section-number-2">2.</span> Continuous Normalizing Flow</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 FM is built on continuous normalizing flow (CNF)
@@ -275,8 +278,8 @@ The issue is that, we don&rsquo;t know \(u_{t}(x)\). It turns out that, we have 
 </p>
 </div>
 </div>
-<div id="outline-container-orga717051" class="outline-2">
-<h2 id="orga717051"><span class="section-number-2">3.</span> Condition Flow Matching (CFM)</h2>
+<div id="outline-container-org148d411" class="outline-2">
+<h2 id="org148d411"><span class="section-number-2">3.</span> Condition Flow Matching (CFM)</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Since we don&rsquo;t know \(u_{t}(x)\), we can optimize using the conditioned version of velocity field \(u_{t}(x|x_{1})\) conditioned by ground truth \(x_{1}\). We define the CFM loss
@@ -296,15 +299,15 @@ x\sim p_{t}(x|x_{1})
 Indeed, we can mathematically prove that \(\nabla_{\theta} \mathcal{L}_{CFM} = \nabla_{\theta} \mathcal{L}_{FM}\). Therefore, at last, \(v_{\theta}\) learnt with CFM loss will converge to the correct \(u_{t}(x)\) one learnt with FM loss.
 </p>
 
-<div class="proof" id="org8f00b58">
+<div class="proof" id="orgc26a7e4">
 <p>
 We&rsquo;ll prove \(\nabla_{\theta} \mathcal{L}_{CFM}(\theta) = \nabla_{\theta} \mathcal{L}_{FM}(\theta)\).
 </p>
 
 </div>
 </div>
-<div id="outline-container-org153c6f8" class="outline-3">
-<h3 id="org153c6f8"><span class="section-number-3">3.1.</span> Using Linear Interpolation to Simplify CFM</h3>
+<div id="outline-container-orgb3cb5bf" class="outline-3">
+<h3 id="orgb3cb5bf"><span class="section-number-3">3.1.</span> Using Linear Interpolation to Simplify CFM</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 The simplest path from noise to clear image is <b>linear path</b>, therefore
@@ -328,15 +331,15 @@ Therefore, the CFM loss now becomes
 </div>
 </div>
 </div>
-<div id="outline-container-orgb5fa639" class="outline-2">
-<h2 id="orgb5fa639"><span class="section-number-2">4.</span> Flow Matching Algorithm</h2>
+<div id="outline-container-orgb4a900a" class="outline-2">
+<h2 id="orgb4a900a"><span class="section-number-2">4.</span> Flow Matching Algorithm</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 So now, we can describe the training and inference algorithm with flow matching.
 </p>
 </div>
-<div id="outline-container-orgc8959a5" class="outline-3">
-<h3 id="orgc8959a5"><span class="section-number-3">4.1.</span> Training</h3>
+<div id="outline-container-org8038bc2" class="outline-3">
+<h3 id="org8038bc2"><span class="section-number-3">4.1.</span> Training</h3>
 <div class="outline-text-3" id="text-4-1">
 <ol class="org-ol">
 <li>Sample a ground truth \(x_{1}\) from dataset</li>
@@ -348,8 +351,8 @@ So now, we can describe the training and inference algorithm with flow matching.
 </ol>
 </div>
 </div>
-<div id="outline-container-org9d7de23" class="outline-3">
-<h3 id="org9d7de23"><span class="section-number-3">4.2.</span> Inference</h3>
+<div id="outline-container-org3388883" class="outline-3">
+<h3 id="org3388883"><span class="section-number-3">4.2.</span> Inference</h3>
 <div class="outline-text-3" id="text-4-2">
 <ol class="org-ol">
 <li>Sample an initial noise \(x_{0}\)</li>

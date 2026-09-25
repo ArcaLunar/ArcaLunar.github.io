@@ -64,6 +64,254 @@ body.site-home .site-search:focus {
   box-shadow: 0 0 0 3px rgba(82, 125, 154, 0.18);
 }
 
+/* The search bar's tag filter (see enhanceTagFilter in home.js): home.js
+   wraps each .site-search in .site-search-wrap, which takes over the
+   input's bottom margin so the button and picker can position against it. */
+body.site-home .site-search-wrap {
+  position: relative;
+  margin: 0 0 2.5rem;
+}
+
+body.site-home .site-search-wrap > .site-search {
+  margin: 0;
+  padding-right: 3.2rem;
+}
+
+body.site-home .site-search-filter {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1.9rem;
+  min-width: 1.9rem;
+  padding: 0 0.45rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--site-dim);
+  font-family: var(--site-mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+body.site-home .site-search-filter svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/* Tags selected: a soft accent, not the full --site-accent, so the button
+   only hints that a filter is on. */
+body.site-home .site-search-filter.is-active {
+  color: #8eaec3;
+}
+
+body.site-home .site-search-filter:hover,
+body.site-home .site-search-filter[aria-expanded="true"] {
+  color: var(--site-accent);
+}
+
+body.site-home .site-search-filter:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 1px;
+}
+
+body.site-home .site-search-filter-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+body.site-home .site-search-filter-count[hidden] {
+  display: none;
+}
+
+body.site-home .site-tag-picker {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  box-sizing: border-box;
+  width: min(24rem, 100%);
+  padding: 0.75rem;
+  border: 1px solid var(--site-rule);
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow:
+    0 12px 32px -14px rgba(27, 31, 35, 0.28),
+    0 2px 6px rgba(27, 31, 35, 0.06);
+}
+
+body.site-home .site-tag-picker[hidden] {
+  display: none;
+}
+
+body.site-home .site-tag-picker-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 0.55rem;
+  font-family: var(--site-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--site-ink);
+}
+
+body.site-home .site-tag-picker-clear {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--site-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--site-accent);
+  cursor: pointer;
+}
+
+body.site-home .site-tag-picker-clear:disabled {
+  color: var(--site-rule);
+  cursor: default;
+}
+
+body.site-home .site-tag-picker-find {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--site-rule);
+  border-radius: 0.35rem;
+  background: var(--site-paper);
+  font-family: var(--site-mono);
+  font-size: 0.78rem;
+  color: var(--site-ink);
+}
+
+body.site-home .site-tag-picker-find:focus {
+  outline: none;
+  border-color: var(--site-accent);
+}
+
+body.site-home .site-tag-picker-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.35rem;
+  max-height: 14rem;
+  overflow-y: auto;
+  padding: 0.1rem;
+}
+
+body.site-home .site-tag-option {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--site-rule);
+  border-radius: 0.3rem;
+  background: #fff;
+  font-family: var(--site-mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--site-ink);
+  cursor: pointer;
+}
+
+body.site-home .site-tag-option .name::before {
+  content: "#";
+  margin-right: 0.1em;
+  color: var(--site-dim);
+}
+
+body.site-home .site-tag-option .count {
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-dim);
+}
+
+body.site-home .site-tag-option:hover {
+  border-color: var(--site-accent);
+  color: var(--site-accent);
+}
+
+body.site-home .site-tag-option[aria-pressed="true"] {
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: #fff;
+}
+
+body.site-home .site-tag-option[aria-pressed="true"] .name::before,
+body.site-home .site-tag-option[aria-pressed="true"] .count {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+body.site-home .site-tag-picker-empty {
+  margin: 0;
+  padding: 0.4rem 0.1rem;
+  font-size: 0.8rem;
+  color: var(--site-dim);
+}
+
+body.site-home .site-tag-picker-hint {
+  margin: 0.65rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--site-rule);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--site-dim);
+}
+
+body.site-home .site-tag-picker-hint code {
+  padding: 0 0.25em;
+  border-radius: 0.2rem;
+  background: var(--site-code-tint);
+  font-family: var(--site-mono);
+  font-size: 0.95em;
+  color: var(--site-code-ink);
+}
+
+/* A post's #+FILETAGS, pinned to its card's top-right corner (see
+   `my/org-tags-html' in publish.el). Accent-on-tint mono chips read as
+   metadata next to the serif title; clicking one toggles it in the
+   panel's tag filter, and the ones currently filtered on fill in. */
+body.site-home .site-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+body.site-home .site-tag {
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.25rem;
+  background: rgba(82, 125, 154, 0.1);
+  font-family: var(--site-mono);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: var(--site-accent);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body.site-home .site-tag::before {
+  content: "#";
+  margin-right: 0.1em;
+  opacity: 0.55;
+}
+
+body.site-home .site-tag:hover {
+  background: rgba(82, 125, 154, 0.2);
+}
+
+body.site-home .site-tag.is-active {
+  background: var(--site-accent);
+  color: #fff;
+}
+
 body.site-home h2 {
   font-size: 1.1rem;
   font-weight: 600;
@@ -124,6 +372,34 @@ body.site-home .site-recent li a:hover {
   color: var(--site-accent);
 }
 
+/* Post titles signal hover by color alone: drop base.css's global
+   a:hover underline + dotted border-bottom on the card links. */
+body.site-home .site-recent li > a:hover,
+body.site-home .site-index a.post-row:hover {
+  text-decoration: none;
+  border-bottom: none;
+}
+
+/* Title takes the remaining width (wrapping inside it if long), so the
+   tags always sit at the card's top-right rather than wrapping below. */
+body.site-home .site-recent li > a {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+body.site-home .site-recent li > .site-tags {
+  flex: 0 1 auto;
+  max-width: 45%;
+}
+
+body.site-home .site-recent-empty {
+  margin: 0;
+  padding: 2rem 0.5rem;
+  text-align: center;
+  color: var(--site-dim);
+  font-size: 0.88rem;
+}
+
 body.site-home .site-recent li .site-desc {
   flex-basis: 100%;
   margin-top: 0.15rem;
@@ -139,18 +415,20 @@ body.site-home .site-recent li .site-desc {
  * a nested nested list would — every row here is a direct child of
  * whatever folder is currently open. */
 
+/* No box of its own: the browser sits directly on the page, its text
+   flush with the search bar and title above it (like Recently Updated).
+   Hover highlights bleed --site-index-bleed past that edge instead (see
+   the ::before rules below), so the tint still has breathing room without
+   pulling the text inward. */
 body.site-home .site-index {
-  border: 1px solid var(--site-rule);
-  border-radius: 0.6rem;
-  padding: 0.3rem 0.7rem;
-  background: #fff;
+  --site-index-bleed: 0.6rem;
 }
 
 body.site-home .site-index-bar {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.6rem 0;
+  padding: 0 0 0.75rem;
   border-bottom: 1px solid var(--site-rule);
 }
 
@@ -164,7 +442,7 @@ body.site-home .site-index-back {
   padding: 0;
   border: 1px solid var(--site-rule);
   border-radius: 0.45rem;
-  background: #fff;
+  background: transparent;
   color: var(--site-ink);
   cursor: pointer;
 }
@@ -251,12 +529,33 @@ body.site-home .site-index li.folder {
   border-bottom: 1px solid var(--site-rule);
 }
 
+/* A post card is title row | tags on top, with anything else (the
+   search-result path above, the description below) spanning both. Kept
+   outside the row's <a> so a tag chip is its own click target. */
+body.site-home .site-index li.post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  align-items: baseline;
+}
+
+body.site-home .site-index li.post[hidden] {
+  display: none;
+}
+
+body.site-home .site-index li.post > :not(.row):not(.site-tags) {
+  grid-column: 1 / -1;
+}
+
+body.site-home .site-index li.post > .site-tags {
+  max-width: 16rem;
+}
+
 body.site-home .site-index .row {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.6rem 0.15rem;
-  border-radius: 0.4rem;
+  padding: 0.6rem 0;
   text-decoration: none;
   color: inherit;
 }
@@ -271,18 +570,37 @@ body.site-home .site-index .row[hidden] {
   display: none;
 }
 
-body.site-home .site-index .folder-row:hover,
-body.site-home .site-index .folder-row:focus-visible {
+/* Hover/focus tint, drawn on a ::before that bleeds past the text edge.
+   A post's covers the whole card — title, date, tags and description —
+   not just the title bar, since the description is a separate element
+   below the link rather than part of it. `isolation' keeps the z-index:-1
+   tint inside its own card rather than behind the page background. */
+body.site-home .site-index .folder-row,
+body.site-home .site-index li.post {
+  position: relative;
+  isolation: isolate;
+}
+
+body.site-home .site-index .folder-row::before,
+body.site-home .site-index li.post::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--site-index-bleed));
+  border-radius: 0.4rem;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+body.site-home .site-index .folder-row:hover::before,
+body.site-home .site-index .folder-row:focus-visible::before,
+body.site-home .site-index li.post:hover::before,
+body.site-home .site-index li.post:focus-within::before {
   background: var(--site-mono-tint);
 }
 
-/* A post's hover/focus highlight covers the whole card — title, date, and
-   description together — not just the title bar, since the description
-   is a separate element below the link rather than part of it. */
-body.site-home .site-index li.post:hover,
-body.site-home .site-index li.post:focus-within {
-  background: var(--site-mono-tint);
-  border-radius: 0.4rem;
+body.site-home .site-index .folder-row:focus-visible {
+  outline: none;
 }
 
 body.site-home .site-index .folder-row {
@@ -353,7 +671,6 @@ body.site-home .site-index .post-row .date {
 body.site-home .site-index .site-desc {
   display: -webkit-box;
   margin: -0.1rem 0 0.5rem;
-  padding: 0 0.15rem;
   font-family: var(--site-sans);
   font-weight: 400;
   font-size: 0.8rem;
@@ -369,7 +686,7 @@ body.site-home .site-index .site-desc {
    nesting to show where a post actually is. */
 body.site-home .site-index .result-path {
   display: block;
-  padding: 0 0.15rem;
+  padding-top: 0.5rem;
   font-family: var(--site-mono);
   font-size: 0.68rem;
   color: var(--site-accent);
@@ -386,6 +703,25 @@ body.site-home .site-index-empty {
 @media (max-width: 640px) {
   body.site-home #content {
     padding: 2rem 1.1rem 3.5rem;
+  }
+
+  /* Too narrow to share the title's line: tags drop to their own row
+     under the title, left-aligned. */
+  body.site-home .site-recent li > .site-tags {
+    flex-basis: 100%;
+    max-width: none;
+    justify-content: flex-start;
+    margin-top: 0.3rem;
+  }
+
+  body.site-home .site-index li.post {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.site-home .site-index li.post > .site-tags {
+    justify-content: flex-start;
+    max-width: none;
+    margin: -0.25rem 0 0.4rem;
   }
 
   body.site-home #content > h1.title {

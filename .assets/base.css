@@ -19,7 +19,7 @@ body {
   margin: 2% auto;
   font-size: 14px;
   line-height: 1.4em;
-  font-family: "Anthropic Serif Text", "Georgia", "LXGW Wenkai", serif;
+  font-family: "Lora", "Anthropic Serif Text", "Georgia", "LXGW Wenkai", serif;
   color: #333;
 }
 @media screen and (min-width: 600px) {

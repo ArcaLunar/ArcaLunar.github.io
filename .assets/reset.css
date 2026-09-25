@@ -1,6 +1,8 @@
 /* Generic cross-browser reset (normalize.css-style). Has no opinion about
  * this site's look; load before base.css so its rules can be overridden. */
 
+
+
 html {
   font-family: sans-serif;
   line-height: 1.15;
@@ -97,7 +99,7 @@ code,
 kbd,
 pre,
 samp {
-  font-family: "Jetbrains Mono", "LXGW Wenkai Mono", monospace;
+  font-family: "Consolas", "LXGW Wenkai Mono", monospace;
   font-size: 1em;
 }
 figure {

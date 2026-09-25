@@ -202,9 +202,12 @@
 <link rel="stylesheet" type="text/css" href="../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../.assets/favicon.png"/>
 <script src="../../.assets/foldable-lists.js"></script>
 <script src="../../.assets/home.js"></script>
 <script src="../../.assets/article.js"></script>
@@ -220,12 +223,15 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0f3cfb2">1. What Is JEV? What Does It Do?</a></li>
+<li><a href="#org8af1419">1. What Is JEV? What Does It Do?</a></li>
+<li><a href="#org92f437c">2. Weird Hype</a></li>
+<li><a href="#orga4022e2">3. RLCD</a></li>
+<li><a href="#org33291c7">4. Conclusion</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org0f3cfb2" class="outline-2">
-<h2 id="org0f3cfb2"><span class="section-number-2">1.</span> What Is JEV? What Does It Do?</h2>
+<div id="outline-container-org8af1419" class="outline-2">
+<h2 id="org8af1419"><span class="section-number-2">1.</span> What Is JEV? What Does It Do?</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 JEV is a model introduced by TypeSafe AI. According to the official, it&rsquo;s inspired by the <b>two systems of thinking</b>:
@@ -237,11 +243,55 @@ JEV is a model introduced by TypeSafe AI. According to the official, it&rsquo;s 
 </ul>
 
 <p>
-Recent LLMs specialize on system two tasks, i.e., coding agents, office agents.
+Recent LLMs specialize on system two tasks, i.e., coding agents, office agents. But for system one tasks, it&rsquo;s more like classification rather than reasoning. So there seems to be an ability mismatch. In addition, the next-token-prediction nature of LLMs makes structured output more difficult.
+</p>
+
+<p>
+So this is the gap that JEV tries to handle. As claimed by TypeSafe AI, it receives structured input, and produces structured output. The JEV model is trained with a so-called &ldquo;Reinforcement Learning for Calibration Decisions&rdquo; (RLCD).
 </p>
 </div>
 </div>
+<div id="outline-container-org92f437c" class="outline-2">
+<h2 id="org92f437c"><span class="section-number-2">2.</span> Weird Hype</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+From my perspective, JEV seems to be just a hype. Hallucination is somehow <b>intrinsic</b> to the Transformers. As long as the backbone is a Transformer, the &ldquo;no hallucination&rdquo; claim is probably applicable to outputs.
+</p>
+
+<p>
+In fact, we don&rsquo;t even need a very complex archtecture to do this (I mean structured output). For example, we can simply utilize a LLM backbone but instead of autoregressive generation, we just need to train a classification or a regression head for &ldquo;noul&rdquo; tasks (yes-or-no questions); or just multiple vector similarity calculators for &ldquo;choices&rdquo; tasks with possibly softmax to ensure probability sum up to 1; &hellip; There&rsquo;s already open-source competitor that can do the same thing<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup>.
+</p>
+
+<p>
+What I mean here is that, it&rsquo;s very easy to simply output the score/confidence and let deterministic programs format scores into JSON. From the users&rsquo; point of view, Jev is equal to BERT + a JSON constructor. Then what&rsquo;s the advantage of Jev?
+</p>
 </div>
+</div>
+<div id="outline-container-orga4022e2" class="outline-2">
+<h2 id="orga4022e2"><span class="section-number-2">3.</span> RLCD</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+Let&rsquo;s move on to RLCD. Obviously, it&rsquo;s proposed to train their Jev model. But to be honest, the whole kind of task is so simple that I think any model can overfit on such tasks. Before RLCD is revealed, I would put a question mark here.
+</p>
+</div>
+</div>
+<div id="outline-container-org33291c7" class="outline-2">
+<h2 id="org33291c7"><span class="section-number-2">4.</span> Conclusion</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+To conclude, I didn&rsquo;t see any competitive edge over just adding a simple head and a deterministic constructor. It&rsquo;s &hellip; weird to see so many people hyping this.
+</p>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara"><a href="https://github.com/Zefan-Cai/Open-Jev">Github Zefan-Cai/Open-Jev</a>.</p></div></div>
+
+
+</div>
+</div></div>
 <div id="postamble" class="status">
 <p class="date">Date: 2026-09-21 Mon</p>
 <p class="author">Author: ArcaLunar</p>

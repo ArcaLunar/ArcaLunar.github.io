@@ -200,9 +200,12 @@
 <link rel="stylesheet" type="text/css" href="../../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../../.assets/favicon.png"/>
 <script src="../../../../.assets/foldable-lists.js"></script>
 <script src="../../../../.assets/home.js"></script>
 <script src="../../../../.assets/article.js"></script>
@@ -220,13 +223,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org64323dd">1. Context-Free Grammars (CFGs)</a>
+<li><a href="#org2450084">1. Context-Free Grammars (CFGs)</a>
 <ul>
-<li><a href="#orgb10c0d7">1.1. Derivation</a></li>
-<li><a href="#orgd648f26">1.2. Ambiguity</a></li>
+<li><a href="#orge8180b1">1.1. Derivation</a></li>
+<li><a href="#orgaa332ab">1.2. Ambiguity</a></li>
 </ul>
 </li>
-<li><a href="#orgdd831af">2. Parsing: Classic Methods</a></li>
+<li><a href="#org34a7664">2. Parsing: Classic Methods</a></li>
 </ul>
 </div>
 </div>
@@ -261,8 +264,8 @@
 </tr>
 </tbody>
 </table>
-<div id="outline-container-org64323dd" class="outline-2">
-<h2 id="org64323dd"><span class="section-number-2">1.</span> Context-Free Grammars (CFGs)</h2>
+<div id="outline-container-org2450084" class="outline-2">
+<h2 id="org2450084"><span class="section-number-2">1.</span> Context-Free Grammars (CFGs)</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 parsers must distinguish between valid and invalid strings of tokens. So we need <span class="underline">a language for describing valid string of tokens</span>, and <span class="underline">a method for distinguish valid from invalid strings of tokens</span>.
@@ -304,8 +307,8 @@ Let \(G\) be a context-free grammar with start symbol \(S\), then the language o
 \]
 </p>
 </div>
-<div id="outline-container-orgb10c0d7" class="outline-3">
-<h3 id="orgb10c0d7"><span class="section-number-3">1.1.</span> Derivation</h3>
+<div id="outline-container-orge8180b1" class="outline-3">
+<h3 id="orge8180b1"><span class="section-number-3">1.1.</span> Derivation</h3>
 <div class="outline-text-3" id="text-1-1">
 <dl class="org-dl">
 <dt>Derivation</dt><dd>A derivation is a sequence of productions.</dd>
@@ -317,8 +320,8 @@ Left-most and right-most derivations are equivalent.
 </p>
 </div>
 </div>
-<div id="outline-container-orgd648f26" class="outline-3">
-<h3 id="orgd648f26"><span class="section-number-3">1.2.</span> Ambiguity</h3>
+<div id="outline-container-orgaa332ab" class="outline-3">
+<h3 id="orgaa332ab"><span class="section-number-3">1.2.</span> Ambiguity</h3>
 <div class="outline-text-3" id="text-1-2">
 <dl class="org-dl">
 <dt>Ambiguity</dt><dd>A grammar is ambiguous if it has more than one parse tree for some string.</dd>
@@ -330,8 +333,8 @@ Solution: <i>precedence</i> and <i>associativity declaration</i>.
 </div>
 </div>
 </div>
-<div id="outline-container-orgdd831af" class="outline-2">
-<h2 id="orgdd831af"><span class="section-number-2">2.</span> Parsing: Classic Methods</h2>
+<div id="outline-container-org34a7664" class="outline-2">
+<h2 id="org34a7664"><span class="section-number-2">2.</span> Parsing: Classic Methods</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li><a href="Recursive Descent Parsing.html#ID-24f4e7f5-3d29-4de9-a32e-3cae5568cc98">Recursive Descent Parsing</a></li>

@@ -82,6 +82,297 @@ document.addEventListener('DOMContentLoaded', function () {
     return record ? text + ' ' + record.content : text;
   }
 
+  // Tags: every post card carries <span class="site-tags" data-tags="a,b">
+  // (see `my/org-tags-html' in publish.el). A query can filter on them with
+  // `tag:a,b' (spaces around the commas are fine, and several `tag:' tokens
+  // merge), alongside ordinary words, which still search title/description/
+  // content. A post must carry every listed tag — the same AND the plain
+  // search words already use. The filter button in each search bar only
+  // rewrites that `tag:' token, so the input text stays the single source
+  // of truth for both ways of filtering.
+  function postTags(li) {
+    var el = li.querySelector('.site-tags');
+    var raw = el && el.getAttribute('data-tags');
+    return raw ? raw.split(',') : [];
+  }
+
+  // Lower-cased tag -> its spelling in #+FILETAGS, across every post.
+  var knownTagCache;
+
+  function knownTags() {
+    if (!knownTagCache) {
+      knownTagCache = new Map();
+      document.querySelectorAll('.site-tags').forEach(function (el) {
+        (el.getAttribute('data-tags') || '').split(',').forEach(function (tag) {
+          var key = tag.toLowerCase();
+          if (tag && !knownTagCache.has(key)) knownTagCache.set(key, tag);
+        });
+      });
+    }
+
+    return knownTagCache;
+  }
+
+  function parseQuery(raw) {
+    var tags = [];
+    var text = raw.replace(
+      /(^|\s)tags?:([^\s,]*(?:\s*,\s*[^\s,]*)*)/gi,
+      function (_, lead, list) {
+        list.split(',').forEach(function (tag) {
+          var key = tag.trim().toLowerCase();
+          if (key && tags.indexOf(key) === -1) tags.push(key);
+        });
+        return lead;
+      });
+
+    return { text: text.replace(/\s+/g, ' ').trim(), tags: tags };
+  }
+
+  // Exact (case-insensitive) match on a known tag. A term that isn't one —
+  // e.g. `tag:mat' while still typing — matches as a prefix instead, so the
+  // list narrows as you type rather than going blank until the name is done.
+  function tagMatchesTerm(tag, term) {
+    return tag === term || (!knownTags().has(term) && tag.indexOf(term) === 0);
+  }
+
+  function matchesTags(filterTags, li) {
+    if (!filterTags.length) return true;
+
+    var tags = postTags(li).map(function (tag) { return tag.toLowerCase(); });
+    return filterTags.every(function (term) {
+      return tags.some(function (tag) { return tagMatchesTerm(tag, term); });
+    });
+  }
+
+  function matchesPost(parsed, li, searchIndex) {
+    return matchesTags(parsed.tags, li) &&
+      matchesQuery(parsed.text, searchTextFor(li, searchIndex));
+  }
+
+  function markActiveTags(root, filterTags) {
+    root.querySelectorAll('.site-tags .site-tag').forEach(function (chip) {
+      var tag = chip.textContent.toLowerCase();
+      chip.classList.toggle('is-active', filterTags.some(function (term) {
+        return tagMatchesTerm(tag, term);
+      }));
+    });
+  }
+
+  // Rewrites INPUT's `tag:' token to TAGS (dropping any half-typed name
+  // that isn't a real tag), keeps the rest of the query, and re-runs the
+  // search through the input's own listener.
+  function setQueryTags(input, tags) {
+    var known = knownTags();
+    var names = tags
+      .filter(function (key) { return known.has(key); })
+      .map(function (key) { return known.get(key); });
+    var text = parseQuery(input.value).text;
+
+    input.value = names.length
+      ? 'tag:' + names.join(',') + ' ' + text
+      : text;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function toggleQueryTag(input, key) {
+    var tags = parseQuery(input.value).tags;
+    var at = tags.indexOf(key);
+
+    if (at === -1) tags.push(key);
+    else tags.splice(at, 1);
+    setQueryTags(input, tags);
+  }
+
+  // Clicking a tag chip on a card toggles it in that panel's search.
+  document.addEventListener('click', function (e) {
+    var chip = e.target.closest && e.target.closest('.site-tags .site-tag');
+    var panel = chip && chip.closest('.site-panel');
+    var input = panel && panel.querySelector('.site-search');
+
+    if (!input) return;
+    e.preventDefault();
+    toggleQueryTag(input, chip.textContent.toLowerCase());
+  });
+
+  // Wraps SEARCH-INPUT with a filter button inside its right edge, which
+  // opens a tag picker. GET-POSTS returns the post <li>s currently in scope
+  // — every post for Recently Updated, the open folder's (recursive) posts
+  // for All Notes — so the picker only offers tags that can actually match.
+  // Returns a `sync(tags)' for the list's filter to call whenever the query
+  // changes, including programmatic resets that fire no input event.
+  function enhanceTagFilter(searchInput, getPosts) {
+    var wrap = document.createElement('div');
+    var button = document.createElement('button');
+    var badge = document.createElement('span');
+    var picker = document.createElement('div');
+    var head = document.createElement('div');
+    var clearBtn = document.createElement('button');
+    var finder = document.createElement('input');
+    var options = document.createElement('div');
+    var hint = document.createElement('p');
+    var selected = [];
+
+    wrap.className = 'site-search-wrap';
+    searchInput.parentNode.insertBefore(wrap, searchInput);
+    wrap.appendChild(searchInput);
+
+    button.type = 'button';
+    button.className = 'site-search-filter';
+    button.title = 'Filter by tags';
+    button.setAttribute('aria-label', 'Filter by tags');
+    button.setAttribute('aria-haspopup', 'true');
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', searchInput.id + '-tags');
+    button.innerHTML =
+      '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path d="M2.5 3.5h11L9.25 8.6v3.9l-2.5 1.25V8.6L2.5 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '</svg>';
+    badge.className = 'site-search-filter-count';
+    badge.hidden = true;
+    button.appendChild(badge);
+    wrap.appendChild(button);
+
+    picker.id = searchInput.id + '-tags';
+    picker.className = 'site-tag-picker';
+    picker.hidden = true;
+
+    head.className = 'site-tag-picker-head';
+    head.innerHTML = '<span>Filter by tags</span>';
+    clearBtn.type = 'button';
+    clearBtn.className = 'site-tag-picker-clear';
+    clearBtn.textContent = 'Clear';
+    head.appendChild(clearBtn);
+
+    finder.type = 'search';
+    finder.className = 'site-tag-picker-find';
+    finder.placeholder = 'Find a tag…';
+    finder.autocomplete = 'off';
+    finder.spellcheck = false;
+    finder.setAttribute('aria-label', 'Find a tag');
+
+    options.className = 'site-tag-picker-options';
+    options.setAttribute('role', 'group');
+    options.setAttribute('aria-label', 'Tags');
+
+    hint.className = 'site-tag-picker-hint';
+    hint.innerHTML =
+      'Or type <code>tag:a,b</code> in the search bar. ' +
+      'Posts must carry every selected tag.';
+
+    picker.appendChild(head);
+    picker.appendChild(finder);
+    picker.appendChild(options);
+    picker.appendChild(hint);
+    wrap.appendChild(picker);
+
+    function renderOptions() {
+      var counts = new Map();
+      var needle = finder.value.trim().toLowerCase();
+
+      getPosts().forEach(function (li) {
+        postTags(li).forEach(function (tag) {
+          var key = tag.toLowerCase();
+          counts.set(key, (counts.get(key) || 0) + 1);
+        });
+      });
+      // A selected tag stays listed even outside the current scope, so it
+      // can always be unticked from here.
+      selected.forEach(function (key) {
+        if (knownTags().has(key) && !counts.has(key)) counts.set(key, 0);
+      });
+
+      var keys = Array.from(counts.keys())
+        .filter(function (key) { return !needle || key.indexOf(needle) !== -1; })
+        .sort(function (a, b) {
+          return counts.get(b) - counts.get(a) || a.localeCompare(b);
+        });
+
+      options.innerHTML = '';
+
+      if (!keys.length) {
+        var empty = document.createElement('p');
+        empty.className = 'site-tag-picker-empty';
+        empty.textContent = counts.size ? 'No tags match “' + finder.value.trim() + '”.' : 'No tagged posts here.';
+        options.appendChild(empty);
+        return;
+      }
+
+      keys.forEach(function (key) {
+        var option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'site-tag-option';
+        option.dataset.tag = key;
+        option.innerHTML = '<span class="name"></span><span class="count"></span>';
+        option.querySelector('.name').textContent = knownTags().get(key) || key;
+        option.querySelector('.count').textContent = counts.get(key);
+        option.addEventListener('click', function () {
+          toggleQueryTag(searchInput, key);
+        });
+        options.appendChild(option);
+      });
+
+      markOptions();
+    }
+
+    function markOptions() {
+      options.querySelectorAll('.site-tag-option').forEach(function (option) {
+        option.setAttribute(
+          'aria-pressed', String(selected.indexOf(option.dataset.tag) !== -1));
+      });
+    }
+
+    function open() {
+      picker.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      finder.value = '';
+      renderOptions();
+      finder.focus();
+    }
+
+    function close(refocus) {
+      picker.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      if (refocus) button.focus();
+    }
+
+    button.addEventListener('click', function () {
+      if (picker.hidden) open();
+      else close();
+    });
+
+    clearBtn.addEventListener('click', function () {
+      setQueryTags(searchInput, []);
+    });
+
+    finder.addEventListener('input', renderOptions);
+
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !picker.hidden) {
+        e.preventDefault();
+        close(true);
+      }
+    });
+
+    // composedPath, not wrap.contains(e.target): the clicked element may
+    // already be detached by the time this runs (e.g. an empty-state
+    // message replaced on re-render).
+    document.addEventListener('click', function (e) {
+      if (!picker.hidden && e.composedPath().indexOf(wrap) === -1) close();
+    });
+
+    return {
+      sync: function (tags) {
+        selected = tags;
+        var active = tags.some(function (key) { return knownTags().has(key); });
+        button.classList.toggle('is-active', active);
+        badge.hidden = !tags.length;
+        badge.textContent = tags.length ? String(tags.length) : '';
+        clearBtn.disabled = !tags.length;
+        markOptions();
+      }
+    };
+  }
+
   function enhanceRecentList() {
     var BATCH_SIZE = 8;
     var recent = document.querySelector('.site-recent');
@@ -132,6 +423,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!searchInput) return;
 
+    var tagFilter = enhanceTagFilter(searchInput, function () { return items; });
+    var emptyNote = document.createElement('p');
+    emptyNote.className = 'site-recent-empty';
+    emptyNote.hidden = true;
+    recent.appendChild(emptyNote);
+
     var searchIndex = null;
     loadSearchIndex(function (data) {
       searchIndex = data;
@@ -143,9 +440,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     function applyFilter(rawQuery) {
-      var query = rawQuery.trim();
+      var parsed = parseQuery(rawQuery);
 
-      if (!query) {
+      tagFilter.sync(parsed.tags);
+      markActiveTags(recent, parsed.tags);
+
+      if (!parsed.text && !parsed.tags.length) {
+        emptyNote.hidden = true;
         if (searching && lazyEnabled) {
           items.forEach(function (li, index) { li.hidden = index >= shown; });
           if (shown < items.length) {
@@ -167,9 +468,14 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       searching = true;
 
+      var matchCount = 0;
       items.forEach(function (li) {
-        li.hidden = !matchesQuery(query, searchTextFor(li, searchIndex));
+        li.hidden = !matchesPost(parsed, li, searchIndex);
+        if (!li.hidden) matchCount += 1;
       });
+
+      emptyNote.hidden = matchCount > 0;
+      emptyNote.textContent = 'No posts match “' + rawQuery.trim() + '”.';
     }
   }
 
@@ -243,6 +549,12 @@ document.addEventListener('DOMContentLoaded', function () {
     resultsList.className = 'site-index-results';
     resultsList.hidden = true;
     panel.insertBefore(resultsList, rootList);
+
+    var tagFilter = enhanceTagFilter(searchInput, function () {
+      var all = [];
+      collectPosts(currentEntry().list, [], all);
+      return all.map(function (item) { return item.li; });
+    });
 
     restructureList(rootList);
     showLevel();
@@ -320,7 +632,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
 
       renderCrumbs();
-      searchInput.placeholder = 'Search in ' + currentEntry().name + '…';
+      searchInput.placeholder = 'Search in ' + currentEntry().name + '… (or tag:name)';
       applyFilter(searchInput.value);
     }
 
@@ -426,18 +738,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function applyFilter(rawQuery) {
       var query = rawQuery.trim();
+      var parsed = parseQuery(query);
       var entry = currentEntry();
 
-      if (!query) {
+      tagFilter.sync(parsed.tags);
+
+      if (!parsed.text && !parsed.tags.length) {
         resultsList.hidden = true;
         entry.list.hidden = false;
+        markActiveTags(panel, []);
         return;
       }
 
       var all = [];
       collectPosts(entry.list, [], all);
       var matches = all.filter(function (item) {
-        return matchesQuery(query, searchTextFor(item.li, searchIndex));
+        return matchesPost(parsed, item.li, searchIndex);
       });
 
       entry.list.hidden = true;
@@ -470,6 +786,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         resultsList.appendChild(clone);
       });
+
+      markActiveTags(panel, parsed.tags);
     }
   }
 });

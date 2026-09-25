@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../.assets/favicon.png"/>
 <script src="../../.assets/foldable-lists.js"></script>
 <script src="../../.assets/home.js"></script>
 <script src="../../.assets/article.js"></script>
@@ -219,16 +222,16 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org905f6ac">1. <code>message</code> Function</a></li>
-<li><a href="#orgf575b88">2. <code>insert</code> Function</a></li>
-<li><a href="#org290ccfe">3. Print to Buffer</a></li>
-<li><a href="#orgdecf273">4. Print to Warnings Buffer</a></li>
-<li><a href="#orgab39199">5. Temporarily Specify a Buffer for Output</a></li>
+<li><a href="#orga0e3fc0">1. <code>message</code> Function</a></li>
+<li><a href="#org86105c4">2. <code>insert</code> Function</a></li>
+<li><a href="#orgc426bfa">3. Print to Buffer</a></li>
+<li><a href="#org7cffe93">4. Print to Warnings Buffer</a></li>
+<li><a href="#orgbcf6caa">5. Temporarily Specify a Buffer for Output</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org905f6ac" class="outline-2">
-<h2 id="org905f6ac"><span class="section-number-2">1.</span> <code>message</code> Function</h2>
+<div id="outline-container-orga0e3fc0" class="outline-2">
+<h2 id="orga0e3fc0"><span class="section-number-2">1.</span> <code>message</code> Function</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Its signature is
@@ -247,8 +250,8 @@ It displays a message at the bottom of the screen, as well as into the <code>*Me
 </p>
 </div>
 </div>
-<div id="outline-container-orgf575b88" class="outline-2">
-<h2 id="orgf575b88"><span class="section-number-2">2.</span> <code>insert</code> Function</h2>
+<div id="outline-container-org86105c4" class="outline-2">
+<h2 id="org86105c4"><span class="section-number-2">2.</span> <code>insert</code> Function</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 <code>insert</code> function inserts string to current buffer <i>at cursor position</i>.
@@ -267,8 +270,8 @@ It has signature
 </div>
 </div>
 </div>
-<div id="outline-container-org290ccfe" class="outline-2">
-<h2 id="org290ccfe"><span class="section-number-2">3.</span> Print to Buffer</h2>
+<div id="outline-container-orgc426bfa" class="outline-2">
+<h2 id="orgc426bfa"><span class="section-number-2">3.</span> Print to Buffer</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 The <code>print</code> function has signature
@@ -301,8 +304,8 @@ It also has sibling functions: <code>prin1</code> function acts like <code>print
 </p>
 </div>
 </div>
-<div id="outline-container-orgdecf273" class="outline-2">
-<h2 id="orgdecf273"><span class="section-number-2">4.</span> Print to Warnings Buffer</h2>
+<div id="outline-container-org7cffe93" class="outline-2">
+<h2 id="org7cffe93"><span class="section-number-2">4.</span> Print to Warnings Buffer</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Use the <code>warn</code> function, print messages to <code>*Warnings*</code> buffer.
@@ -317,8 +320,8 @@ Use the <code>warn</code> function, print messages to <code>*Warnings*</code> bu
 </div>
 </div>
 </div>
-<div id="outline-container-orgab39199" class="outline-2">
-<h2 id="orgab39199"><span class="section-number-2">5.</span> Temporarily Specify a Buffer for Output</h2>
+<div id="outline-container-orgbcf6caa" class="outline-2">
+<h2 id="orgbcf6caa"><span class="section-number-2">5.</span> Temporarily Specify a Buffer for Output</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 This feature is akin to <code>with ... as ...</code> feature in Python. It <span class="underline">binds standard output to a specified buffer</span>, evaluates the body, and then show that buffer. The buffer is cleared before getting printed to; <code>print</code> functions print to this buffer by default.

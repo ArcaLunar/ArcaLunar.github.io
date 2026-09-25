@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -222,25 +225,25 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org6e5f51b">1. Split Operation</a>
+<li><a href="#org9cd4e8f">1. Split Operation</a>
 <ul>
-<li><a href="#org3bd16be">1.1. By Value</a></li>
-<li><a href="#org4770c66">1.2. By Size/Rank</a></li>
+<li><a href="#orgca52007">1.1. By Value</a></li>
+<li><a href="#org1bcb49c">1.2. By Size/Rank</a></li>
 </ul>
 </li>
-<li><a href="#org88dd5fd">2. Merging</a></li>
+<li><a href="#org228b3ff">2. Merging</a></li>
 </ul>
 </div>
 </div>
 <p>
 Non-rotational treap (FHQ Treap) can be used to maintain sequence operations and balanced tree.
 </p>
-<div id="outline-container-org6e5f51b" class="outline-2">
-<h2 id="org6e5f51b"><span class="section-number-2">1.</span> Split Operation</h2>
+<div id="outline-container-org9cd4e8f" class="outline-2">
+<h2 id="org9cd4e8f"><span class="section-number-2">1.</span> Split Operation</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org3bd16be" class="outline-3">
-<h3 id="org3bd16be"><span class="section-number-3">1.1.</span> By Value</h3>
+<div id="outline-container-orgca52007" class="outline-3">
+<h3 id="orgca52007"><span class="section-number-3">1.1.</span> By Value</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Suppose treap root <code>cur</code> and key value <code>key</code>, and we want to split treap into 2 parts \(\le key\) (treap A) and \(\gt key\) (treap B). Also, we assume the treap is already in order.
@@ -251,8 +254,8 @@ Consider the current root. If <code>cur</code> has value smaller than <code>key<
 </p>
 </div>
 </div>
-<div id="outline-container-org4770c66" class="outline-3">
-<h3 id="org4770c66"><span class="section-number-3">1.2.</span> By Size/Rank</h3>
+<div id="outline-container-org1bcb49c" class="outline-3">
+<h3 id="org1bcb49c"><span class="section-number-3">1.2.</span> By Size/Rank</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 If we want to split by size or rank, we only need to know the <i>size</i> information.
@@ -260,8 +263,8 @@ If we want to split by size or rank, we only need to know the <i>size</i> inform
 </div>
 </div>
 </div>
-<div id="outline-container-org88dd5fd" class="outline-2">
-<h2 id="org88dd5fd"><span class="section-number-2">2.</span> Merging</h2>
+<div id="outline-container-org228b3ff" class="outline-2">
+<h2 id="org228b3ff"><span class="section-number-2">2.</span> Merging</h2>
 </div>
 </div>
 <div id="postamble" class="status">

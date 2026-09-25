@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../.assets/favicon.png"/>
 <script src="../../../.assets/foldable-lists.js"></script>
 <script src="../../../.assets/home.js"></script>
 <script src="../../../.assets/article.js"></script>
@@ -221,8 +224,8 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9d58dc2">1. Generators of Cyclic Groups</a></li>
-<li><a href="#orgadfd048">2. Subgroups of Cyclic Groups</a></li>
+<li><a href="#org306a653">1. Generators of Cyclic Groups</a></li>
+<li><a href="#orgb0b0bc4">2. Subgroups of Cyclic Groups</a></li>
 </ul>
 </div>
 </div>
@@ -232,8 +235,8 @@ Every cyclic group is abelian.
 </p>
 
 </div>
-<div id="outline-container-org9d58dc2" class="outline-2">
-<h2 id="org9d58dc2"><span class="section-number-2">1.</span> Generators of Cyclic Groups</h2>
+<div id="outline-container-org306a653" class="outline-2">
+<h2 id="org306a653"><span class="section-number-2">1.</span> Generators of Cyclic Groups</h2>
 <div class="outline-text-2" id="text-1">
 <div class="theorem">
 <p>
@@ -247,7 +250,7 @@ Let \(G\) be a group and \(a \in G\)
 
 </div>
 
-<div class="corollary" id="orgbd911a5">
+<div class="corollary" id="orgd232f95">
 <p>
 Let \(o(a) = n\), then \(a^{k}=e \implies n \mid k\)
 </p>
@@ -261,7 +264,7 @@ The order of a cyclic group is equal to the order of its generator.
 
 </div>
 
-<div class="lemma" id="orgaf1ce9b">
+<div class="lemma" id="org73aeb5a">
 <p>
 If \(a \in \lang a^{k} \rang\), then \(\lang a \rang \sube \lang a^{k} \rang\)
 </p>
@@ -276,8 +279,8 @@ Let \(G = \lang a \rang\) be a cyclic group of order \(n\). Then, \(G = \lang a^
 </div>
 </div>
 </div>
-<div id="outline-container-orgadfd048" class="outline-2">
-<h2 id="orgadfd048"><span class="section-number-2">2.</span> Subgroups of Cyclic Groups</h2>
+<div id="outline-container-orgb0b0bc4" class="outline-2">
+<h2 id="orgb0b0bc4"><span class="section-number-2">2.</span> Subgroups of Cyclic Groups</h2>
 <div class="outline-text-2" id="text-2">
 <div class="theorem">
 <p>
@@ -292,14 +295,14 @@ Let \(G = \lang a \rang\) be a cyclic group of order \(n\). Then, \(G = \lang a^
 
 </div>
 
-<div class="corollary" id="org766f9d4">
+<div class="corollary" id="org10161b5">
 <p>
 Let \(G\) be a finite cyclic group. Then, the number of distinct subgroups of \(G\) is equal to the number of distinct factors of \(o(G)\).
 </p>
 
 </div>
 
-<div class="corollary" id="org0121c7f">
+<div class="corollary" id="org7f1ceec">
 <p>
 For each positive divisor \(k\) of \(n\), the set \(\lang n/k \rang\) is the subgroup of \(\mathbb{Z}_{n}\) of order \(k\).
 </p>
@@ -322,7 +325,7 @@ If \(m\) is a positive divisor of \(n\), then the number of elements of order \(
 
 <hr />
 
-<div class="note" id="org7723439">
+<div class="note" id="org8a7a70f">
 <p>
 <b>Solve Cyclic Group Related Questions</b>
 </p>
@@ -333,14 +336,14 @@ I find extended Euclidean theorem is always helpful in solving problems related 
 
 </div>
 
-<div class="problem" id="org02f67d8">
+<div class="problem" id="orgc114771">
 <p>
 If \(o(\lang a \rang)=n\), prove that \(\lang a^{k} \rang = \lang a^{\gcd(n,k)} \rang\)
 </p>
 
 </div>
 
-<div class="math-solution" id="orgdf0ff9c">
+<div class="math-solution" id="orgb834e35">
 <p>
 Let \(\gcd(n,k) = d\), then \(k = df, n = dg, f \in \mathbb{Z}, g \in \mathbb{Z}\). And as \(o(\lang a \rang) = n\), so \(a^{n}=e\)
 </p>

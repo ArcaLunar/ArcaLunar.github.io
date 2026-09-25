@@ -200,9 +200,12 @@
 <link rel="stylesheet" type="text/css" href="../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../.assets/favicon.png"/>
 <script src="../../../.assets/foldable-lists.js"></script>
 <script src="../../../.assets/home.js"></script>
 <script src="../../../.assets/article.js"></script>
@@ -217,13 +220,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga24c998">1. <code>std::this_thread</code> namespace</a></li>
-<li><a href="#org541a867">2. <code>std::jthread</code></a></li>
+<li><a href="#orgef636d0">1. <code>std::this_thread</code> namespace</a></li>
+<li><a href="#org00ec0e1">2. <code>std::jthread</code></a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orga24c998" class="outline-2">
-<h2 id="orga24c998"><span class="section-number-2">1.</span> <code>std::this_thread</code> namespace</h2>
+<div id="outline-container-orgef636d0" class="outline-2">
+<h2 id="orgef636d0"><span class="section-number-2">1.</span> <code>std::this_thread</code> namespace</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 <code>this_thread</code> provides functions for accessing the current executing thread.
@@ -236,8 +239,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org541a867" class="outline-2">
-<h2 id="org541a867"><span class="section-number-2">2.</span> <code>std::jthread</code></h2>
+<div id="outline-container-org00ec0e1" class="outline-2">
+<h2 id="org00ec0e1"><span class="section-number-2">2.</span> <code>std::jthread</code></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Threads begin execution <i>immediately</i> upon construction of the associated thread object, starting from the function (top-level function) provided as constructor argument. The returned value of top-level function is ignored. If it terminates by <i>throwing an exception</i>, <code>std::terminate()</code> is called. The top-level function may also communicate its returned value or an exception to the caller via <code>std::promise</code> or by modifying shared variables.

@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -222,28 +225,28 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb70b96f">1. Diffusion Models - An Overview from Likelihood-Based Perspective</a>
+<li><a href="#orgd2a8f25">1. Diffusion Models - An Overview from Likelihood-Based Perspective</a>
 <ul>
-<li><a href="#org5b2f6da">1.1. Forward process</a></li>
-<li><a href="#org82bd5d2">1.2. Reverse process</a></li>
+<li><a href="#org02725a3">1.1. Forward process</a></li>
+<li><a href="#orga274db8">1.2. Reverse process</a></li>
 </ul>
 </li>
-<li><a href="#org8778f89">2. Likelihood Modeling</a></li>
+<li><a href="#orgde7067f">2. Likelihood Modeling</a></li>
 </ul>
 </div>
 </div>
 <p>
 Autoregressive models generate one element at a time, which makes sampling sequential. VAEs trained with simple pixel-space likelihoods may produce blurry samples, while GANs can be difficult to train and may suffer from mode collapse. Diffusion models offer another approach: they learn to transform noise into data through a sequence of denoising steps.
 </p>
-<div id="outline-container-orgb70b96f" class="outline-2">
-<h2 id="orgb70b96f"><span class="section-number-2">1.</span> Diffusion Models - An Overview from Likelihood-Based Perspective</h2>
+<div id="outline-container-orgd2a8f25" class="outline-2">
+<h2 id="orgd2a8f25"><span class="section-number-2">1.</span> Diffusion Models - An Overview from Likelihood-Based Perspective</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Suppose \( \mathbf{x}_{0} \sim q_{\mathrm{data}} \) is a data sample and \( \mathbf{x}_{T} \) is approximately standard Gaussian noise. The <i>forward process</i> \(q\) is fixed and gradually adds noise, while the learned <i>reverse process</i> \(p_{\theta}\) gradually removes it.
 </p>
 </div>
-<div id="outline-container-org5b2f6da" class="outline-3">
-<h3 id="org5b2f6da"><span class="section-number-3">1.1.</span> Forward process</h3>
+<div id="outline-container-org02725a3" class="outline-3">
+<h3 id="org02725a3"><span class="section-number-3">1.1.</span> Forward process</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 The forward process is more akin to <i>training</i>. It transforms a clean image into noise.
@@ -269,7 +272,7 @@ Since we have modeled the diffusion as <i>Markovian</i>, we can represent the ov
 q(\mathbf{x}_{1:T}\mid\mathbf{x}_{0}) = \prod_{t=1}^{T} q(\mathbf{x}_{t}\mid\mathbf{x}_{t-1})
 \end{equation}
 
-<div class="note" id="org8ca8e37">
+<div class="note" id="org1769814">
 <p>
 The purpose of selection of \(\sqrt{1-\beta_{t}}\) and \( \beta_{t} \) for mean and variance is solely for convenience in computation.
 </p>
@@ -301,8 +304,8 @@ If the variance of \( \mathbf{x}_{t-1} \) is \( 1 \), then the variance of \( \m
 </div>
 </div>
 </div>
-<div id="outline-container-org82bd5d2" class="outline-3">
-<h3 id="org82bd5d2"><span class="section-number-3">1.2.</span> Reverse process</h3>
+<div id="outline-container-orga274db8" class="outline-3">
+<h3 id="orga274db8"><span class="section-number-3">1.2.</span> Reverse process</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 Similarly, the reverse process is more akin to <i>inference</i>. It tries to reconstruct images from noise.
@@ -330,8 +333,8 @@ p_{\theta}(\mathbf{x}_{0:T}) = p(\mathbf{x}_{T}) \prod_{t=1}^{T} p_{\theta}(\mat
 </div>
 </div>
 </div>
-<div id="outline-container-org8778f89" class="outline-2">
-<h2 id="org8778f89"><span class="section-number-2">2.</span> Likelihood Modeling</h2>
+<div id="outline-container-orgde7067f" class="outline-2">
+<h2 id="orgde7067f"><span class="section-number-2">2.</span> Likelihood Modeling</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 <a href="Maximum Likelihood Estimation.html#ID-65aa9c55-1192-43ee-a3f3-6b8d889293b6">Maximum Likelihood Learning</a> would maximize \( \log p_{\theta}(\mathbf{x}_{0}) \) (so as to make \( p_{data} \) and \( p_{\theta} \) closer).

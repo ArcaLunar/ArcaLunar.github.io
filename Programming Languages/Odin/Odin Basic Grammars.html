@@ -200,9 +200,12 @@
 <link rel="stylesheet" type="text/css" href="../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../.assets/favicon.png"/>
 <script src="../../.assets/foldable-lists.js"></script>
 <script src="../../.assets/home.js"></script>
 <script src="../../.assets/article.js"></script>
@@ -217,43 +220,43 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7ff8343">1. Control Flows</a>
+<li><a href="#org243d029">1. Control Flows</a>
 <ul>
-<li><a href="#org89ee62f">1.1. <code>if</code> statement and <code>when</code> statement</a></li>
-<li><a href="#orgbce3282">1.2. Switch Statement</a></li>
+<li><a href="#orgfc19dad">1.1. <code>if</code> statement and <code>when</code> statement</a></li>
+<li><a href="#orgac911b8">1.2. Switch Statement</a></li>
 </ul>
 </li>
-<li><a href="#orge6a93f7">2. Resource clean up with <code>defer</code></a></li>
-<li><a href="#org3bec149">3. Parameters</a>
+<li><a href="#orgb1d2c1e">2. Resource clean up with <code>defer</code></a></li>
+<li><a href="#org85d0366">3. Parameters</a>
 <ul>
-<li><a href="#org269aec0">3.1. Variadic Parameters</a></li>
-<li><a href="#orgcf536d9">3.2. Multiple Results</a></li>
-<li><a href="#orgf30dbfb">3.3. Named Results</a></li>
-<li><a href="#org79df2d3">3.4. Named Arguments</a></li>
+<li><a href="#org73c5cbf">3.1. Variadic Parameters</a></li>
+<li><a href="#org8a8fea8">3.2. Multiple Results</a></li>
+<li><a href="#orgff16f29">3.3. Named Results</a></li>
+<li><a href="#org43afdfc">3.4. Named Arguments</a></li>
 </ul>
 </li>
-<li><a href="#org414d07d">4. Type Conversion</a>
+<li><a href="#orgd01906e">4. Type Conversion</a>
 <ul>
-<li><a href="#orgfb0eff3">4.1. Addresses</a></li>
+<li><a href="#org4375162">4.1. Addresses</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org7ff8343" class="outline-2">
-<h2 id="org7ff8343"><span class="section-number-2">1.</span> Control Flows</h2>
+<div id="outline-container-org243d029" class="outline-2">
+<h2 id="org243d029"><span class="section-number-2">1.</span> Control Flows</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org89ee62f" class="outline-3">
-<h3 id="org89ee62f"><span class="section-number-3">1.1.</span> <code>if</code> statement and <code>when</code> statement</h3>
+<div id="outline-container-orgfc19dad" class="outline-3">
+<h3 id="orgfc19dad"><span class="section-number-3">1.1.</span> <code>if</code> statement and <code>when</code> statement</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 <code>when</code> statement is <b>compile-time</b> <code>if</code> statement. Similar to <code>if constexpr</code> in C++.
 </p>
 </div>
 </div>
-<div id="outline-container-orgbce3282" class="outline-3">
-<h3 id="orgbce3282"><span class="section-number-3">1.2.</span> Switch Statement</h3>
+<div id="outline-container-orgac911b8" class="outline-3">
+<h3 id="orgac911b8"><span class="section-number-3">1.2.</span> Switch Statement</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 Unlike C++, Odin&rsquo;s <code>switch</code> only executes 1 branch, the selected branch.
@@ -261,8 +264,8 @@ Unlike C++, Odin&rsquo;s <code>switch</code> only executes 1 branch, the selecte
 </div>
 </div>
 </div>
-<div id="outline-container-orge6a93f7" class="outline-2">
-<h2 id="orge6a93f7"><span class="section-number-2">2.</span> Resource clean up with <code>defer</code></h2>
+<div id="outline-container-orgb1d2c1e" class="outline-2">
+<h2 id="orgb1d2c1e"><span class="section-number-2">2.</span> Resource clean up with <code>defer</code></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The <code>defer</code> statement defers the execution of a statement until the end of the scope it is in. <code>defer</code> statement are executed in the reverse order that they were declared. In addition, we can also defer entire block or <code>if</code> statement.
@@ -285,8 +288,8 @@ The <code>defer</code> statement defers the execution of a statement until the e
 </div>
 </div>
 </div>
-<div id="outline-container-org3bec149" class="outline-2">
-<h2 id="org3bec149"><span class="section-number-2">3.</span> Parameters</h2>
+<div id="outline-container-org85d0366" class="outline-2">
+<h2 id="org85d0366"><span class="section-number-2">3.</span> Parameters</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 The calling convention is the same as C, but
@@ -301,8 +304,8 @@ The calling convention is the same as C, but
 All parameters are <i>immutable</i>.
 </p>
 </div>
-<div id="outline-container-org269aec0" class="outline-3">
-<h3 id="org269aec0"><span class="section-number-3">3.1.</span> Variadic Parameters</h3>
+<div id="outline-container-org73c5cbf" class="outline-3">
+<h3 id="org73c5cbf"><span class="section-number-3">3.1.</span> Variadic Parameters</h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="org-src-container">
 <pre class="src src-odin"><code><span class="org-function-name">sum</span> <span class="org-punctuation">::</span> <span class="org-keyword">proc</span><span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">(</span></span><span class="org-variable-use">nums</span><span class="org-punctuation">:</span> <span class="org-punctuation">..</span><span class="org-type">int</span><span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">)</span></span> <span class="org-punctuation">-&gt;</span> <span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">(</span></span><span class="org-variable-use">result</span><span class="org-punctuation">:</span> <span class="org-type">int</span><span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">)</span></span> <span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">{</span></span>
@@ -319,24 +322,24 @@ All parameters are <i>immutable</i>.
 </div>
 </div>
 </div>
-<div id="outline-container-orgcf536d9" class="outline-3">
-<h3 id="orgcf536d9"><span class="section-number-3">3.2.</span> Multiple Results</h3>
+<div id="outline-container-org8a8fea8" class="outline-3">
+<h3 id="org8a8fea8"><span class="section-number-3">3.2.</span> Multiple Results</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 Results are returned in tuple-like syntax (<code>swap :: proc(x, y: int) -&gt; (int, int)</code>) and can be unpacked with <code>a,b := swap(1,2)</code>
 </p>
 </div>
 </div>
-<div id="outline-container-orgf30dbfb" class="outline-3">
-<h3 id="orgf30dbfb"><span class="section-number-3">3.3.</span> Named Results</h3>
+<div id="outline-container-orgff16f29" class="outline-3">
+<h3 id="orgff16f29"><span class="section-number-3">3.3.</span> Named Results</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Define the variable to return in declaration, not with <code>return</code> statement. Like in Solidity. It&rsquo;s also possible to give default value for returned value.
 </p>
 </div>
 </div>
-<div id="outline-container-org79df2d3" class="outline-3">
-<h3 id="org79df2d3"><span class="section-number-3">3.4.</span> Named Arguments</h3>
+<div id="outline-container-org43afdfc" class="outline-3">
+<h3 id="org43afdfc"><span class="section-number-3">3.4.</span> Named Arguments</h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 As in Python, call the procedure with explicit argument <code>arg=value</code>.
@@ -344,8 +347,8 @@ As in Python, call the procedure with explicit argument <code>arg=value</code>.
 </div>
 </div>
 </div>
-<div id="outline-container-org414d07d" class="outline-2">
-<h2 id="org414d07d"><span class="section-number-2">4.</span> Type Conversion</h2>
+<div id="outline-container-orgd01906e" class="outline-2">
+<h2 id="orgd01906e"><span class="section-number-2">4.</span> Type Conversion</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 We can use <code>T(var)</code> or <code>cast(T) var</code> to convert <code>var</code> into type <code>T</code>, which can also be done with <code>auto_cast var</code> operator.
@@ -355,8 +358,8 @@ We can use <code>T(var)</code> or <code>cast(T) var</code> to convert <code>var<
 <code>transmute(T) var</code> is a bit cast conversion, similar to <code>reinterpret_cast&lt;T&gt;(var)</code>.
 </p>
 </div>
-<div id="outline-container-orgfb0eff3" class="outline-3">
-<h3 id="orgfb0eff3"><span class="section-number-3">4.1.</span> Addresses</h3>
+<div id="outline-container-org4375162" class="outline-3">
+<h3 id="org4375162"><span class="section-number-3">4.1.</span> Addresses</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 <code>^T</code> denotes pointer type that points to a value of type <code>T</code>. <code>&amp;x</code> generates a pointer of <code>^T</code> to <code>x</code>. <code>x^</code> is dereferencing.

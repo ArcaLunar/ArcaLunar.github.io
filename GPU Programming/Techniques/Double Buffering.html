@@ -202,9 +202,12 @@
 <link rel="stylesheet" type="text/css" href="../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../.assets/favicon.png"/>
 <script src="../../.assets/foldable-lists.js"></script>
 <script src="../../.assets/home.js"></script>
 <script src="../../.assets/article.js"></script>
@@ -223,12 +226,12 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0748094">1. Introduction of Double Buffering</a></li>
+<li><a href="#org9579cf3">1. Introduction of Double Buffering</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org0748094" class="outline-2">
-<h2 id="org0748094"><span class="section-number-2">1.</span> Introduction of Double Buffering</h2>
+<div id="outline-container-org9579cf3" class="outline-2">
+<h2 id="org9579cf3"><span class="section-number-2">1.</span> Introduction of Double Buffering</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Double buffering (a.k.a. pipelining) is a way to hide latency by using two copies of a buffer. Suppose a task can be split into two stages: load \(\ell_{i}\) and compute \(c_{i}\). What double buffering do is overlapping the load \(\ell_{i}\) of one task and the compute \(c_{j}\) of another task. In detail, when GPU computes on data in buffer A, it simultaneously loads the <b>next</b> chunk of data into buffer B. By doing, the latency introduced by load is hidden behind useful computations. The illustration shows how double buffering works.

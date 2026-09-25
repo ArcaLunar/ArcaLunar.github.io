@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../../.assets/favicon.png"/>
 <script src="../../../../.assets/foldable-lists.js"></script>
 <script src="../../../../.assets/home.js"></script>
 <script src="../../../../.assets/article.js"></script>
@@ -222,9 +225,9 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org62852bc">1. Recursive Descent Parsing Algorithm</a>
+<li><a href="#org097a80d">1. Recursive Descent Parsing Algorithm</a>
 <ul>
-<li><a href="#orge72c449">1.1. Limitation</a></li>
+<li><a href="#org2dbad17">1.1. Limitation</a></li>
 </ul>
 </li>
 </ul>
@@ -233,8 +236,8 @@
 <p>
 A top-down and left-to-right parsing algorithm that terminals are seens in order of appearance in the token stream.
 </p>
-<div id="outline-container-org62852bc" class="outline-2">
-<h2 id="org62852bc"><span class="section-number-2">1.</span> Recursive Descent Parsing Algorithm</h2>
+<div id="outline-container-org097a80d" class="outline-2">
+<h2 id="org097a80d"><span class="section-number-2">1.</span> Recursive Descent Parsing Algorithm</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Let TOKEN be the type of tokens, and we have a <i>global</i> <code>next</code> point to the next input token. And suppose we have several helper functions that returns true or false.
@@ -278,8 +281,8 @@ For example,
 To start the parser, we simply <i>initialize</i> <code>next</code> to point to the first token, and invoke <code>E()</code>.
 </p>
 </div>
-<div id="outline-container-orge72c449" class="outline-3">
-<h3 id="orge72c449"><span class="section-number-3">1.1.</span> Limitation</h3>
+<div id="outline-container-org2dbad17" class="outline-3">
+<h3 id="org2dbad17"><span class="section-number-3">1.1.</span> Limitation</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 RDP might cause a <b>false reject</b> of a correct pattern, if a prefix of a pattern is also a valid pattern. i.e., we cannot backtrack to try a different production for \(X\) later, if a production for non-terminal \(X\) succeeds.

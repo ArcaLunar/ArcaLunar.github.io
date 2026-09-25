@@ -200,9 +200,12 @@
 <link rel="stylesheet" type="text/css" href="../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../.assets/favicon.png"/>
 <script src="../../../.assets/foldable-lists.js"></script>
 <script src="../../../.assets/home.js"></script>
 <script src="../../../.assets/article.js"></script>
@@ -220,13 +223,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgfd96e67">1. Abstraction: Address Space</a></li>
-<li><a href="#org02bd631">2. Address Translation</a></li>
+<li><a href="#org60a2c6f">1. Abstraction: Address Space</a></li>
+<li><a href="#orgd335563">2. Address Translation</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfd96e67" class="outline-2">
-<h2 id="orgfd96e67"><span class="section-number-2">1.</span> Abstraction: Address Space</h2>
+<div id="outline-container-org60a2c6f" class="outline-2">
+<h2 id="org60a2c6f"><span class="section-number-2">1.</span> Abstraction: Address Space</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 <b>Address space</b> is the processes&rsquo; view of memory in the system. Suppose a typical process that has code, heap, and stack. In the process&rsquo;s view, the code starts from 0KB, the heap starts from 1KB and grows positively, and the stack starts from 16KB and grows negatively. All addresses that the process requests about is called <b>virtual address</b>.
@@ -237,8 +240,8 @@ However, in the view of OS, this process can be loaded at some arbitrary <b>phys
 </p>
 </div>
 </div>
-<div id="outline-container-org02bd631" class="outline-2">
-<h2 id="org02bd631"><span class="section-number-2">2.</span> Address Translation</h2>
+<div id="outline-container-orgd335563" class="outline-2">
+<h2 id="orgd335563"><span class="section-number-2">2.</span> Address Translation</h2>
 </div>
 </div>
 <div id="postamble" class="status">

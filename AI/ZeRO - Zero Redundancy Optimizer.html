@@ -202,9 +202,12 @@
 <link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
@@ -223,19 +226,19 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org5bb16e1">1. GPU Memory Breakdown</a></li>
-<li><a href="#orgae6150e">2. Methodology</a>
+<li><a href="#org879be19">1. GPU Memory Breakdown</a></li>
+<li><a href="#orgc72fefb">2. Methodology</a>
 <ul>
-<li><a href="#org54cb4a1">2.1. ZeRO-1: Optimizer States Sharding</a></li>
-<li><a href="#orgcafdf0c">2.2. ZeRO-2: Gradients Sharding</a></li>
-<li><a href="#org2dd7597">2.3. ZeRO-3: Parameters Sharding</a></li>
+<li><a href="#org8848ae6">2.1. ZeRO-1: Optimizer States Sharding</a></li>
+<li><a href="#org92e6b07">2.2. ZeRO-2: Gradients Sharding</a></li>
+<li><a href="#orgc3049aa">2.3. ZeRO-3: Parameters Sharding</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org5bb16e1" class="outline-2">
-<h2 id="org5bb16e1"><span class="section-number-2">1.</span> GPU Memory Breakdown</h2>
+<div id="outline-container-org879be19" class="outline-2">
+<h2 id="org879be19"><span class="section-number-2">1.</span> GPU Memory Breakdown</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 When training a model on GPU, the GPU memory can be divided into 6 parts.
@@ -250,7 +253,7 @@ When training a model on GPU, the GPU memory can be divided into 6 parts.
 <li>Fragmentation</li>
 </ul>
 
-<div class="eg" id="orga7d17dc">
+<div class="eg" id="org54299e4">
 <p>
 For example, training a 7B model in FP16 (2 bytes).
 </p>
@@ -268,8 +271,8 @@ Even if we have already ignored activations and all other consumptions, training
 </div>
 </div>
 </div>
-<div id="outline-container-orgae6150e" class="outline-2">
-<h2 id="orgae6150e"><span class="section-number-2">2.</span> Methodology</h2>
+<div id="outline-container-orgc72fefb" class="outline-2">
+<h2 id="orgc72fefb"><span class="section-number-2">2.</span> Methodology</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 In classic distributed data parallelism (DDP), each GPU has a <b>full copy</b> of the model and processes a fraction of data. After each step of backprop, gradients are <code>allreduce</code>-ed for updating the parameters. Each rank in DDP have a full and identical copy of parameters, gradients and optimizer states.
@@ -293,20 +296,20 @@ ZeRO can be divided into 3 levels, based on aggressiveness of elimination.
 It&rsquo;s worth noticing that FSDP is PyTorch&rsquo;s implementation of ZeRO-3.
 </p>
 </div>
-<div id="outline-container-org54cb4a1" class="outline-3">
-<h3 id="org54cb4a1"><span class="section-number-3">2.1.</span> ZeRO-1: Optimizer States Sharding</h3>
+<div id="outline-container-org8848ae6" class="outline-3">
+<h3 id="org8848ae6"><span class="section-number-3">2.1.</span> ZeRO-1: Optimizer States Sharding</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 ZeRO-1 shards optimizer states by DP size. On each rank, the parameters and gradients are still full copy, but optimizer states are sharded.
 </p>
 </div>
 </div>
-<div id="outline-container-orgcafdf0c" class="outline-3">
-<h3 id="orgcafdf0c"><span class="section-number-3">2.2.</span> ZeRO-2: Gradients Sharding</h3>
+<div id="outline-container-org92e6b07" class="outline-3">
+<h3 id="org92e6b07"><span class="section-number-3">2.2.</span> ZeRO-2: Gradients Sharding</h3>
 </div>
 
-<div id="outline-container-org2dd7597" class="outline-3">
-<h3 id="org2dd7597"><span class="section-number-3">2.3.</span> ZeRO-3: Parameters Sharding</h3>
+<div id="outline-container-orgc3049aa" class="outline-3">
+<h3 id="orgc3049aa"><span class="section-number-3">2.3.</span> ZeRO-3: Parameters Sharding</h3>
 </div>
 </div>
 </div>

@@ -201,9 +201,12 @@
 <link rel="stylesheet" type="text/css" href="../../../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../../.assets/favicon.png"/>
 <script src="../../../../.assets/foldable-lists.js"></script>
 <script src="../../../../.assets/home.js"></script>
 <script src="../../../../.assets/article.js"></script>
@@ -219,12 +222,12 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org47aead1">1. Design Pattern: Bridge</a></li>
+<li><a href="#orgf0e6baf">1. Design Pattern: Bridge</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org47aead1" class="outline-2">
-<h2 id="org47aead1"><span class="section-number-2">1.</span> Design Pattern: Bridge</h2>
+<div id="outline-container-orgf0e6baf" class="outline-2">
+<h2 id="orgf0e6baf"><span class="section-number-2">1.</span> Design Pattern: Bridge</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Suppose the implementation is hard yet the functionality is urgent, we can first design proper <code>Abstraction</code> that have the features required (<code>feature1()</code>, <code>feature2()</code>, <code>feature3()</code>, etc.) and a member pointing to the actual <code>Implementation</code>. The thing is that, external clients invokes only the features of <code>Abstraction</code>; while the definition of these features consists of methods from <code>Implementation</code>.

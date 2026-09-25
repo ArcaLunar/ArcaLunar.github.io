@@ -202,9 +202,12 @@
 <link rel="stylesheet" type="text/css" href="../../.assets/callouts.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/footnotes.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/two-column.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/foldable-lists.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/home.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../.assets/favicon.png"/>
 <script src="../../.assets/foldable-lists.js"></script>
 <script src="../../.assets/home.js"></script>
 <script src="../../.assets/article.js"></script>
@@ -220,14 +223,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgae530a7">1. Make wandb Log Locally</a></li>
-<li><a href="#org1d6fcb6">2. FAQ: SSLVerify Error</a></li>
-<li><a href="#orgb5afb1f">3. FAQ: ProxyError and TransientError</a></li>
+<li><a href="#org1627525">1. Make wandb Log Locally</a></li>
+<li><a href="#orgce78747">2. FAQ: SSLVerify Error</a></li>
+<li><a href="#orgf98709e">3. FAQ: ProxyError and TransientError</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgae530a7" class="outline-2">
-<h2 id="orgae530a7"><span class="section-number-2">1.</span> Make wandb Log Locally</h2>
+<div id="outline-container-org1627525" class="outline-2">
+<h2 id="org1627525"><span class="section-number-2">1.</span> Make wandb Log Locally</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Sometimes, the server may not be connected to the internet for a long time. In this case, it&rsquo;s better to first let <code>wandb</code> log locally, then connect to internet for synchronizing logs. To make <code>wandb</code> log locally, simply set a global environment variable:
@@ -248,16 +251,16 @@ After training, we can find the logs (usually) located at <code>./wandb/run-&lt;
 </div>
 </div>
 </div>
-<div id="outline-container-org1d6fcb6" class="outline-2">
-<h2 id="org1d6fcb6"><span class="section-number-2">2.</span> FAQ: SSLVerify Error</h2>
+<div id="outline-container-orgce78747" class="outline-2">
+<h2 id="orgce78747"><span class="section-number-2">2.</span> FAQ: SSLVerify Error</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 To let <code>wandb</code> skip SSL verification, set <code>WANDB_INSECURE_DISABLE_SSL</code> to <code>true</code>.
 </p>
 </div>
 </div>
-<div id="outline-container-orgb5afb1f" class="outline-2">
-<h2 id="orgb5afb1f"><span class="section-number-2">3.</span> FAQ: ProxyError and TransientError</h2>
+<div id="outline-container-orgf98709e" class="outline-2">
+<h2 id="orgf98709e"><span class="section-number-2">3.</span> FAQ: ProxyError and TransientError</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 In my case, I just simply set up <code>http_proxy</code> and <code>https_proxy</code> to solve <code>ProxyError</code>. Make sure the proxy is actually accessible.
