@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Safetensors and GGUF Format</title>
+<meta name="author" content="ArcaLunar" />
+<meta name="description" content="Safetensors and GGUF have become the /de facto/ data format to efficiently store model weights in a readable way. This post briefly analyzes their format protocols." />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/base.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/toc.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
+<script src="../.assets/foldable-lists.js"></script>
+<script src="../.assets/home.js"></script>
+<script src="../.assets/article.js"></script>
+</head>
+<body>
+<div id="preamble" class="status">
+<p class="site-nav"><a href="/">Blog</a> · <a href="/academic/">Academic</a></p>
+</div>
+<div id="content" class="content">
+<h1 class="title">Safetensors and GGUF Format</h1>
+<p class="article-desc">Safetensors and GGUF have become the <i>de facto</i> data format to efficiently store model weights in a readable way. This post briefly analyzes their format protocols.</p>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgbfd1f1f">1. Safetensors</a></li>
+<li><a href="#org2724d8d">2. GGUF</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgbfd1f1f" class="outline-2">
+<h2 id="orgbfd1f1f"><span class="section-number-2">1.</span> Safetensors</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+The safetensors layout is like this:
+</p>
+
+<pre class="example" id="orga54c5a4">
++-----------------------------------------------------------------------+
+| 8 Bytes: Header Size (N)   [Little-Endian uint64]                     |
++-----------------------------------------------------------------------+
+| N Bytes: JSON Header (UTF-8)                                          |
+|  - __metadata__: 自定义键值对（可选）                                 |
+|  - tensor_name_1: { dtype, shape, data_offsets: [start, end] }        |
+|  - tensor_name_2: { dtype, shape, data_offsets: [start, end] }        |
+|  ...                                                                  |
++-----------------------------------------------------------------------+
+| Raw Tensor Buffer (连续的二进制权重数据)                              |
+| [tensor_1 bytes][tensor_2 bytes] ...                                  |
++-----------------------------------------------------------------------+
+</pre>
+
+<div class="eg" id="org1cd1c6a">
+<p>
+Here, we use <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M"><code>HuggingFaceTB/SmolLM2-135M</code></a> model as an example. First, download it.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-shell"><code>hf download HuggingFaceTB/SmolLM2-135M --local-dir smollm2
+</code></pre>
+</div>
+
+
+<p>
+Then, we use the following Python script to inspect the <i>header size</i> and <i>JSON header</i>:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="org-keyword">import</span> json
+
+<span class="org-keyword">with</span> <span class="org-builtin">open</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-string">"smollm2/model.safetensors"</span>, <span class="org-string">"rb"</span><span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-keyword">as</span> f:
+    <span class="org-variable-name">data</span> <span class="org-operator">=</span> f.read<span class="org-rainbow-delimiters-depth-1">(</span>8<span class="org-rainbow-delimiters-depth-1">)</span>
+    <span class="org-variable-name">size</span> <span class="org-operator">=</span> <span class="org-builtin">int</span>.from_bytes<span class="org-rainbow-delimiters-depth-1">(</span>data, byteorder<span class="org-operator">=</span><span class="org-string">"little"</span><span class="org-rainbow-delimiters-depth-1">)</span>
+    <span class="org-builtin">print</span><span class="org-rainbow-delimiters-depth-1">(</span>f<span class="org-string">"header size: </span>{size}<span class="org-string"> bytes"</span><span class="org-rainbow-delimiters-depth-1">)</span>
+
+    <span class="org-variable-name">data</span> <span class="org-operator">=</span> f.read<span class="org-rainbow-delimiters-depth-1">(</span>size<span class="org-rainbow-delimiters-depth-1">)</span>.decode<span class="org-rainbow-delimiters-depth-1">(</span><span class="org-string">"utf-8"</span><span class="org-rainbow-delimiters-depth-1">)</span>
+    <span class="org-variable-name">metadata</span> <span class="org-operator">=</span> json.loads<span class="org-rainbow-delimiters-depth-1">(</span>data<span class="org-rainbow-delimiters-depth-1">)</span>
+    <span class="org-builtin">print</span><span class="org-rainbow-delimiters-depth-1">(</span>json.dumps<span class="org-rainbow-delimiters-depth-2">(</span>metadata, indent<span class="org-operator">=</span>2<span class="org-rainbow-delimiters-depth-2">)</span><span class="org-rainbow-delimiters-depth-1">)</span>
+</code></pre>
+</div>
+
+<p>
+Since the <i>header size</i> is encoded in <i>little endian</i>, therefore, we need to convert it using <code>int.from_bytes(, byteorder="little")</code>.
+</p>
+
+<p>
+The output is like:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code><span class="org-warning">header size:</span> <span class="org-number">30528</span> <span class="org-warning">bytes</span>
+<span class="org-bracket"><span class="org-rainbow-delimiters-depth-1">{</span></span>
+  <span class="org-property-use">"__metadata__"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-2">{</span></span>
+    <span class="org-property-use">"format"</span><span class="org-delimiter">:</span> <span class="org-string">"pt"</span>
+  <span class="org-bracket"><span class="org-rainbow-delimiters-depth-2">}</span></span><span class="org-delimiter">,</span>
+  <span class="org-property-use">"model.embed_tokens.weight"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-2">{</span></span>
+    <span class="org-property-use">"dtype"</span><span class="org-delimiter">:</span> <span class="org-string">"BF16"</span><span class="org-delimiter">,</span>
+    <span class="org-property-use">"shape"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">[</span></span>
+      <span class="org-number">49152</span><span class="org-delimiter">,</span>
+      <span class="org-number">576</span>
+    <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">]</span></span><span class="org-delimiter">,</span>
+    <span class="org-property-use">"data_offsets"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">[</span></span>
+      <span class="org-number">0</span><span class="org-delimiter">,</span>
+      <span class="org-number">56623104</span>
+    <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">]</span></span>
+  <span class="org-bracket"><span class="org-rainbow-delimiters-depth-2">}</span></span><span class="org-delimiter">,</span>
+  <span class="org-property-use">"model.layers.0.input_layernorm.weight"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-2">{</span></span>
+    <span class="org-property-use">"dtype"</span><span class="org-delimiter">:</span> <span class="org-string">"BF16"</span><span class="org-delimiter">,</span>
+    <span class="org-property-use">"shape"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">[</span></span>
+      <span class="org-number">576</span>
+    <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">]</span></span><span class="org-delimiter">,</span>
+    <span class="org-property-use">"data_offsets"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">[</span></span>
+      <span class="org-number">56623104</span><span class="org-delimiter">,</span>
+      <span class="org-number">56624256</span>
+    <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">]</span></span>
+  <span class="org-bracket"><span class="org-rainbow-delimiters-depth-2">}</span></span><span class="org-delimiter">,</span>
+
+<span class="org-warning">....</span>
+
+  <span class="org-property-use">"model.layers.9.self_attn.v_proj.weight"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-2">{</span></span>
+    <span class="org-property-use">"dtype"</span><span class="org-delimiter">:</span> <span class="org-string">"BF16"</span><span class="org-delimiter">,</span>
+    <span class="org-property-use">"shape"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">[</span></span>
+      <span class="org-number">192</span><span class="org-delimiter">,</span>
+      <span class="org-number">576</span>
+    <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">]</span></span><span class="org-delimiter">,</span>
+    <span class="org-property-use">"data_offsets"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">[</span></span>
+      <span class="org-number">268807680</span><span class="org-delimiter">,</span>
+      <span class="org-number">269028864</span>
+    <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">]</span></span>
+  <span class="org-bracket"><span class="org-rainbow-delimiters-depth-2">}</span></span><span class="org-delimiter">,</span>
+  <span class="org-property-use">"model.norm.weight"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-2">{</span></span>
+    <span class="org-property-use">"dtype"</span><span class="org-delimiter">:</span> <span class="org-string">"BF16"</span><span class="org-delimiter">,</span>
+    <span class="org-property-use">"shape"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">[</span></span>
+      <span class="org-number">576</span>
+    <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">]</span></span><span class="org-delimiter">,</span>
+    <span class="org-property-use">"data_offsets"</span><span class="org-delimiter">:</span> <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">[</span></span>
+      <span class="org-number">269028864</span><span class="org-delimiter">,</span>
+      <span class="org-number">269030016</span>
+    <span class="org-bracket"><span class="org-rainbow-delimiters-depth-3">]</span></span>
+  <span class="org-bracket"><span class="org-rainbow-delimiters-depth-2">}</span></span>
+<span class="org-bracket"><span class="org-rainbow-delimiters-depth-1">}</span></span>
+</code></pre>
+</div>
+
+</div>
+</div>
+</div>
+<div id="outline-container-org2724d8d" class="outline-2">
+<h2 id="org2724d8d"><span class="section-number-2">2.</span> GGUF</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+The layout of GGUF is:
+</p>
+
+<pre class="example" id="org2a46231">
++-----------------------------------------------------------------------+
+| Header                                                                |
+|  - Magic Number: "GGUF" (4 Bytes, uint32)                             |
+|  - Version: uint32 (当前常见为 v3)                                    |
+|  - Tensor Count: uint64                                               |
+|  - Metadata KV Count: uint64                                          |
++-----------------------------------------------------------------------+
+| Metadata Key-Value Pairs (共 Metadata KV Count 项)                    |
+|  - Key: gguf_string (长度 + UTF-8 字符)                               |
+|  - Value Type: uint32 (表示整型/浮点/字符串/数组等)                   |
+|  - Value: 紧凑的二进制值 (支持嵌入复杂数组，如词表 token list)        |
++-----------------------------------------------------------------------+
+| Tensor Infos (共 Tensor Count 项)                                     |
+|  - Tensor 1 Name: gguf_string                                         |
+|  - n_dimensions: uint32                                               |
+|  - dimensions: uint64[n_dimensions]                                   |
+|  - type: uint32 (GGML_TYPE_*, 如 Q4_K, F16, Q8_0)                     |
+|  - offset: uint64 (相对 Tensor Data 基础位置的偏移)                   |
+|  ...                                                                  |
++-----------------------------------------------------------------------+
+| Padding (填充字节，使 Tensor Data 对齐到 alignment 边界，通常为 32B)  |
++-----------------------------------------------------------------------+
+| Tensor Data (紧凑且对齐的权重/量化块数据)                             |
+| [aligned tensor_1][aligned tensor_2] ...                              |
++-----------------------------------------------------------------------+
+</pre>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026-09-23 Wed</p>
+<p class="author">Author: ArcaLunar</p>
+</div>
+</body>
+</html>

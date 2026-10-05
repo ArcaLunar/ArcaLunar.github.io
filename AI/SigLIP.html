@@ -194,6 +194,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
@@ -226,25 +227,25 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb082949">1. Solution</a>
+<li><a href="#orgdd53e7d">1. Solution</a>
 <ul>
-<li><a href="#org9908ee1">1.1. Naive Approach</a></li>
-<li><a href="#org94e87b6">1.2. Optimization</a></li>
+<li><a href="#orgb31a2e0">1.1. Naive Approach</a></li>
+<li><a href="#orga6818cb">1.2. Optimization</a></li>
 </ul>
 </li>
-<li><a href="#orgbb9ea48">2. Experiments</a></li>
+<li><a href="#orgb55e595">2. Experiments</a></li>
 </ul>
 </div>
 </div>
 <p>
 The advantage of SigLIP over CLIP is that SigLIP only relies on image-text pairs rather than global pairwise similarity, reducing computational cost from quadric to linear w.r.t. batch size.
 </p>
-<div id="outline-container-orgb082949" class="outline-2">
-<h2 id="orgb082949"><span class="section-number-2">1.</span> Solution</h2>
+<div id="outline-container-orgdd53e7d" class="outline-2">
+<h2 id="orgdd53e7d"><span class="section-number-2">1.</span> Solution</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org9908ee1" class="outline-3">
-<h3 id="org9908ee1"><span class="section-number-3">1.1.</span> Naive Approach</h3>
+<div id="outline-container-orgb31a2e0" class="outline-3">
+<h3 id="orgb31a2e0"><span class="section-number-3">1.1.</span> Naive Approach</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Given dataset \( B = \{ (I_{i}, T_{i}) \}_{i=1}^{N} \), the loss is defined as
@@ -265,8 +266,8 @@ Initially, \(t_{0} = \log 10\) and \(b_{0} = -10\)
 </p>
 </div>
 </div>
-<div id="outline-container-org94e87b6" class="outline-3">
-<h3 id="org94e87b6"><span class="section-number-3">1.2.</span> Optimization</h3>
+<div id="outline-container-orga6818cb" class="outline-3">
+<h3 id="orga6818cb"><span class="section-number-3">1.2.</span> Optimization</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 The above computation still requires \(O(N^{2})\) time complexity for cosine similarities. However, we notice that the computation of cosine similarity does not depend on the results of other cosine similarities, compared to softmax approaches. This means that, we can <b>parallelize</b> the computation. In the SigLIP paper, the parallelization is just simple chunkification into blocks.
@@ -274,8 +275,8 @@ The above computation still requires \(O(N^{2})\) time complexity for cosine sim
 </div>
 </div>
 </div>
-<div id="outline-container-orgbb9ea48" class="outline-2">
-<h2 id="orgbb9ea48"><span class="section-number-2">2.</span> Experiments</h2>
+<div id="outline-container-orgb55e595" class="outline-2">
+<h2 id="orgb55e595"><span class="section-number-2">2.</span> Experiments</h2>
 </div>
 </div>
 <div id="postamble" class="status">

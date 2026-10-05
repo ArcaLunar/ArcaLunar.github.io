@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -223,7 +224,7 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge3afeba">1. (Re-)Parameterization</a></li>
+<li><a href="#orgafc3475">1. (Re-)Parameterization</a></li>
 </ul>
 </div>
 </div>
@@ -248,25 +249,33 @@ Let \( \gamma:[a,b]\mapsto X \) be a path of class \( C^{1} \) where \( X\subset
 The lefthand side is expanded to \( \int_{\gamma}\mathbf{F}\cdot d\mathbf{s} = \int_{\gamma}(F_{1}dx_{1} + F_{2}dx_{2} + \dots + F_{n}dx_{n}) \)
 </p></dd>
 </dl>
-<div id="outline-container-orge3afeba" class="outline-2">
-<h2 id="orge3afeba"><span class="section-number-2">1.</span> (Re-)Parameterization</h2>
+<div id="outline-container-orgafc3475" class="outline-2">
+<h2 id="orgafc3475"><span class="section-number-2">1.</span> (Re-)Parameterization</h2>
 <div class="outline-text-2" id="text-1">
+<div class="proposition" id="org63f7016">
 <p>
-<b>Proposition</b>. Let \( \gamma_{1}:[a,b]\mapsto\mathbb{R}^{n} \) and \( \gamma_{2}:[c,d]\mapsto\mathbb{R}^{n} \) be paths of class \( C^{1} \) where \( \gamma_{2} \) is a reparameterization of \( \gamma_{1} \). Let \( f:X\mapsto\mathbb{R} \) be a continuous function where \( X\subset \mathbb{R}^{n} \) contains the image of \( \gamma_{1} \). Then
+Let \( \gamma_{1}:[a,b]\mapsto\mathbb{R}^{n} \) and \( \gamma_{2}:[c,d]\mapsto\mathbb{R}^{n} \) be paths of class \( C^{1} \) where \( \gamma_{2} \) is a reparameterization of \( \gamma_{1} \). Let \( f:X\mapsto\mathbb{R} \) be a continuous function where \( X\subset \mathbb{R}^{n} \) contains the image of \( \gamma_{1} \). Then
 </p>
 
-\begin{equation}
-\int_{\gamma_{1}} f\,ds = \int_{\gamma_{2}} f\,ds
-\end{equation}
-
 <p>
-<b>Proposition</b>. Let \( \gamma_{1}:[a,b]\mapsto\mathbb{R}^{n} \) and \( \gamma_{2}:[c,d]\mapsto\mathbb{R}^{n} \) be paths of class \( C^{1} \) where \( \gamma_{2} \) is a reparameterization of \( \gamma_{1} \). Let \( \mathbf{F}:X\mapsto\mathbb{R}^{n} \) be a continuous function where \( X\subset \mathbb{R}^{n} \) contains the image of \( \gamma_{1} \). Then
+\[
+\int_{\gamma_{1}} f\,ds = \int_{\gamma_{2}} f\,ds
+\]
+</p>
+
+</div>
+
+<div class="proposition" id="orgaee020a">
+<p>
+Let \( \gamma_{1}:[a,b]\mapsto\mathbb{R}^{n} \) and \( \gamma_{2}:[c,d]\mapsto\mathbb{R}^{n} \) be paths of class \( C^{1} \) where \( \gamma_{2} \) is a reparameterization of \( \gamma_{1} \). Let \( \mathbf{F}:X\mapsto\mathbb{R}^{n} \) be a continuous function where \( X\subset \mathbb{R}^{n} \) contains the image of \( \gamma_{1} \). Then
 </p>
 
 <ol class="org-ol">
 <li>If the reparameterization is <span class="underline">orientation-preserving</span>, then \( \int_{\gamma_{1}}\mathbf{F}\cdot d\mathbf{s} = \int_{\gamma_{2}}\mathbf{F}\cdot d\mathbf{s} \)</li>
 <li>If the reparameterization is <span class="underline">orientation-reversing</span>, then \( \int_{\gamma_{1}}\mathbf{F}\cdot d\mathbf{s} = -\int_{\gamma_{2}}\mathbf{F}\cdot d\mathbf{s} \)</li>
 </ol>
+
+</div>
 
 <p>
 Based on these propositions, we can define a scalar line integral along a curve \( C \) by choosing a parameterization \( \gamma \) of \( C \) and then define:

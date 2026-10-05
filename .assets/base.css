@@ -19,7 +19,7 @@ body {
   margin: 2% auto;
   font-size: 14px;
   line-height: 1.4em;
-  font-family: "Lora", "Anthropic Serif Text", "Georgia", "LXGW Wenkai", serif;
+  font-family: var(--font-body);
   color: #333;
 }
 @media screen and (min-width: 600px) {
@@ -109,7 +109,7 @@ h5,
 h6 {
   color: #a5573e;
   line-height: 1em;
-  font-family: Helvetica, sans-serif;
+  font-family: var(--font-heading-sans);
 }
 h1,
 h2,
@@ -144,6 +144,11 @@ h6 {
 }
 dt {
   font-weight: 700;
+}
+/* Org exports a description list as flat dt/dd pairs; a little space
+   before every term but the first separates one entry from the next. */
+dd + dt {
+  margin-top: 0.8em;
 }
 table {
   margin: 1em auto;
@@ -219,7 +224,7 @@ kbd {
   border-radius: 3px;
   background-clip: padding-box;
   font-size: 80%;
-  font-family: "Anthropic Mono Web", "LXGW Wenkai Mono", monospace;
+  font-family: var(--font-label-mono);
   line-height: 1;
 }
 .done {
@@ -227,13 +232,13 @@ kbd {
 }
 .priority {
   color: orange;
-  font-family: "Anthropic Mono Web", "LXGW Wenkai Mono", monospace;
+  font-family: var(--font-label-mono);
 }
 #table-of-contents li {
   clear: both;
 }
 .tag {
-  font-family: "Anthropic Mono Web", "LXGW Wenkai Mono", monospace;
+  font-family: var(--font-label-mono);
   font-size: 0.7em;
   font-weight: 400;
 }

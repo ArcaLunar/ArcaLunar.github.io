@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -221,14 +222,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb62ed7d">1. Main Operations</a>
+<li><a href="#org65f23c9">1. Main Operations</a>
 <ul>
-<li><a href="#orgb4391b9">1.1. State Evaluation</a></li>
-<li><a href="#org34efc23">1.2. <code>get</code> Function</a></li>
-<li><a href="#orgdb3a666">1.3. <code>put</code> Function</a></li>
-<li><a href="#org6b53867">1.4. <code>modify</code> Function</a></li>
-<li><a href="#org7a7908a">1.5. <code>gets</code> Function</a></li>
-<li><a href="#org5a48eba">1.6. <code>state</code> Function</a></li>
+<li><a href="#org9381c78">1.1. State Evaluation</a></li>
+<li><a href="#orga33a397">1.2. <code>get</code> Function</a></li>
+<li><a href="#org3529c68">1.3. <code>put</code> Function</a></li>
+<li><a href="#org7b4ae44">1.4. <code>modify</code> Function</a></li>
+<li><a href="#orgf078d50">1.5. <code>gets</code> Function</a></li>
+<li><a href="#orge2a38fb">1.6. <code>state</code> Function</a></li>
 </ul>
 </li>
 </ul>
@@ -248,12 +249,12 @@ The <code>State</code> monad represents a computation that receives some state, 
 <p>
 So a stateful computation does not mutate a variable directly. Instead, it takes an old state and returns a new state.
 </p>
-<div id="outline-container-orgb62ed7d" class="outline-2">
-<h2 id="orgb62ed7d"><span class="section-number-2">1.</span> Main Operations</h2>
+<div id="outline-container-org65f23c9" class="outline-2">
+<h2 id="org65f23c9"><span class="section-number-2">1.</span> Main Operations</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orgb4391b9" class="outline-3">
-<h3 id="orgb4391b9"><span class="section-number-3">1.1.</span> State Evaluation</h3>
+<div id="outline-container-org9381c78" class="outline-3">
+<h3 id="org9381c78"><span class="section-number-3">1.1.</span> State Evaluation</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 <code>runState</code> returns both the result and the final state; <code>evalState</code> only returns the result; <code>execState</code> only returns the state.
@@ -265,24 +266,24 @@ So a stateful computation does not mutate a variable directly. Instead, it takes
 </div>
 </div>
 </div>
-<div id="outline-container-org34efc23" class="outline-3">
-<h3 id="org34efc23"><span class="section-number-3">1.2.</span> <code>get</code> Function</h3>
+<div id="outline-container-orga33a397" class="outline-3">
+<h3 id="orga33a397"><span class="section-number-3">1.2.</span> <code>get</code> Function</h3>
 </div>
 
-<div id="outline-container-orgdb3a666" class="outline-3">
-<h3 id="orgdb3a666"><span class="section-number-3">1.3.</span> <code>put</code> Function</h3>
+<div id="outline-container-org3529c68" class="outline-3">
+<h3 id="org3529c68"><span class="section-number-3">1.3.</span> <code>put</code> Function</h3>
 </div>
 
-<div id="outline-container-org6b53867" class="outline-3">
-<h3 id="org6b53867"><span class="section-number-3">1.4.</span> <code>modify</code> Function</h3>
+<div id="outline-container-org7b4ae44" class="outline-3">
+<h3 id="org7b4ae44"><span class="section-number-3">1.4.</span> <code>modify</code> Function</h3>
 </div>
 
-<div id="outline-container-org7a7908a" class="outline-3">
-<h3 id="org7a7908a"><span class="section-number-3">1.5.</span> <code>gets</code> Function</h3>
+<div id="outline-container-orgf078d50" class="outline-3">
+<h3 id="orgf078d50"><span class="section-number-3">1.5.</span> <code>gets</code> Function</h3>
 </div>
 
-<div id="outline-container-org5a48eba" class="outline-3">
-<h3 id="org5a48eba"><span class="section-number-3">1.6.</span> <code>state</code> Function</h3>
+<div id="outline-container-orge2a38fb" class="outline-3">
+<h3 id="orge2a38fb"><span class="section-number-3">1.6.</span> <code>state</code> Function</h3>
 </div>
 </div>
 </div>

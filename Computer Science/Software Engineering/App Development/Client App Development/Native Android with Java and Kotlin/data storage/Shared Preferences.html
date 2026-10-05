@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../../../.assets/fonts.css"/>
@@ -220,27 +221,27 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org38d2056"><code>SharedPreferences</code></a>
+<li><a href="#org150e4dd"><code>SharedPreferences</code></a>
 <ul>
-<li><a href="#orge4fc7b5">How to Use?</a>
+<li><a href="#org2f51bfd">How to Use?</a>
 <ul>
-<li><a href="#orgd477b40">Retrieval</a></li>
-<li><a href="#org78b1296">Writing Data</a></li>
-<li><a href="#orgac0d235">Reading Data</a></li>
+<li><a href="#org07b1077">Retrieval</a></li>
+<li><a href="#org63b0ca7">Writing Data</a></li>
+<li><a href="#org3778a79">Reading Data</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orge743a08"><code>EncryptedSharedPreferences</code></a></li>
+<li><a href="#org679cacb"><code>EncryptedSharedPreferences</code></a></li>
 </ul>
 </div>
 </div>
 <p>
 We have several data storage solutions for Android app development.
 </p>
-<div id="outline-container-org38d2056" class="outline-2">
-<h2 id="org38d2056"><code>SharedPreferences</code></h2>
-<div class="outline-text-2" id="text-org38d2056">
+<div id="outline-container-org150e4dd" class="outline-2">
+<h2 id="org150e4dd"><code>SharedPreferences</code></h2>
+<div class="outline-text-2" id="text-org150e4dd">
 <p>
 <code>SharedPreferences</code> is a light-weight storage for Android to read and store key-value pairs, which is suitable for simple data like <i>app configs</i>, <i>user preferences</i>, <i>login state</i>.
 </p>
@@ -249,13 +250,13 @@ We have several data storage solutions for Android app development.
 <code>SharedPreferences</code> is, in essence, an <code>.xml</code> file under app-private folder <code>/data/data/&lt;package_name&gt;/shared_prefs</code>.
 </p>
 </div>
-<div id="outline-container-orge4fc7b5" class="outline-3">
-<h3 id="orge4fc7b5">How to Use?</h3>
-<div class="outline-text-3" id="text-orge4fc7b5">
+<div id="outline-container-org2f51bfd" class="outline-3">
+<h3 id="org2f51bfd">How to Use?</h3>
+<div class="outline-text-3" id="text-org2f51bfd">
 </div>
-<div id="outline-container-orgd477b40" class="outline-4">
-<h4 id="orgd477b40">Retrieval</h4>
-<div class="outline-text-4" id="text-orgd477b40">
+<div id="outline-container-org07b1077" class="outline-4">
+<h4 id="org07b1077">Retrieval</h4>
+<div class="outline-text-4" id="text-org07b1077">
 <p>
 We mainly have 2 ways to retrieve the <code>SharedPreferences</code> object.
 </p>
@@ -297,9 +298,9 @@ This method is only suitable for preference configs <i>within same activity</i>.
 </ol>
 </div>
 </div>
-<div id="outline-container-org78b1296" class="outline-4">
-<h4 id="org78b1296">Writing Data</h4>
-<div class="outline-text-4" id="text-org78b1296">
+<div id="outline-container-org63b0ca7" class="outline-4">
+<h4 id="org63b0ca7">Writing Data</h4>
+<div class="outline-text-4" id="text-org63b0ca7">
 <p>
 Writing data is proxied by <code>SharedPreferences.Editor</code> object and follows 3 steps.
 </p>
@@ -382,9 +383,9 @@ In most cases, we should use <code>apply()</code>
 </p>
 </div>
 </div>
-<div id="outline-container-orgac0d235" class="outline-4">
-<h4 id="orgac0d235">Reading Data</h4>
-<div class="outline-text-4" id="text-orgac0d235">
+<div id="outline-container-org3778a79" class="outline-4">
+<h4 id="org3778a79">Reading Data</h4>
+<div class="outline-text-4" id="text-org3778a79">
 <p>
 We just simply invoke <code>getXXX()</code> of <code>SharedPreferences</code> objects.
 </p>
@@ -392,9 +393,9 @@ We just simply invoke <code>getXXX()</code> of <code>SharedPreferences</code> ob
 </div>
 </div>
 </div>
-<div id="outline-container-orge743a08" class="outline-2">
-<h2 id="orge743a08"><code>EncryptedSharedPreferences</code></h2>
-<div class="outline-text-2" id="text-orge743a08">
+<div id="outline-container-org679cacb" class="outline-2">
+<h2 id="org679cacb"><code>EncryptedSharedPreferences</code></h2>
+<div class="outline-text-2" id="text-org679cacb">
 <p>
 Standard <code>SharedPreferences</code> stores data in bear xml files. If we want to store passwords, tokens, we should use <code>EncryptedSharedPreferences</code>, which automatically encrypts keys and values.
 </p>

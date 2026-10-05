@@ -99,7 +99,7 @@ code,
 kbd,
 pre,
 samp {
-  font-family: "Consolas", "LXGW Wenkai Mono", monospace;
+  font-family: var(--font-code);
   font-size: 1em;
 }
 figure {

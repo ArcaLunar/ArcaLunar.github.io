@@ -194,6 +194,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
@@ -223,12 +224,25 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org58c9eb6">1. Three Kinds of Notations</a></li>
+<li><a href="#org86c645a">1. Three Kinds of Notations</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org58c9eb6" class="outline-2">
-<h2 id="org58c9eb6"><span class="section-number-2">1.</span> Three Kinds of Notations</h2>
+<p>
+<code>chat_template.jinja</code> is a Jinja2 template. Jinja2 is a template language based on Python that allows to dynamically generate content from a template.
+</p>
+
+<p>
+This file is usually served as a prompt template that transforms conversation lists, tools, contexts, etc. into a single prompt fed to LLMs.
+</p>
+
+<p>
+Here, we briefly introduce the basics of Jinja2.
+</p>
+
+<hr />
+<div id="outline-container-org86c645a" class="outline-2">
+<h2 id="org86c645a"><span class="section-number-2">1.</span> Three Kinds of Notations</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The <code>{{ xxx }}</code> tells processor to <span class="underline">replace this expression with the result of <code>xxx</code>;</span> <code>{% xxx %}</code> is the <b>execution block</b>, like <code>for</code>-loop, <code>if</code>-conditioning in Jinja; <code>{# comments #}</code> are comments, which will not be evaluated.

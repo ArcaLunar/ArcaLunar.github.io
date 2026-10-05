@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ViT: Vision Transformer</title>
-<meta name="description" content="Vision transformer (ViT) unifies the architecture for vision tasks with transformer, enabling later VLM-related works." />
+<meta name="description" content="Vision transformer (ViT) unifies the architecture for vision tasks with transformer, enabling later VLM-related works. The paper URL is [[https://arxiv.org/abs/2010.11929][An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale]]." />
 <meta name="generator" content="Org Mode" />
 <style type="text/css">
   #content { max-width: 60em; margin: auto; }
@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
@@ -210,6 +211,9 @@
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous"/>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
 </head>
 <body>
 <div id="preamble" class="status">
@@ -217,8 +221,92 @@
 </div>
 <div id="content" class="content">
 <h1 class="title">ViT: Vision Transformer</h1>
-<p class="article-desc">Vision transformer (ViT) unifies the architecture for vision tasks with transformer, enabling later VLM-related works.</p>
+<p class="article-desc">Vision transformer (ViT) unifies the architecture for vision tasks with transformer, enabling later VLM-related works. The paper URL is <a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a>.</p>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org6d766b8">1. Methodology and Model Architecture</a>
+<ul>
+<li><a href="#org2bcbfb3">1.1. Patch Extraction and Linear Projection</a></li>
+<li><a href="#org00d36b4">1.2. Prepend Token and Positional Embeddings</a></li>
+<li><a href="#org353b08d">1.3. Standard Transformer Encoder</a></li>
+</ul>
+</li>
+</ul>
 </div>
+</div>
+<div id="outline-container-org6d766b8" class="outline-2">
+<h2 id="org6d766b8"><span class="section-number-2">1.</span> Methodology and Model Architecture</h2>
+<div class="outline-text-2" id="text-1">
+</div>
+<div id="outline-container-org2bcbfb3" class="outline-3">
+<h3 id="org2bcbfb3"><span class="section-number-3">1.1.</span> Patch Extraction and Linear Projection</h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+An input image \(\mathbf{x} \in \mathbb{R}^{H \times W \times C}\) is divided into non-overlapping 2D patches \(\mathbf{x}_{p} \in \mathbb{R}^{N \times (P^{2}\cdot C)}\), where:
+</p>
+
+<ul class="org-ul">
+<li>\((P,P)\) is the patch resolution,</li>
+<li>\((H,W)\) is the image resolution,</li>
+<li>\(N = \frac{HW}{P^{2}}\) is the effective sequence length (the number of patches).</li>
+</ul>
+
+<p>
+Notably, we directly <b>flatten</b> image patches into a \(P^{2}\cdot C\)-dimension vector.
+</p>
+
+<p>
+We map each flattened image patch to the latent model dimention \(D\) via a trainable linear projection \(\mathbf{E} \in \mathbb{R}^{(P^{2}C) \times D}\).
+</p>
+</div>
+</div>
+<div id="outline-container-org00d36b4" class="outline-3">
+<h3 id="org00d36b4"><span class="section-number-3">1.2.</span> Prepend Token and Positional Embeddings</h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+A <i>learnable</i> token embedding \(\mathbf{x}_{\text{class}} \in \mathbb{R}^{1 \times D}\) is prepended to the patch sequence, serving as the aggregate visual representation for classification, whose state at the output of the Transformer blocks serves as the image representation \(\mathbf{y}\).
+</p>
+
+<p>
+Patches are arranged sequentially, and standard 1D learnable positional embeddings<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup> are applied \(\mathbf{E}_{\text{pos}}\in\mathbb{R}^{(N+1)\times D}\)
+</p>
+</div>
+</div>
+<div id="outline-container-org353b08d" class="outline-3">
+<h3 id="org353b08d"><span class="section-number-3">1.3.</span> Standard Transformer Encoder</h3>
+<div class="outline-text-3" id="text-1-3">
+<p>
+Since ViT is first proposed as an image classifier, an MLP acts as an classification head. The model architecture looks like
+</p>
+
+<p>
+\[\begin{aligned}
+\mathbf{z}_{0} &= [\mathbf{x}_{\text{class}}; \mathbf{x}_{p}^{1}\mathbf{E}; \dots; \mathbf{x}_{p}^{N}\mathbf{E}] + \mathbf{E}_{\text{pos}} \\
+\mathbf{z}'_{\ell} &= \texttt{MultiHeadSelfAttn}(\texttt{LayerNorm}(\mathbf{z}_{\ell-1})) + \mathbf{z}_{\ell-1} \\
+\mathbf{z}_{\ell} &= \texttt{MLP}(\texttt{LayerNorm}(\mathbf{z}'_{ell})) + \mathbf{z}'_{\ell} \\
+\mathbf{y} &= \texttt{LayerNorm}(\mathbf{z}_{L}^{0})
+\end{aligned}\]
+</p>
+
+<p>
+where \(\mathbf{x}_{p}^{i}\) denotes the non-overlapping flattened 2D patch, \(\ell=1\dots L\) stands for Transformer block layers.
+</p>
+</div>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+The reason of using learnable 1D positional embeddings is that adopting advanced 2D positional embeddings does not show a significant advantage, as reported by the authors.
+</p></div></div>
+
+
+</div>
+</div></div>
 <div id="postamble" class="status">
 <p class="date">Date: 2026-06-11 Thu</p>
 </div>

@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/fonts.css"/>
@@ -222,16 +223,16 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga0e3fc0">1. <code>message</code> Function</a></li>
-<li><a href="#org86105c4">2. <code>insert</code> Function</a></li>
-<li><a href="#orgc426bfa">3. Print to Buffer</a></li>
-<li><a href="#org7cffe93">4. Print to Warnings Buffer</a></li>
-<li><a href="#orgbcf6caa">5. Temporarily Specify a Buffer for Output</a></li>
+<li><a href="#orgcde2652">1. <code>message</code> Function</a></li>
+<li><a href="#org5f2caff">2. <code>insert</code> Function</a></li>
+<li><a href="#org63d2b67">3. Print to Buffer</a></li>
+<li><a href="#org0b1d5d6">4. Print to Warnings Buffer</a></li>
+<li><a href="#orgc8fd6fe">5. Temporarily Specify a Buffer for Output</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orga0e3fc0" class="outline-2">
-<h2 id="orga0e3fc0"><span class="section-number-2">1.</span> <code>message</code> Function</h2>
+<div id="outline-container-orgcde2652" class="outline-2">
+<h2 id="orgcde2652"><span class="section-number-2">1.</span> <code>message</code> Function</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Its signature is
@@ -250,8 +251,8 @@ It displays a message at the bottom of the screen, as well as into the <code>*Me
 </p>
 </div>
 </div>
-<div id="outline-container-org86105c4" class="outline-2">
-<h2 id="org86105c4"><span class="section-number-2">2.</span> <code>insert</code> Function</h2>
+<div id="outline-container-org5f2caff" class="outline-2">
+<h2 id="org5f2caff"><span class="section-number-2">2.</span> <code>insert</code> Function</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 <code>insert</code> function inserts string to current buffer <i>at cursor position</i>.
@@ -270,8 +271,8 @@ It has signature
 </div>
 </div>
 </div>
-<div id="outline-container-orgc426bfa" class="outline-2">
-<h2 id="orgc426bfa"><span class="section-number-2">3.</span> Print to Buffer</h2>
+<div id="outline-container-org63d2b67" class="outline-2">
+<h2 id="org63d2b67"><span class="section-number-2">3.</span> Print to Buffer</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 The <code>print</code> function has signature
@@ -304,8 +305,8 @@ It also has sibling functions: <code>prin1</code> function acts like <code>print
 </p>
 </div>
 </div>
-<div id="outline-container-org7cffe93" class="outline-2">
-<h2 id="org7cffe93"><span class="section-number-2">4.</span> Print to Warnings Buffer</h2>
+<div id="outline-container-org0b1d5d6" class="outline-2">
+<h2 id="org0b1d5d6"><span class="section-number-2">4.</span> Print to Warnings Buffer</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Use the <code>warn</code> function, print messages to <code>*Warnings*</code> buffer.
@@ -320,8 +321,8 @@ Use the <code>warn</code> function, print messages to <code>*Warnings*</code> bu
 </div>
 </div>
 </div>
-<div id="outline-container-orgbcf6caa" class="outline-2">
-<h2 id="orgbcf6caa"><span class="section-number-2">5.</span> Temporarily Specify a Buffer for Output</h2>
+<div id="outline-container-orgc8fd6fe" class="outline-2">
+<h2 id="orgc8fd6fe"><span class="section-number-2">5.</span> Temporarily Specify a Buffer for Output</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 This feature is akin to <code>with ... as ...</code> feature in Python. It <span class="underline">binds standard output to a specified buffer</span>, evaluates the body, and then show that buffer. The buffer is cleared before getting printed to; <code>print</code> functions print to this buffer by default.

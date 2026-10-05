@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -220,12 +221,13 @@
 <div id="content" class="content">
 <h1 class="title">Length of Curves</h1>
 <dl class="org-dl">
-<dt>Path, Curve</dt><dd>A path in \( \mathbb{R}^{n} \) is a continuous function \( \gamma:I\mapsto \mathbb{R}^{n} \) where \( I \) is an interval in \( \mathbb{R} \). The image set \( \gamma(I) \) is called a curve.</dd>
-<dt>Velocity vector, Speed</dt><dd>Let \( \gamma:I \mapsto \mathbb{R}^{n} \) be a diffetiable path. Then \( \mathbf{v}(t) = \gamma'(t) \) is called <span class="underline">velocity vector</span> of the path, and its length \( \| \mathbf{v}(t) \| \) is called the speed of the path.</dd>
+<dt>Path, Curve</dt><dd>A path in \( \mathbb{R}^{n} \) is a continuous function \( \gamma:I \mapsto \mathbb{R}^{n} \) where \( I \) is an interval in \( \mathbb{R} \). The image set \( \gamma(I) \) is called a curve.</dd>
+<dt>Velocity vector, Speed</dt><dd>Let \( \gamma:I \mapsto \mathbb{R}^{n} \) be a diffentiable path. Then \( \mathbf{v}(t) = \gamma'(t) \) is called <b>velocity vector</b> of the path, and its length \( \| \mathbf{v}(t) \| \) is called the <b>speed</b> of the path.</dd>
 </dl>
 
+<div class="proposition" id="org74ec4c6">
 <p>
-<i>&ldquo;<b>Proposition</b>&rdquo;</i>. Let \( \gamma: [a,b] \mapsto \mathbb{R}^{n} \) be a diffetiable path of class \( C^{1} \). Then the length of \( \gamma \) is given by
+Let \( \gamma: [a,b] \mapsto \mathbb{R}^{n} \) be a diffetiable path of class \( C^{1} \). Then the length of \( \gamma \) is given by
 </p>
 
 <p>
@@ -233,6 +235,8 @@
 \int_{a}^{b} \| \gamma'(t) \|\, dt
 \]
 </p>
+
+</div>
 </div>
 <div id="postamble" class="status">
 <p class="date">Date: 2026-06-30 Tue</p>

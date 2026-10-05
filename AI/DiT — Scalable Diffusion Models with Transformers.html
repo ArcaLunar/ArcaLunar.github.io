@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>DiT: Scalable Diffusion Models with Transformers</title>
 <meta name="author" content="ArcaLunar" />
-<meta name="description" content="DiT has a relatively simple idea that it replaces the U-Net in usual DDPM with Transformers (ViT)." />
+<meta name="description" content="DiT has a relatively simple idea that it replaces the U-Net in usual Latent Diffusion Models (LDMs) with Transformers (ViT)." />
 <meta name="generator" content="Org Mode" />
 <style type="text/css">
   #content { max-width: 60em; margin: auto; }
@@ -194,6 +194,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
@@ -211,6 +212,9 @@
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous"/>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
 </head>
 <body>
 <div id="preamble" class="status">
@@ -218,7 +222,123 @@
 </div>
 <div id="content" class="content">
 <h1 class="title">DiT: Scalable Diffusion Models with Transformers</h1>
-<p class="article-desc">DiT has a relatively simple idea that it replaces the U-Net in usual DDPM with Transformers (ViT).</p>
+<p class="article-desc">DiT has a relatively simple idea that it replaces the U-Net in usual Latent Diffusion Models (LDMs) with Transformers (ViT).</p>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org32af2b6">1. Methodology</a>
+<ul>
+<li><a href="#orgad5e3f6">1.1. Patchification and Tokenization</a></li>
+<li><a href="#orgc21e6ad">1.2. Conditioning</a>
+<ul>
+<li><a href="#orgb3bd728">1.2.1. In-Context Conditioning</a></li>
+<li><a href="#orgbc5ee7d">1.2.2. Cross-Attention</a></li>
+<li><a href="#org9f89881">1.2.3. Adaptive LayerNorm</a></li>
+<li><a href="#orge04e14e">1.2.4. Adaptive LayerNorm Zero</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org32af2b6" class="outline-2">
+<h2 id="org32af2b6"><span class="section-number-2">1.</span> Methodology</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+DiT operates within the LDM framework, using a frozen pretrained VAE to compress images into latent space. The following sections discusses the diffusion model part (i.e., predict noise from latent representation)
+</p>
+</div>
+<div id="outline-container-orgad5e3f6" class="outline-3">
+<h3 id="orgad5e3f6"><span class="section-number-3">1.1.</span> Patchification and Tokenization</h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+Given a latent tensor \(\mathbf{z} \in \mathbb{R}^{I \times I \times C}\), it&rsquo;s flattened and linearly projected into a sequence of \(T=(\frac{I}{p})^{2}\) tokens of \(d\)-dimensional embedding vectors, where \(p=2,4,8\) denotes the spatial patch size.
+</p>
+
+<p>
+Then, a standard fixed 1D or 2D frequency-based (sine-cosine) positional embeddings are added to all patch tokens.
+</p>
+</div>
+</div>
+<div id="outline-container-orgc21e6ad" class="outline-3">
+<h3 id="orgc21e6ad"><span class="section-number-3">1.2.</span> Conditioning</h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+Diffusion models may require conditioning on timestep \(t\) and conditioning signals (e.g. class label \(c\)). The authors investigate 4 variants, among which the authors recommend adaLN-Zero variant.
+</p>
+</div>
+<div id="outline-container-orgb3bd728" class="outline-4">
+<h4 id="orgb3bd728"><span class="section-number-4">1.2.1.</span> In-Context Conditioning</h4>
+<div class="outline-text-4" id="text-1-2-1">
+<p>
+Simply append the vector embeddings of timestep \(t\) and label \(c\) as 2 additional tokens to the input sequence, as if they were image tokens.
+</p>
+</div>
+</div>
+<div id="outline-container-orgbc5ee7d" class="outline-4">
+<h4 id="orgbc5ee7d"><span class="section-number-4">1.2.2.</span> Cross-Attention</h4>
+<div class="outline-text-4" id="text-1-2-2">
+<p>
+Concatenate the vector embeddings of \(t,c\) as a sequence of length \(2\), separate from image tokens. Then, modify the Transformer blocks by adding multi-head cross-attention after multi-head self-attention, to make image tokens as \(Q\) and \(t,c\) as \(K,V\).
+</p>
+</div>
+</div>
+<div id="outline-container-org9f89881" class="outline-4">
+<h4 id="org9f89881"><span class="section-number-4">1.2.3.</span> Adaptive LayerNorm</h4>
+<div class="outline-text-4" id="text-1-2-3">
+<p>
+First, fuse the embeddings of timestep \(t\) and label \(c\), suppose it&rsquo;s
+</p>
+
+<p>
+\[ \mathbf{y} = \mathbf{e}_{t} + \mathbf{e}_{c} \]
+</p>
+
+<p>
+In standard LayerNorm, the scale \(\gamma\) and shift \(\beta\) are learnable weights that are fixed after training,
+</p>
+
+<p>
+\[ \texttt{LayerNorm}(x) = \gamma \odot \frac{x - \mathbb{E}[x]}{\sqrt{\mathrm{Var}[x] + \epsilon}} + \beta \]
+</p>
+
+<p>
+But in Adaptive LayerNorm (adaLN), both \(\gamma, \beta\) are predicted by an MLP
+</p>
+
+<p>
+\[ [\gamma,\beta] = \texttt{MLP}(y) = \mathrm{Linear}(\mathrm{SiLU}(\mathrm{Linear}(y))) \]
+</p>
+
+<p>
+Therefore, adaLN can be expressed as
+</p>
+
+<p>
+\[ \mathrm{adaLN}(h,y) = \gamma(y) \odot \left( \frac{h - \mu}{\sigma} \right) + \beta(y) \]
+</p>
+</div>
+</div>
+<div id="outline-container-orge04e14e" class="outline-4">
+<h4 id="orge04e14e"><span class="section-number-4">1.2.4.</span> Adaptive LayerNorm Zero</h4>
+<div class="outline-text-4" id="text-1-2-4">
+<p>
+In adaLN-Zero, on top of adaLN, the MLP further predicts a scaler \(\alpha\), such that
+</p>
+
+<p>
+\[ h_{l+1} = h_{l} + \alpha_{1} \odot \mathrm{SelfAttn}(\mathrm{adaLN}(h_{l})) \]
+</p>
+
+<p>
+So in all, in adaLN-Zero, there are 6 such scalers to be predicted by MLPs: one is adaLN in self-attention, the other is the LayerNorm after self-attention.
+</p>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div id="postamble" class="status">
 <p class="date">Date: 2026-07-27 Mon</p>

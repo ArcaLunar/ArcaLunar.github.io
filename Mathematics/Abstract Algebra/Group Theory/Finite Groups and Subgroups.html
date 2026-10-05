@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -224,35 +225,35 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org2f6bb18">1. Order of Group &amp; Finite Groups</a></li>
-<li><a href="#org7a6e144">2. Subgroups</a>
+<li><a href="#orge737d0c">1. Order of Group &amp; Finite Groups</a></li>
+<li><a href="#org06e7942">2. Subgroups</a>
 <ul>
-<li><a href="#org34d5789">2.1. Subgroup Tests</a></li>
-<li><a href="#org9e3da6c">2.2. Special Class of Subgroups</a>
+<li><a href="#org8780902">2.1. Subgroup Tests</a></li>
+<li><a href="#org2af6d6c">2.2. Special Class of Subgroups</a>
 <ul>
-<li><a href="#org678954f">2.2.1. Center of Group</a></li>
-<li><a href="#orga3b6a61">2.2.2. Centralizer of Element</a></li>
-<li><a href="#org2802fe8">2.2.3. Centralizer of Subgroup</a></li>
-<li><a href="#org61d5f50">2.2.4. Conjugate of Subgroup</a></li>
-<li><a href="#org3bee4a6">2.2.5. Normalizer of Subgroup</a></li>
-<li><a href="#org354a1b4">2.2.6. Cyclic Subgroup</a></li>
+<li><a href="#orgfc49d00">2.2.1. Center of Group</a></li>
+<li><a href="#org9a5da06">2.2.2. Centralizer of Element</a></li>
+<li><a href="#orge11edfc">2.2.3. Centralizer of Subgroup</a></li>
+<li><a href="#org76ac5be">2.2.4. Conjugate of Subgroup</a></li>
+<li><a href="#orge27f62e">2.2.5. Normalizer of Subgroup</a></li>
+<li><a href="#org9702c34">2.2.6. Cyclic Subgroup</a></li>
 </ul>
 </li>
-<li><a href="#orgb42b616">2.3. Intersection and Union of Subgroups</a></li>
-<li><a href="#orgc32fa46">2.4. Product of Two Subgroups</a></li>
+<li><a href="#orga459d18">2.3. Intersection and Union of Subgroups</a></li>
+<li><a href="#orgcced328">2.4. Product of Two Subgroups</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org2f6bb18" class="outline-2">
-<h2 id="org2f6bb18"><span class="section-number-2">1.</span> Order of Group &amp; Finite Groups</h2>
+<div id="outline-container-orge737d0c" class="outline-2">
+<h2 id="orge737d0c"><span class="section-number-2">1.</span> Order of Group &amp; Finite Groups</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 We first define the order of a group, as well as the order of an element of a group.
 </p>
 
-<div class="definition" id="org63c4e42">
+<div class="definition" id="org3aad069">
 <p>
 The <b>order of the group</b> is defined as <span class="underline">the number of elements in a group</span>, denoted by \( |G| \) or \( o(G) \).
 </p>
@@ -267,7 +268,7 @@ The <b>order of an element \( a \) in a group \( G \)</b> is the <span class="un
 If the group is defined under addition, then the order of an element is defined as the least positive integer to make \( na=0 \). Moverover, the order of an element might be <i>infinite</i>.
 </p>
 
-<div class="proposition" id="org22f42b9">
+<div class="proposition" id="org820f3a6">
 <p>
 Some useful results:
 </p>
@@ -283,28 +284,28 @@ Some useful results:
 
 </div>
 
-<div class="math-solution" id="orga30157c">
+<div class="math-solution" id="org142f29c">
 <p>
 <b>Proof of (1)</b>.
 </p>
 
 </div>
 
-<div class="problem" id="orgdf45477">
+<div class="problem" id="org205f3e9">
 <p>
 If in a group \( G \), we have \( a^{5}=e, aba^{-1}=b^{2} \) for all \( a,b\in G \), then show that \( o(b)=31 \)
 </p>
 
 </div>
 
-<div class="math-solution" id="org5a00374">
+<div class="math-solution" id="org1b61e9e">
 <p>
 Since the group is not abelian, we cannot use the property that \( (ab)^{n}=a^{n}b^{n} \).
 </p>
 
 </div>
 
-<div class="problem" id="orga72f9c9">
+<div class="problem" id="orgeacfe06">
 <p>
 Prove that if a group \( G \) has order \(4\), then it must be abelian.
 </p>
@@ -312,10 +313,10 @@ Prove that if a group \( G \) has order \(4\), then it must be abelian.
 </div>
 </div>
 </div>
-<div id="outline-container-org7a6e144" class="outline-2">
-<h2 id="org7a6e144"><span class="section-number-2">2.</span> Subgroups</h2>
+<div id="outline-container-org06e7942" class="outline-2">
+<h2 id="org06e7942"><span class="section-number-2">2.</span> Subgroups</h2>
 <div class="outline-text-2" id="text-2">
-<div class="definition" id="org799fb48">
+<div class="definition" id="org6e7107f">
 <dl class="org-dl">
 <dt>Subgroup</dt><dd>A non-empty subset \( H \) of a group \( G \) is said to be a <span class="underline">subgroup</span> of \( G \) if \( H \) itself is a group under the operations of \( G \). We write \( H\le G \)</dd>
 <dt>Proper Subgroup</dt><dd>If \( H \) is a subgroup of \( G \) but not equal to \( G \) itself, then \( H \) is called a <span class="underline">proper subgroup</span> of \( G \), written as \( H\lt G \)</dd>
@@ -331,8 +332,8 @@ Prove that if a group \( G \) has order \(4\), then it must be abelian.
 When checking subgroups, we mainly focus on <span class="underline">closure, identity and inverse existence</span>, because <span class="underline">associativity</span> is already guaranteed.
 </p>
 </div>
-<div id="outline-container-org34d5789" class="outline-3">
-<h3 id="org34d5789"><span class="section-number-3">2.1.</span> Subgroup Tests</h3>
+<div id="outline-container-org8780902" class="outline-3">
+<h3 id="org8780902"><span class="section-number-3">2.1.</span> Subgroup Tests</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 The following tests can simplify the procedure of checking whether a subset is a subgroup.
@@ -362,14 +363,14 @@ The following tests can simplify the procedure of checking whether a subset is a
 
 </div>
 
-<div class="problem" id="org12d9857">
+<div class="problem" id="org13ea147">
 <p>
 Prove: A group of order \( 6 \) cannot have a subgroup of order \( 4 \).
 </p>
 
 </div>
 
-<div class="math-solution" id="orgc045e34">
+<div class="math-solution" id="org8bc62d0">
 <p>
 Let \( o(G) = 6 \) and \( H\lt G, o(H) = 4 \). Suppose \( H = \{ h_{1}, h_{2}, h_{3}, h_{4} \} \) and \( x\in G, x\not\in H \).
 </p>
@@ -389,14 +390,14 @@ Thus, there&rsquo;s no common element between \( H, xH \). So \( o(G) \ge 8 \), 
 </div>
 </div>
 </div>
-<div id="outline-container-org9e3da6c" class="outline-3">
-<h3 id="org9e3da6c"><span class="section-number-3">2.2.</span> Special Class of Subgroups</h3>
+<div id="outline-container-org2af6d6c" class="outline-3">
+<h3 id="org2af6d6c"><span class="section-number-3">2.2.</span> Special Class of Subgroups</h3>
 <div class="outline-text-3" id="text-2-2">
 </div>
-<div id="outline-container-org678954f" class="outline-4">
-<h4 id="org678954f"><span class="section-number-4">2.2.1.</span> Center of Group</h4>
+<div id="outline-container-orgfc49d00" class="outline-4">
+<h4 id="orgfc49d00"><span class="section-number-4">2.2.1.</span> Center of Group</h4>
 <div class="outline-text-4" id="text-2-2-1">
-<div class="definition" id="org555ab41">
+<div class="definition" id="orgc3d4506">
 <dl class="org-dl">
 <dt>Center of Group</dt><dd><p>
 The center of a group \( G \) is the set of all those elements in \( G \) that commute with every element of \( G \), denoted by \( Z(G) \). i.e.
@@ -417,10 +418,10 @@ The center of a group \( G \) is a subgroup of \( G \).
 </div>
 </div>
 </div>
-<div id="outline-container-orga3b6a61" class="outline-4">
-<h4 id="orga3b6a61"><span class="section-number-4">2.2.2.</span> Centralizer of Element</h4>
+<div id="outline-container-org9a5da06" class="outline-4">
+<h4 id="org9a5da06"><span class="section-number-4">2.2.2.</span> Centralizer of Element</h4>
 <div class="outline-text-4" id="text-2-2-2">
-<div class="definition" id="orgae773fc">
+<div class="definition" id="org4a8f967">
 <dl class="org-dl">
 <dt>Centralizer</dt><dd><p>
 Let \( a \) be a fixed element of a group \( G \). The <b>centralizer of \( a \) in \( G \)</b> is the set of all those elements in \( G \) that commute with \( a \), denoted by \( C_{G}(a) \)
@@ -441,10 +442,10 @@ For each \( a \) in a group \( G \), the centralizer of \( a \) is a subgroup of
 </div>
 </div>
 </div>
-<div id="outline-container-org2802fe8" class="outline-4">
-<h4 id="org2802fe8"><span class="section-number-4">2.2.3.</span> Centralizer of Subgroup</h4>
+<div id="outline-container-orge11edfc" class="outline-4">
+<h4 id="orge11edfc"><span class="section-number-4">2.2.3.</span> Centralizer of Subgroup</h4>
 <div class="outline-text-4" id="text-2-2-3">
-<div class="definition" id="org764e4f1">
+<div class="definition" id="orga2fbdc3">
 <dl class="org-dl">
 <dt>Centralizer of Subgroup</dt><dd><p>
 Let \(G\) be a group and let \(H\) be a subgroup of \(G\). Then the <b>centralizer of subgroup \(H\)</b> is defined as the set of all those elements of \(G\) which commute with every element of \(H\).
@@ -465,10 +466,10 @@ For any subgroup \(H\) of a group \(G\), \(C_{G}(H)\) is a subgroup of \(G\).
 </div>
 </div>
 </div>
-<div id="outline-container-org61d5f50" class="outline-4">
-<h4 id="org61d5f50"><span class="section-number-4">2.2.4.</span> Conjugate of Subgroup</h4>
+<div id="outline-container-org76ac5be" class="outline-4">
+<h4 id="org76ac5be"><span class="section-number-4">2.2.4.</span> Conjugate of Subgroup</h4>
 <div class="outline-text-4" id="text-2-2-4">
-<div class="definition" id="orge936a56">
+<div class="definition" id="orgaeb9347">
 <dl class="org-dl">
 <dt>Conjugate of Subgroup</dt><dd><p>
 Let \( G \) be a group. Let \( H \) be a subgroup of \( G \) and \( x\in G \), then <b>conjugate of the subgroup \( H \)</b> is defined as
@@ -489,10 +490,10 @@ Let \( H \) be a subgroup of group \( G \), \( x\in G \). Then, \( xHx^{-1} \) i
 </div>
 </div>
 </div>
-<div id="outline-container-org3bee4a6" class="outline-4">
-<h4 id="org3bee4a6"><span class="section-number-4">2.2.5.</span> Normalizer of Subgroup</h4>
+<div id="outline-container-orge27f62e" class="outline-4">
+<h4 id="orge27f62e"><span class="section-number-4">2.2.5.</span> Normalizer of Subgroup</h4>
 <div class="outline-text-4" id="text-2-2-5">
-<div class="definition" id="org48d5207">
+<div class="definition" id="org832da60">
 <dl class="org-dl">
 <dt>Normalizer of Subgroup</dt><dd><p>
 Let \(G\) be a group and let \(H\) be a subgroup of \(G\). Then, normalizer of subgroup \(H\) in \(G\) is defined as
@@ -513,8 +514,8 @@ For any subgroup \(H\) of a group \(G\), \(N_{G}(H)\) is a subgroup of \(G\).
 </div>
 </div>
 </div>
-<div id="outline-container-org354a1b4" class="outline-4">
-<h4 id="org354a1b4"><span class="section-number-4">2.2.6.</span> Cyclic Subgroup</h4>
+<div id="outline-container-org9702c34" class="outline-4">
+<h4 id="org9702c34"><span class="section-number-4">2.2.6.</span> Cyclic Subgroup</h4>
 <div class="outline-text-4" id="text-2-2-6">
 <p>
 Let \(G\) be a group and let \(a\in G\), Let \(\lang a \rang = \{ a^{n}:n\in \mathbb{Z} \}\). Then \(\lang a \rang\) is called <b>cyclic subgroup of the group \(G\) generated by \(a\)</b>. \(a\) is called the <b>generator</b>.
@@ -522,8 +523,8 @@ Let \(G\) be a group and let \(a\in G\), Let \(\lang a \rang = \{ a^{n}:n\in \ma
 </div>
 </div>
 </div>
-<div id="outline-container-orgb42b616" class="outline-3">
-<h3 id="orgb42b616"><span class="section-number-3">2.3.</span> Intersection and Union of Subgroups</h3>
+<div id="outline-container-orga459d18" class="outline-3">
+<h3 id="orga459d18"><span class="section-number-3">2.3.</span> Intersection and Union of Subgroups</h3>
 <div class="outline-text-3" id="text-2-3">
 <div class="theorem">
 <p>
@@ -540,8 +541,8 @@ If \(A\) and \(B\) are subgroups of \(G\), then \(A \cup B\) is a subgroup of \(
 </div>
 </div>
 </div>
-<div id="outline-container-orgc32fa46" class="outline-3">
-<h3 id="orgc32fa46"><span class="section-number-3">2.4.</span> Product of Two Subgroups</h3>
+<div id="outline-container-orgcced328" class="outline-3">
+<h3 id="orgcced328"><span class="section-number-3">2.4.</span> Product of Two Subgroups</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 Let \(H,K\) be 2 subgroups of a group \(G\), we define
@@ -563,7 +564,7 @@ KH = \{ kh : k \in K \land h \in H \}
 \]
 </p>
 
-<div class="lemma" id="orge996525">
+<div class="lemma" id="orgbdc4129">
 <p>
 Let \(H,K\) be 2 subgroups of a group \(G\), then
 </p>

@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/fonts.css"/>
@@ -225,12 +226,12 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org930f167">1. Lexing Procedure</a></li>
-<li><a href="#orgb9ffe3a">2. Finite Automata</a>
+<li><a href="#orge81e0e3">1. Lexing Procedure</a></li>
+<li><a href="#orgf51e188">2. Finite Automata</a>
 <ul>
-<li><a href="#orgd385a22">2.1. Converting Regex into NFAs</a></li>
-<li><a href="#org4d532fd">2.2. From NFAs to DFAs</a></li>
-<li><a href="#orgfc417be">2.3. Implementation of Finite Automata</a></li>
+<li><a href="#org4745c09">2.1. Converting Regex into NFAs</a></li>
+<li><a href="#orgbb86541">2.2. From NFAs to DFAs</a></li>
+<li><a href="#orgf8e3f1e">2.3. Implementation of Finite Automata</a></li>
 </ul>
 </li>
 </ul>
@@ -239,8 +240,8 @@
 <p>
 This part focuses on how to partition the input string into tokens.
 </p>
-<div id="outline-container-org930f167" class="outline-2">
-<h2 id="org930f167"><span class="section-number-2">1.</span> Lexing Procedure</h2>
+<div id="outline-container-orge81e0e3" class="outline-2">
+<h2 id="orge81e0e3"><span class="section-number-2">1.</span> Lexing Procedure</h2>
 <div class="outline-text-2" id="text-1">
 <ol class="org-ol">
 <li>we first write down the regex for each token class</li>
@@ -262,8 +263,8 @@ This part focuses on how to partition the input string into tokens.
 </p>
 </div>
 </div>
-<div id="outline-container-orgb9ffe3a" class="outline-2">
-<h2 id="orgb9ffe3a"><span class="section-number-2">2.</span> Finite Automata</h2>
+<div id="outline-container-orgf51e188" class="outline-2">
+<h2 id="orgf51e188"><span class="section-number-2">2.</span> Finite Automata</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Regular expressions = specification, while finite automata = implementation. A finite automata consists of input alphabet \(\Sigma\), a set of state \(S\), a start state \(n\), a set of accepting states \(F\subseteq S\) and a set of transitions \(\text{state} \overset{\text{input}}{\longrightarrow} \text{state}\).
@@ -279,8 +280,8 @@ Regular expressions = specification, while finite automata = implementation. A f
 DFAs are faster to execute, while NFAs are generally (exponentially) smaller.
 </p>
 </div>
-<div id="outline-container-orgd385a22" class="outline-3">
-<h3 id="orgd385a22"><span class="section-number-3">2.1.</span> Converting Regex into NFAs</h3>
+<div id="outline-container-org4745c09" class="outline-3">
+<h3 id="org4745c09"><span class="section-number-3">2.1.</span> Converting Regex into NFAs</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Practically, we use NFAs to implement regular expressions. Then we translate NFAs into DFAs, and finally use look-up tables to implement DFAs.
@@ -317,8 +318,8 @@ For iteration,
 </p>
 </div>
 </div>
-<div id="outline-container-org4d532fd" class="outline-3">
-<h3 id="org4d532fd"><span class="section-number-3">2.2.</span> From NFAs to DFAs</h3>
+<div id="outline-container-orgbb86541" class="outline-3">
+<h3 id="orgbb86541"><span class="section-number-3">2.2.</span> From NFAs to DFAs</h3>
 <div class="outline-text-3" id="text-2-2">
 <dl class="org-dl">
 <dt>\(\epsilon\)-closure</dt><dd>A \(\epsilon\)-closure of a state \(S\), is the set of nodes that can be reached by only using \(\epsilon\)-moves zero or more times</dd>
@@ -398,8 +399,8 @@ For the equivalent DFA to the above NFA, we have
 </table>
 </div>
 </div>
-<div id="outline-container-orgfc417be" class="outline-3">
-<h3 id="orgfc417be"><span class="section-number-3">2.3.</span> Implementation of Finite Automata</h3>
+<div id="outline-container-orgf8e3f1e" class="outline-3">
+<h3 id="orgf8e3f1e"><span class="section-number-3">2.3.</span> Implementation of Finite Automata</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 A DFA can be implemented by a 2D table T, with one dimension being states and the other dimension being input symbols. For every transition \( s_i \overset{a}{\to} s_j \), we set \( \texttt{T}[s_i, a]=s_j \).

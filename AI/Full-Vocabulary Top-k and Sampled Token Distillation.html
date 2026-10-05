@@ -194,6 +194,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
@@ -226,15 +227,15 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgfd0cecb">1. Distillation Objective</a></li>
-<li><a href="#orgdc2f7e4">2. Full-Vocabulary 全词表</a></li>
-<li><a href="#org88a0444">3. Top-k</a></li>
-<li><a href="#org27c2ba0">4. Sampled-Token</a></li>
+<li><a href="#org11a40d4">1. Distillation Objective</a></li>
+<li><a href="#orgd865471">2. Full-Vocabulary 全词表</a></li>
+<li><a href="#org940d5f2">3. Top-k</a></li>
+<li><a href="#orgf783744">4. Sampled-Token</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfd0cecb" class="outline-2">
-<h2 id="orgfd0cecb"><span class="section-number-2">1.</span> Distillation Objective</h2>
+<div id="outline-container-org11a40d4" class="outline-2">
+<h2 id="org11a40d4"><span class="section-number-2">1.</span> Distillation Objective</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 In On-Policy Distillation or any other distillation/RL methods, the objective to optimize usually involves a <b>KL divergence</b> between the policy model \(\pi_{\theta}\) and the reference model \(\pi^{\ast}\) on next-token distribution, given a prefix sequence of tokens, i.e.,
@@ -251,8 +252,8 @@ Or possibly the reverse KL.
 </p>
 </div>
 </div>
-<div id="outline-container-orgdc2f7e4" class="outline-2">
-<h2 id="orgdc2f7e4"><span class="section-number-2">2.</span> Full-Vocabulary 全词表</h2>
+<div id="outline-container-orgd865471" class="outline-2">
+<h2 id="orgd865471"><span class="section-number-2">2.</span> Full-Vocabulary 全词表</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The full-vocabulary approach is just the definition of KL divergence. In short, it enumerates all the tokens in the vocabulary \(\mathcal{V}\), and then computes the probability.
@@ -265,8 +266,8 @@ The full-vocabulary approach is just the definition of KL divergence. In short, 
 </p>
 </div>
 </div>
-<div id="outline-container-org88a0444" class="outline-2">
-<h2 id="org88a0444"><span class="section-number-2">3.</span> Top-k</h2>
+<div id="outline-container-org940d5f2" class="outline-2">
+<h2 id="org940d5f2"><span class="section-number-2">3.</span> Top-k</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 The drawback of full-vocabulary approach is straight-forward: if the model has a very large vocabulary (\(\gt 150,000\) for modern LLMs), the <i>computational</i> cost and <i>communication</i> cost for transferring tokens and corresponding probabilities will grow quickly in a distributed training system. Therefore, we may only sample the <b>top-k</b> tokens of the <b>reference model</b> (or teacher model in the context of OPD) to approximate the KL disvergence:
@@ -283,8 +284,8 @@ Note here, since the teacher only samples \(k\) tokens, the teacher will have to
 </p>
 </div>
 </div>
-<div id="outline-container-org27c2ba0" class="outline-2">
-<h2 id="org27c2ba0"><span class="section-number-2">4.</span> Sampled-Token</h2>
+<div id="outline-container-orgf783744" class="outline-2">
+<h2 id="orgf783744"><span class="section-number-2">4.</span> Sampled-Token</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 In sampled-token approach, we even use less tokens to approximate the KL divergence, i.e., only the token <b>sampled by the student</b>.

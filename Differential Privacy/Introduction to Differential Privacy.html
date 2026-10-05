@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
@@ -225,18 +226,18 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge1a44a7">1. Desiderata for Strong Privacy Definition</a></li>
-<li><a href="#org324a4fc">2. Definition of DP</a>
+<li><a href="#org70de97d">1. Desiderata for Strong Privacy Definition</a></li>
+<li><a href="#org6f5b463">2. Definition of DP</a>
 <ul>
-<li><a href="#org5cc1dfd">2.1. Distributed or Central Models for DP</a></li>
-<li><a href="#orgb4b5d94">2.2. Formal Definition, Techniques and Properties</a>
+<li><a href="#orge802919">2.1. Distributed or Central Models for DP</a></li>
+<li><a href="#org1304b90">2.2. Formal Definition, Techniques and Properties</a>
 <ul>
-<li><a href="#org4d6b6b3">2.2.1. Adjacency</a></li>
-<li><a href="#org2a4be57">2.2.2. Gloval Sensitivity</a></li>
-<li><a href="#orga4fc1d1">2.2.3. Mathematical Definition of DP</a></li>
+<li><a href="#org07cac1d">2.2.1. Adjacency</a></li>
+<li><a href="#orge0daa19">2.2.2. Gloval Sensitivity</a></li>
+<li><a href="#orgd54c948">2.2.3. Mathematical Definition of DP</a></li>
 </ul>
 </li>
-<li><a href="#orgec281ed">2.3. Approximate DP</a></li>
+<li><a href="#org5a97b2f">2.3. Approximate DP</a></li>
 </ul>
 </li>
 </ul>
@@ -245,8 +246,8 @@
 <p>
 Differential privacy is widely regarded as the gold standard for privacy protection in statistical analysis and dataset releases. Its strength lies in providing a <i>formal</i> and <i>mathematical</i> definition of privacy, offering <i>precise</i> and <i>provable</i> guarantees.
 </p>
-<div id="outline-container-orge1a44a7" class="outline-2">
-<h2 id="orge1a44a7"><span class="section-number-2">1.</span> Desiderata for Strong Privacy Definition</h2>
+<div id="outline-container-org70de97d" class="outline-2">
+<h2 id="org70de97d"><span class="section-number-2">1.</span> Desiderata for Strong Privacy Definition</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li><i>Compositionality</i>. A good privacy definition should ensure that its protection <i>gradually degrade</i> when applied multiple times, instead of <i>drastically collapse</i>.</li>
@@ -256,15 +257,15 @@ Differential privacy is widely regarded as the gold standard for privacy protect
 </ul>
 </div>
 </div>
-<div id="outline-container-org324a4fc" class="outline-2">
-<h2 id="org324a4fc"><span class="section-number-2">2.</span> Definition of DP</h2>
+<div id="outline-container-org6f5b463" class="outline-2">
+<h2 id="org6f5b463"><span class="section-number-2">2.</span> Definition of DP</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 A more precise requirement: information obtained from dataset with individual data, cannot be more than information from dataset without individual data. (There shouldn&rsquo;t be much new information gained from joining new individual data). DP is more like an requirement for privacy, rather than some algorithm.
 </p>
 </div>
-<div id="outline-container-org5cc1dfd" class="outline-3">
-<h3 id="org5cc1dfd"><span class="section-number-3">2.1.</span> Distributed or Central Models for DP</h3>
+<div id="outline-container-orge802919" class="outline-3">
+<h3 id="orge802919"><span class="section-number-3">2.1.</span> Distributed or Central Models for DP</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 In <b>centralized</b> models, all data collection, storage and processing happen at a single and central location by a trusted data curator. The assumption is that <i>the data curator will faithfully protect individual privacy and handle data responsibly</i>.
@@ -283,8 +284,8 @@ The distributed settings are, however, the contrast that introduces additional c
 </p>
 </div>
 </div>
-<div id="outline-container-orgb4b5d94" class="outline-3">
-<h3 id="orgb4b5d94"><span class="section-number-3">2.2.</span> Formal Definition, Techniques and Properties</h3>
+<div id="outline-container-org1304b90" class="outline-3">
+<h3 id="org1304b90"><span class="section-number-3">2.2.</span> Formal Definition, Techniques and Properties</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 DP is a mathematical framework for measuring and bounding the individuals&rsquo; privacy risks in a computation. A mechanism is considered <i>differentially private</i> if <span class="underline">the probability of any outcome occurring is nearly the same for any two datasets that differ in only one record</span>.
@@ -295,8 +296,8 @@ DP is a mathematical framework for measuring and bounding the individuals&rsquo;
 <dt>Numeric Query</dt><dd>A numeric query is a function \(f:\mathcal{D}\mapsto\mathcal{R},\mathcal{R}\subseteq \mathbb{R}^{r}\) that maps a dataset in some real vector space. For example, the function could be an SQL statement that counts the individuals.</dd>
 </dl>
 </div>
-<div id="outline-container-org4d6b6b3" class="outline-4">
-<h4 id="org4d6b6b3"><span class="section-number-4">2.2.1.</span> Adjacency</h4>
+<div id="outline-container-org07cac1d" class="outline-4">
+<h4 id="org07cac1d"><span class="section-number-4">2.2.1.</span> Adjacency</h4>
 <div class="outline-text-4" id="text-2-2-1">
 <p>
 The concept of <i>adjacency</i> is fundamental in DP. It frames the <i>unit of change</i> that DP seeks to protect against, ensuring that the presence or absense of any single individual&rsquo;s data does not significantly alter the outcomes of data analysis. There 2 common ways to define adjacency in the context of DP:
@@ -308,8 +309,8 @@ The concept of <i>adjacency</i> is fundamental in DP. It frames the <i>unit of c
 </dl>
 </div>
 </div>
-<div id="outline-container-org2a4be57" class="outline-4">
-<h4 id="org2a4be57"><span class="section-number-4">2.2.2.</span> Gloval Sensitivity</h4>
+<div id="outline-container-orge0daa19" class="outline-4">
+<h4 id="orge0daa19"><span class="section-number-4">2.2.2.</span> Gloval Sensitivity</h4>
 <div class="outline-text-4" id="text-2-2-2">
 <p>
 The choice of add/remove or exchange adjacency has implications for how DP is applied, as it directly addects the computation of <i>global sensitivity</i>, which measures the *maximum change in the output of a function for adjacent datasets.
@@ -330,8 +331,8 @@ In simpler terms, it measures how much the output of a function can change when 
 </p>
 </div>
 </div>
-<div id="outline-container-orga4fc1d1" class="outline-4">
-<h4 id="orga4fc1d1"><span class="section-number-4">2.2.3.</span> Mathematical Definition of DP</h4>
+<div id="outline-container-orgd54c948" class="outline-4">
+<h4 id="orgd54c948"><span class="section-number-4">2.2.3.</span> Mathematical Definition of DP</h4>
 <div class="outline-text-4" id="text-2-2-3">
 <p>
 The sensitivity measurement tells us how much the output of the target function need to be adjusted to protect an individual&rsquo;s privacy. DP achieves this by <i>adding noise</i> to the function&rsquo;s output by an amount calibrated to the function sensitivity.
@@ -359,8 +360,8 @@ With the definition of DP, we can prove that this DP satisfies compositionality,
 </div>
 </div>
 </div>
-<div id="outline-container-orgec281ed" class="outline-3">
-<h3 id="orgec281ed"><span class="section-number-3">2.3.</span> Approximate DP</h3>
+<div id="outline-container-org5a97b2f" class="outline-3">
+<h3 id="org5a97b2f"><span class="section-number-3">2.3.</span> Approximate DP</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 DP with \(\delta=0\) is called <i>pure</i> DP, while \(\delta\gt 0\) is called <i>approximate</i> DP. Examples include [BROKEN LINK: 0230d137-15b1-407f-b805-6212d4378d9d].

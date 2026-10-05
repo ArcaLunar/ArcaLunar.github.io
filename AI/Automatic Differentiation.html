@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
@@ -223,12 +224,12 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgae36f04">1. AutoGrad</a></li>
+<li><a href="#orgfde6713">1. AutoGrad</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgae36f04" class="outline-2">
-<h2 id="orgae36f04"><span class="section-number-2">1.</span> AutoGrad</h2>
+<div id="outline-container-orgfde6713" class="outline-2">
+<h2 id="orgfde6713"><span class="section-number-2">1.</span> AutoGrad</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 AutoGrad is a method that can automatically compute the gradient/derivative of a program or function. It&rsquo;s principle is that <b>all numerical computation can be decomposed to basic operations</b> such that these operations can be easily composed to compute the gradient with <b>chain rule</b>.
@@ -248,7 +249,7 @@ f(x,w,b) = \frac{1}{\exp(-(wx+b)) + 1}
 The computation of \(f\) can be decomposed to basic ops and construct a <b>computation graph</b>.
 </p>
 
-<pre class="example" id="org08ce507">
+<pre class="example" id="org862da3e">
 x --&gt; (*) --&gt; (+) --&gt; (*) --&gt; (exp) --&gt; (+) --&gt; (/) --&gt; f(x,w,b)
        ↑       ↑       ↑                 ↑       ↑
        w       b       -1                1       1

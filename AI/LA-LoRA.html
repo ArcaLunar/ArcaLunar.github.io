@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
@@ -225,22 +226,22 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org45c646f">1. Challenge</a>
+<li><a href="#org611a08d">1. Challenge</a>
 <ul>
-<li><a href="#org0f9a267">1.1. Gradient Coupling</a></li>
-<li><a href="#org0a9b4c6">1.2. Compounded Noise Amplification</a></li>
-<li><a href="#org88a245f">1.3. Sharpness of Global Aggregated Model in the Parameter Space</a></li>
+<li><a href="#orgb08e54b">1.1. Gradient Coupling</a></li>
+<li><a href="#org5638b55">1.2. Compounded Noise Amplification</a></li>
+<li><a href="#orgcb72732">1.3. Sharpness of Global Aggregated Model in the Parameter Space</a></li>
 </ul>
 </li>
-<li><a href="#orgca0bd73">2. Solution: Local Alternating LoRA</a>
+<li><a href="#org4d8f648">2. Solution: Local Alternating LoRA</a>
 <ul>
-<li><a href="#org3c30cd1">2.1. Local Alternating Update Strategy</a></li>
-<li><a href="#org007d112">2.2. Smoothing with Low-Pass Filter</a></li>
+<li><a href="#org4694225">2.1. Local Alternating Update Strategy</a></li>
+<li><a href="#org1bbb7bd">2.2. Smoothing with Low-Pass Filter</a></li>
 </ul>
 </li>
-<li><a href="#org5fae860">3. Analysis</a></li>
-<li><a href="#org7aa687f">4. Experiments</a></li>
-<li><a href="#org5524f1f">5. <span class="todo TODO">TODO</span> Future Exploration&nbsp;&nbsp;&nbsp<span class="tag"><span class="idea">idea</span></span></a></li>
+<li><a href="#orgcac7052">3. Analysis</a></li>
+<li><a href="#orgdd064a5">4. Experiments</a></li>
+<li><a href="#org8d3bb24">5. <span class="todo TODO">TODO</span> Future Exploration&nbsp;&nbsp;&nbsp<span class="tag"><span class="idea">idea</span></span></a></li>
 </ul>
 </div>
 </div>
@@ -255,31 +256,31 @@ This work aims at <span class="underline">sample-level privacy</span> with diffe
 <p>
 Thus, the following LoRA adopts the paradigm that <span class="underline">adding DP noise at every local training step</span>.
 </p>
-<div id="outline-container-org45c646f" class="outline-2">
-<h2 id="org45c646f"><span class="section-number-2">1.</span> Challenge</h2>
+<div id="outline-container-org611a08d" class="outline-2">
+<h2 id="org611a08d"><span class="section-number-2">1.</span> Challenge</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org0f9a267" class="outline-3">
-<h3 id="org0f9a267"><span class="section-number-3">1.1.</span> Gradient Coupling</h3>
+<div id="outline-container-orgb08e54b" class="outline-3">
+<h3 id="orgb08e54b"><span class="section-number-3">1.1.</span> Gradient Coupling</h3>
 </div>
 
-<div id="outline-container-org0a9b4c6" class="outline-3">
-<h3 id="org0a9b4c6"><span class="section-number-3">1.2.</span> Compounded Noise Amplification</h3>
+<div id="outline-container-org5638b55" class="outline-3">
+<h3 id="org5638b55"><span class="section-number-3">1.2.</span> Compounded Noise Amplification</h3>
 </div>
 
-<div id="outline-container-org88a245f" class="outline-3">
-<h3 id="org88a245f"><span class="section-number-3">1.3.</span> Sharpness of Global Aggregated Model in the Parameter Space</h3>
+<div id="outline-container-orgcb72732" class="outline-3">
+<h3 id="orgcb72732"><span class="section-number-3">1.3.</span> Sharpness of Global Aggregated Model in the Parameter Space</h3>
 </div>
 </div>
-<div id="outline-container-orgca0bd73" class="outline-2">
-<h2 id="orgca0bd73"><span class="section-number-2">2.</span> Solution: Local Alternating LoRA</h2>
+<div id="outline-container-org4d8f648" class="outline-2">
+<h2 id="org4d8f648"><span class="section-number-2">2.</span> Solution: Local Alternating LoRA</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 At <span class="underline">optimization</span> level, <b>local alternating update strategy</b> is proposed to break the dependency between the 2 LoRA matrices to decouple gradient. At <span class="underline">pre-aggregation</span> level, <b>optional Gaussian Low-Pass Filter</b> is proposed to suppress residual variance by filtering out high-frequency components of DP perturbations on each client <i>before aggregation</i>.
 </p>
 </div>
-<div id="outline-container-org3c30cd1" class="outline-3">
-<h3 id="org3c30cd1"><span class="section-number-3">2.1.</span> Local Alternating Update Strategy</h3>
+<div id="outline-container-org4694225" class="outline-3">
+<h3 id="org4694225"><span class="section-number-3">2.1.</span> Local Alternating Update Strategy</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 LoRA consists of matrices \( A,B \). LA-LoRA adopts an alternating scheme that 2 matrices are updated in turn.
@@ -314,8 +315,8 @@ Here, \( W_{0} \) is the server-side frozen backbone; \( \mathcal{L}_{i} \) is t
 </p>
 </div>
 </div>
-<div id="outline-container-org007d112" class="outline-3">
-<h3 id="org007d112"><span class="section-number-3">2.2.</span> Smoothing with Low-Pass Filter</h3>
+<div id="outline-container-org1bbb7bd" class="outline-3">
+<h3 id="org1bbb7bd"><span class="section-number-3">2.2.</span> Smoothing with Low-Pass Filter</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 DP noise often manifests itself as high-frequency perturbations which de-stabilize local updates and amplify sharpness in global aggregation.
@@ -331,16 +332,16 @@ This filtering is applied to LoRA gradients before aggregation.
 </div>
 </div>
 </div>
-<div id="outline-container-org5fae860" class="outline-2">
-<h2 id="org5fae860"><span class="section-number-2">3.</span> Analysis</h2>
+<div id="outline-container-orgcac7052" class="outline-2">
+<h2 id="orgcac7052"><span class="section-number-2">3.</span> Analysis</h2>
 </div>
 
-<div id="outline-container-org7aa687f" class="outline-2">
-<h2 id="org7aa687f"><span class="section-number-2">4.</span> Experiments</h2>
+<div id="outline-container-orgdd064a5" class="outline-2">
+<h2 id="orgdd064a5"><span class="section-number-2">4.</span> Experiments</h2>
 </div>
 
-<div id="outline-container-org5524f1f" class="outline-2">
-<h2 id="org5524f1f"><span class="section-number-2">5.</span> <span class="todo TODO">TODO</span> Future Exploration&nbsp;&nbsp;&nbsp<span class="tag"><span class="idea">idea</span></span></h2>
+<div id="outline-container-org8d3bb24" class="outline-2">
+<h2 id="org8d3bb24"><span class="section-number-2">5.</span> <span class="todo TODO">TODO</span> Future Exploration&nbsp;&nbsp;&nbsp<span class="tag"><span class="idea">idea</span></span></h2>
 <div class="outline-text-2" id="text-5">
 <p>
 <b>Output/Update perturbations</b>. Instead of adding DP noise at every local training step, how about just adding DP noise before gradient loading on \( A,B \)?

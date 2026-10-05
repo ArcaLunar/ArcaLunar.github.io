@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/fonts.css"/>
@@ -223,13 +224,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org2450084">1. Context-Free Grammars (CFGs)</a>
+<li><a href="#org3e36232">1. Context-Free Grammars (CFGs)</a>
 <ul>
-<li><a href="#orge8180b1">1.1. Derivation</a></li>
-<li><a href="#orgaa332ab">1.2. Ambiguity</a></li>
+<li><a href="#orgf142808">1.1. Derivation</a></li>
+<li><a href="#orgfd142a1">1.2. Ambiguity</a></li>
 </ul>
 </li>
-<li><a href="#org34a7664">2. Parsing: Classic Methods</a></li>
+<li><a href="#orgecccf9e">2. Parsing: Classic Methods</a></li>
 </ul>
 </div>
 </div>
@@ -264,8 +265,8 @@
 </tr>
 </tbody>
 </table>
-<div id="outline-container-org2450084" class="outline-2">
-<h2 id="org2450084"><span class="section-number-2">1.</span> Context-Free Grammars (CFGs)</h2>
+<div id="outline-container-org3e36232" class="outline-2">
+<h2 id="org3e36232"><span class="section-number-2">1.</span> Context-Free Grammars (CFGs)</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 parsers must distinguish between valid and invalid strings of tokens. So we need <span class="underline">a language for describing valid string of tokens</span>, and <span class="underline">a method for distinguish valid from invalid strings of tokens</span>.
@@ -307,8 +308,8 @@ Let \(G\) be a context-free grammar with start symbol \(S\), then the language o
 \]
 </p>
 </div>
-<div id="outline-container-orge8180b1" class="outline-3">
-<h3 id="orge8180b1"><span class="section-number-3">1.1.</span> Derivation</h3>
+<div id="outline-container-orgf142808" class="outline-3">
+<h3 id="orgf142808"><span class="section-number-3">1.1.</span> Derivation</h3>
 <div class="outline-text-3" id="text-1-1">
 <dl class="org-dl">
 <dt>Derivation</dt><dd>A derivation is a sequence of productions.</dd>
@@ -320,8 +321,8 @@ Left-most and right-most derivations are equivalent.
 </p>
 </div>
 </div>
-<div id="outline-container-orgaa332ab" class="outline-3">
-<h3 id="orgaa332ab"><span class="section-number-3">1.2.</span> Ambiguity</h3>
+<div id="outline-container-orgfd142a1" class="outline-3">
+<h3 id="orgfd142a1"><span class="section-number-3">1.2.</span> Ambiguity</h3>
 <div class="outline-text-3" id="text-1-2">
 <dl class="org-dl">
 <dt>Ambiguity</dt><dd>A grammar is ambiguous if it has more than one parse tree for some string.</dd>
@@ -333,8 +334,8 @@ Solution: <i>precedence</i> and <i>associativity declaration</i>.
 </div>
 </div>
 </div>
-<div id="outline-container-org34a7664" class="outline-2">
-<h2 id="org34a7664"><span class="section-number-2">2.</span> Parsing: Classic Methods</h2>
+<div id="outline-container-orgecccf9e" class="outline-2">
+<h2 id="orgecccf9e"><span class="section-number-2">2.</span> Parsing: Classic Methods</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li><a href="Recursive Descent Parsing.html#ID-24f4e7f5-3d29-4de9-a32e-3cae5568cc98">Recursive Descent Parsing</a></li>

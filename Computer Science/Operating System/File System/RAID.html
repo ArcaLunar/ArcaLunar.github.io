@@ -194,6 +194,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -223,14 +224,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9aaecd8">1. Interface and RAID Internals</a></li>
-<li><a href="#orgad8c104">2. Fault Model</a></li>
-<li><a href="#orga3a69bd">3. RAID</a>
+<li><a href="#org0678a5e">1. Interface and RAID Internals</a></li>
+<li><a href="#orge6c3d8d">2. Fault Model</a></li>
+<li><a href="#orgab5b8da">3. RAID</a>
 <ul>
-<li><a href="#org94b723f">3.1. RAID 0: Striping</a></li>
-<li><a href="#org6b0022e">3.2. RAID 1: Mirroring</a></li>
-<li><a href="#org3b55259">3.3. RAID 4: Saving Space with Parity</a></li>
-<li><a href="#org32fe299">3.4. RAID 5: Rotating Parity</a></li>
+<li><a href="#orge5c6a4a">3.1. RAID 0: Striping</a></li>
+<li><a href="#org72a6932">3.2. RAID 1: Mirroring</a></li>
+<li><a href="#org2322e41">3.3. RAID 4: Saving Space with Parity</a></li>
+<li><a href="#org9fee130">3.4. RAID 5: Rotating Parity</a></li>
 </ul>
 </li>
 </ul>
@@ -239,8 +240,8 @@
 <p>
 Redundant Array of Inexpensive Disks (RAID) is a technology to build a faster, bigger, and more reliable disk system.
 </p>
-<div id="outline-container-org9aaecd8" class="outline-2">
-<h2 id="org9aaecd8"><span class="section-number-2">1.</span> Interface and RAID Internals</h2>
+<div id="outline-container-org0678a5e" class="outline-2">
+<h2 id="org0678a5e"><span class="section-number-2">1.</span> Interface and RAID Internals</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 RAID provides transparent interfaces to external users. When a file system issues a <i>logical IO</i> request to RAID, the RAID must compute which disk(s) to access, and may issue one or more <i>physical IOs</i>.
@@ -251,28 +252,28 @@ A RAID system is often built as a separate hardware box, with a standard connect
 </p>
 </div>
 </div>
-<div id="outline-container-orgad8c104" class="outline-2">
-<h2 id="orgad8c104"><span class="section-number-2">2.</span> Fault Model</h2>
+<div id="outline-container-orge6c3d8d" class="outline-2">
+<h2 id="orge6c3d8d"><span class="section-number-2">2.</span> Fault Model</h2>
 </div>
 
-<div id="outline-container-orga3a69bd" class="outline-2">
-<h2 id="orga3a69bd"><span class="section-number-2">3.</span> RAID</h2>
+<div id="outline-container-orgab5b8da" class="outline-2">
+<h2 id="orgab5b8da"><span class="section-number-2">3.</span> RAID</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org94b723f" class="outline-3">
-<h3 id="org94b723f"><span class="section-number-3">3.1.</span> RAID 0: Striping</h3>
+<div id="outline-container-orge5c6a4a" class="outline-3">
+<h3 id="orge5c6a4a"><span class="section-number-3">3.1.</span> RAID 0: Striping</h3>
 </div>
 
-<div id="outline-container-org6b0022e" class="outline-3">
-<h3 id="org6b0022e"><span class="section-number-3">3.2.</span> RAID 1: Mirroring</h3>
+<div id="outline-container-org72a6932" class="outline-3">
+<h3 id="org72a6932"><span class="section-number-3">3.2.</span> RAID 1: Mirroring</h3>
 </div>
 
-<div id="outline-container-org3b55259" class="outline-3">
-<h3 id="org3b55259"><span class="section-number-3">3.3.</span> RAID 4: Saving Space with Parity</h3>
+<div id="outline-container-org2322e41" class="outline-3">
+<h3 id="org2322e41"><span class="section-number-3">3.3.</span> RAID 4: Saving Space with Parity</h3>
 </div>
 
-<div id="outline-container-org32fe299" class="outline-3">
-<h3 id="org32fe299"><span class="section-number-3">3.4.</span> RAID 5: Rotating Parity</h3>
+<div id="outline-container-org9fee130" class="outline-3">
+<h3 id="org9fee130"><span class="section-number-3">3.4.</span> RAID 5: Rotating Parity</h3>
 </div>
 </div>
 </div>

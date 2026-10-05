@@ -226,16 +226,16 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge734aa6">1. Step 1. Export LoRA from FSDP Checkpoint</a></li>
-<li><a href="#org908fb2d">2. Step 2. Merging LoRA Weights and Save the New Model to Directory</a></li>
+<li><a href="#org10dfd2a">1. Step 1. Export LoRA from FSDP Checkpoint</a></li>
+<li><a href="#org6a93b64">2. Step 2. Merging LoRA Weights and Save the New Model to Directory</a></li>
 </ul>
 </div>
 </div>
 <p>
 We take <a href="https://huggingface.co/stabilityai/stable-diffusion-3.5-medium">Stable Diffusion 3.5 Medium</a> as an example. We first run the FlowGRPO trainer for stable diffusion, and it will generate a <code>checkpoints</code> folder (something like <code>checkpoints/flow_grpo/sd35_medium_ocr_lora</code>).
 </p>
-<div id="outline-container-orge734aa6" class="outline-2">
-<h2 id="orge734aa6"><span class="section-number-2">1.</span> Step 1. Export LoRA from FSDP Checkpoint</h2>
+<div id="outline-container-org10dfd2a" class="outline-2">
+<h2 id="org10dfd2a"><span class="section-number-2">1.</span> Step 1. Export LoRA from FSDP Checkpoint</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 There&rsquo;s already a tool <code>export_fsdp_lora_adapter()</code> in <code>verl_omni/utils/fsdp_utils.py</code> that supports this. It directly aggregates <code>lora_*</code> tensors from FSDP checkpoints, and outputs standard PEFT format (<code>adapter_config.json</code> + <code>adapter_model.safetensors</code>).
@@ -253,8 +253,8 @@ print(export_fsdp_lora_adapter(
 </div>
 </div>
 </div>
-<div id="outline-container-org908fb2d" class="outline-2">
-<h2 id="org908fb2d"><span class="section-number-2">2.</span> Step 2. Merging LoRA Weights and Save the New Model to Directory</h2>
+<div id="outline-container-org6a93b64" class="outline-2">
+<h2 id="org6a93b64"><span class="section-number-2">2.</span> Step 2. Merging LoRA Weights and Save the New Model to Directory</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 I did meet some problems here<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup>. The solution is that, we need to first edit the exported <code>adapter_config.json</code> in <code>checkpoints/sd35_ocr_lora_adapter</code>:

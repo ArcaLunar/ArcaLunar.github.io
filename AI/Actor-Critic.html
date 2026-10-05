@@ -194,6 +194,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
@@ -226,13 +227,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc5fc417">1. Motivation</a></li>
-<li><a href="#orgac60852">2. Actor-Critic Architecture</a></li>
+<li><a href="#org1880a21">1. Motivation</a></li>
+<li><a href="#orgf7166ec">2. Actor-Critic Architecture</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc5fc417" class="outline-2">
-<h2 id="orgc5fc417"><span class="section-number-2">1.</span> Motivation</h2>
+<div id="outline-container-org1880a21" class="outline-2">
+<h2 id="org1880a21"><span class="section-number-2">1.</span> Motivation</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Actor-Critic is an improvement of the <a href="Reinforce.html#ID-9d30a10a-994d-41eb-a4ae-40fa2f8919bd">Reinforce</a> method. In Reinforce, the bottleneck is the <b>reward-to-go</b> \(G_{t}=\sum_{k=0}^{\infin} \gamma^{k}r_{t+k}\) in that
@@ -248,8 +249,8 @@ The benefit is that Reinforce method is unbiased. To lower the variance, we have
 </p>
 </div>
 </div>
-<div id="outline-container-orgac60852" class="outline-2">
-<h2 id="orgac60852"><span class="section-number-2">2.</span> Actor-Critic Architecture</h2>
+<div id="outline-container-orgf7166ec" class="outline-2">
+<h2 id="orgf7166ec"><span class="section-number-2">2.</span> Actor-Critic Architecture</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The actor-critic can be regarded as Reinforce plus <span class="underline">a learnable value function in place of the Monte-Carlo reward</span>.

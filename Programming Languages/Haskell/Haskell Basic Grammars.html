@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/fonts.css"/>
@@ -220,19 +221,19 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org819a419">1. Scoped Variables</a></li>
-<li><a href="#orgabe9321">2. Pattern Matching</a>
+<li><a href="#org1d2af71">1. Scoped Variables</a></li>
+<li><a href="#org6984d1d">2. Pattern Matching</a>
 <ul>
-<li><a href="#orgdee0ec3">2.1. Enumeration Matching</a></li>
-<li><a href="#org5d9de3e">2.2. Condition Guards</a></li>
-<li><a href="#orgcb815fd">2.3. <code>case of</code></a></li>
+<li><a href="#orgdacc14d">2.1. Enumeration Matching</a></li>
+<li><a href="#org924186f">2.2. Condition Guards</a></li>
+<li><a href="#org2b3bd44">2.3. <code>case of</code></a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org819a419" class="outline-2">
-<h2 id="org819a419"><span class="section-number-2">1.</span> Scoped Variables</h2>
+<div id="outline-container-org1d2af71" class="outline-2">
+<h2 id="org1d2af71"><span class="section-number-2">1.</span> Scoped Variables</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 We can use <code>let ... in</code> or <code>where ...</code> to bind temporary variables or functions, <code>where</code> statement can be positioned after body whilst <code>let in</code> should be positioned before the body.
@@ -254,12 +255,12 @@ We can use <code>let ... in</code> or <code>where ...</code> to bind temporary v
 </div>
 </div>
 </div>
-<div id="outline-container-orgabe9321" class="outline-2">
-<h2 id="orgabe9321"><span class="section-number-2">2.</span> Pattern Matching</h2>
+<div id="outline-container-org6984d1d" class="outline-2">
+<h2 id="org6984d1d"><span class="section-number-2">2.</span> Pattern Matching</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-orgdee0ec3" class="outline-3">
-<h3 id="orgdee0ec3"><span class="section-number-3">2.1.</span> Enumeration Matching</h3>
+<div id="outline-container-orgdacc14d" class="outline-3">
+<h3 id="orgdacc14d"><span class="section-number-3">2.1.</span> Enumeration Matching</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Use <code>_</code> to indicate match all cases but ignore their value.
@@ -275,8 +276,8 @@ Use <code>_</code> to indicate match all cases but ignore their value.
 </div>
 </div>
 </div>
-<div id="outline-container-org5d9de3e" class="outline-3">
-<h3 id="org5d9de3e"><span class="section-number-3">2.2.</span> Condition Guards</h3>
+<div id="outline-container-org924186f" class="outline-3">
+<h3 id="org924186f"><span class="section-number-3">2.2.</span> Condition Guards</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 By adding <code>| &lt;condition&gt;</code> after a variable while pattern matching, we can do filtering. Use <code>otherwise</code> to represent all other conditions.
@@ -297,8 +298,8 @@ We may also combine condition guards with enumeration matching.
 </p>
 </div>
 </div>
-<div id="outline-container-orgcb815fd" class="outline-3">
-<h3 id="orgcb815fd"><span class="section-number-3">2.3.</span> <code>case of</code></h3>
+<div id="outline-container-org2b3bd44" class="outline-3">
+<h3 id="org2b3bd44"><span class="section-number-3">2.3.</span> <code>case of</code></h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 <code>case of</code> also pattern matching based on value.

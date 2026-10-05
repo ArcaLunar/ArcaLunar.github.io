@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -220,13 +221,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgef636d0">1. <code>std::this_thread</code> namespace</a></li>
-<li><a href="#org00ec0e1">2. <code>std::jthread</code></a></li>
+<li><a href="#org2c963a1">1. <code>std::this_thread</code> namespace</a></li>
+<li><a href="#orgca015b2">2. <code>std::jthread</code></a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgef636d0" class="outline-2">
-<h2 id="orgef636d0"><span class="section-number-2">1.</span> <code>std::this_thread</code> namespace</h2>
+<div id="outline-container-org2c963a1" class="outline-2">
+<h2 id="org2c963a1"><span class="section-number-2">1.</span> <code>std::this_thread</code> namespace</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 <code>this_thread</code> provides functions for accessing the current executing thread.
@@ -239,8 +240,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org00ec0e1" class="outline-2">
-<h2 id="org00ec0e1"><span class="section-number-2">2.</span> <code>std::jthread</code></h2>
+<div id="outline-container-orgca015b2" class="outline-2">
+<h2 id="orgca015b2"><span class="section-number-2">2.</span> <code>std::jthread</code></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Threads begin execution <i>immediately</i> upon construction of the associated thread object, starting from the function (top-level function) provided as constructor argument. The returned value of top-level function is ignored. If it terminates by <i>throwing an exception</i>, <code>std::terminate()</code> is called. The top-level function may also communicate its returned value or an exception to the caller via <code>std::promise</code> or by modifying shared variables.

@@ -223,16 +223,16 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc1af687">1. The Main Entrance</a></li>
-<li><a href="#orgcb3458e">2. <code>run_diffusion_v1()</code></a></li>
+<li><a href="#orgce97780">1. The Main Entrance</a></li>
+<li><a href="#org79c39ce">2. <code>run_diffusion_v1()</code></a></li>
 </ul>
 </div>
 </div>
 <p>
 The <code>bash examples/......sh</code> file in examples are actually a wrapper over <code>verl_omni.trainer.main_diffusion.py</code> or <code>main_diffusion_v1.py</code>.
 </p>
-<div id="outline-container-orgc1af687" class="outline-2">
-<h2 id="orgc1af687"><span class="section-number-2">1.</span> The Main Entrance</h2>
+<div id="outline-container-orgce97780" class="outline-2">
+<h2 id="orgce97780"><span class="section-number-2">1.</span> The Main Entrance</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The entrance is at <code>main_diffusion_v1.py:L136</code>. It first sets up devices, resolves the configuration using <code>OmegaConf</code>, validates configurations, and validates attention consistency.
@@ -243,8 +243,8 @@ Then, based on the <code>use_v1</code> switch in configuration, it routes to <co
 </p>
 </div>
 </div>
-<div id="outline-container-orgcb3458e" class="outline-2">
-<h2 id="orgcb3458e"><span class="section-number-2">2.</span> <code>run_diffusion_v1()</code></h2>
+<div id="outline-container-org79c39ce" class="outline-2">
+<h2 id="org79c39ce"><span class="section-number-2">2.</span> <code>run_diffusion_v1()</code></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Although this function takes a <code>config</code> parameter and a <code>task_runner_class</code> parameter, the second parameter is always set to <code>None</code> when invoked within <code>main()</code>, so the <code>task_runner_class</code> is always initialized to the <code>DiffusionTaskRunnerV1</code> class<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup>. After initializing the <code>task_runner_class</code> class, we initialize the <code>runner</code>, which is a <b>handle</b> in Ray to the object managed by Ray and is obtained through <code>remote()</code> method.

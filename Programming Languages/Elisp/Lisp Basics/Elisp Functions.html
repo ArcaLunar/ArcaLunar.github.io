@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -220,29 +221,29 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org6f6f586">1. Define Functions</a>
+<li><a href="#org45dd1c9">1. Define Functions</a>
 <ul>
-<li><a href="#org45b198f">1.1. Optional Parameters</a></li>
-<li><a href="#orgd572363">1.2. Rest Parameters</a></li>
+<li><a href="#org2633544">1.1. Optional Parameters</a></li>
+<li><a href="#org30f4c43">1.2. Rest Parameters</a></li>
 </ul>
 </li>
-<li><a href="#orgd58f9d3">2. Lambda Functions</a></li>
-<li><a href="#orgf74bf29">3. Higher-Order Functions</a>
+<li><a href="#org065c045">2. Lambda Functions</a></li>
+<li><a href="#orgc47d4d4">3. Higher-Order Functions</a>
 <ul>
-<li><a href="#org8c4ad90">3.1. <code>apply</code></a></li>
-<li><a href="#org5a24e20">3.2. <code>funcall</code></a></li>
-<li><a href="#orge039843">3.3. <code>identity</code></a></li>
-<li><a href="#org89bd6bc">3.4. <code>ignore</code></a></li>
-<li><a href="#org61c664c">3.5. <code>always</code></a></li>
+<li><a href="#orgd84a830">3.1. <code>apply</code></a></li>
+<li><a href="#org51d8c7f">3.2. <code>funcall</code></a></li>
+<li><a href="#orgfa66ef3">3.3. <code>identity</code></a></li>
+<li><a href="#orgf87f5fe">3.4. <code>ignore</code></a></li>
+<li><a href="#org96334e7">3.5. <code>always</code></a></li>
 </ul>
 </li>
-<li><a href="#orge2ce24d">4. Function Types</a></li>
-<li><a href="#org6892b4b">5. Docstring Markup</a></li>
+<li><a href="#orgbc7e1d1">4. Function Types</a></li>
+<li><a href="#org1a2c64d">5. Docstring Markup</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org6f6f586" class="outline-2">
-<h2 id="org6f6f586"><span class="section-number-2">1.</span> Define Functions</h2>
+<div id="outline-container-org45dd1c9" class="outline-2">
+<h2 id="org45dd1c9"><span class="section-number-2">1.</span> Define Functions</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Basic function definition has the form
@@ -259,16 +260,16 @@ Basic function definition has the form
 When a function is called, the last expression in the function&rsquo;s body is returned.
 </p>
 </div>
-<div id="outline-container-org45b198f" class="outline-3">
-<h3 id="org45b198f"><span class="section-number-3">1.1.</span> Optional Parameters</h3>
+<div id="outline-container-org2633544" class="outline-3">
+<h3 id="org2633544"><span class="section-number-3">1.1.</span> Optional Parameters</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Add <code>&amp;optional</code>
 </p>
 </div>
 </div>
-<div id="outline-container-orgd572363" class="outline-3">
-<h3 id="orgd572363"><span class="section-number-3">1.2.</span> Rest Parameters</h3>
+<div id="outline-container-org30f4c43" class="outline-3">
+<h3 id="org30f4c43"><span class="section-number-3">1.2.</span> Rest Parameters</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 Add <code>&amp;rest</code>, becomes a list.
@@ -276,16 +277,16 @@ Add <code>&amp;rest</code>, becomes a list.
 </div>
 </div>
 </div>
-<div id="outline-container-orgd58f9d3" class="outline-2">
-<h2 id="orgd58f9d3"><span class="section-number-2">2.</span> Lambda Functions</h2>
+<div id="outline-container-org065c045" class="outline-2">
+<h2 id="org065c045"><span class="section-number-2">2.</span> Lambda Functions</h2>
 </div>
 
-<div id="outline-container-orgf74bf29" class="outline-2">
-<h2 id="orgf74bf29"><span class="section-number-2">3.</span> Higher-Order Functions</h2>
+<div id="outline-container-orgc47d4d4" class="outline-2">
+<h2 id="orgc47d4d4"><span class="section-number-2">3.</span> Higher-Order Functions</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org8c4ad90" class="outline-3">
-<h3 id="org8c4ad90"><span class="section-number-3">3.1.</span> <code>apply</code></h3>
+<div id="outline-container-orgd84a830" class="outline-3">
+<h3 id="orgd84a830"><span class="section-number-3">3.1.</span> <code>apply</code></h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><code>  <span class="org-rainbow-delimiters-depth-1">(</span><span class="org-constant">apply</span> FUNCTION <span class="org-type">&amp;rest</span> args_or_list<span class="org-rainbow-delimiters-depth-1">)</span>
@@ -297,8 +298,8 @@ Useful when we have a list and want to feed them as function parameters.
 </p>
 </div>
 </div>
-<div id="outline-container-org5a24e20" class="outline-3">
-<h3 id="org5a24e20"><span class="section-number-3">3.2.</span> <code>funcall</code></h3>
+<div id="outline-container-org51d8c7f" class="outline-3">
+<h3 id="org51d8c7f"><span class="section-number-3">3.2.</span> <code>funcall</code></h3>
 <div class="outline-text-3" id="text-3-2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><code>  <span class="org-rainbow-delimiters-depth-1">(</span><span class="org-constant">funcall</span> FUNCTION <span class="org-type">&amp;rest</span> args<span class="org-rainbow-delimiters-depth-1">)</span>
@@ -310,8 +311,8 @@ Useful when function name is a variable, whose value is known only at runtime.
 </p>
 </div>
 </div>
-<div id="outline-container-orge039843" class="outline-3">
-<h3 id="orge039843"><span class="section-number-3">3.3.</span> <code>identity</code></h3>
+<div id="outline-container-orgfa66ef3" class="outline-3">
+<h3 id="orgfa66ef3"><span class="section-number-3">3.3.</span> <code>identity</code></h3>
 <div class="outline-text-3" id="text-3-3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><code>  <span class="org-rainbow-delimiters-depth-1">(</span><span class="org-constant">identity</span> ARGUMENT<span class="org-rainbow-delimiters-depth-1">)</span>
@@ -323,8 +324,8 @@ Simply returns the ARGUMENT.
 </p>
 </div>
 </div>
-<div id="outline-container-org89bd6bc" class="outline-3">
-<h3 id="org89bd6bc"><span class="section-number-3">3.4.</span> <code>ignore</code></h3>
+<div id="outline-container-orgf87f5fe" class="outline-3">
+<h3 id="orgf87f5fe"><span class="section-number-3">3.4.</span> <code>ignore</code></h3>
 <div class="outline-text-3" id="text-3-4">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><code>  <span class="org-rainbow-delimiters-depth-1">(</span><span class="org-constant">ignore</span> <span class="org-type">&amp;rest</span> ARGUMENTS<span class="org-rainbow-delimiters-depth-1">)</span>
@@ -336,8 +337,8 @@ Ignore ARGUMENTS, and return <code>nil</code>
 </p>
 </div>
 </div>
-<div id="outline-container-org61c664c" class="outline-3">
-<h3 id="org61c664c"><span class="section-number-3">3.5.</span> <code>always</code></h3>
+<div id="outline-container-org96334e7" class="outline-3">
+<h3 id="org96334e7"><span class="section-number-3">3.5.</span> <code>always</code></h3>
 <div class="outline-text-3" id="text-3-5">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><code>  <span class="org-rainbow-delimiters-depth-1">(</span><span class="org-constant">always</span> <span class="org-type">&amp;rest</span> ARGUMENTS<span class="org-rainbow-delimiters-depth-1">)</span>
@@ -350,14 +351,14 @@ Ignore ARGUMENTS, do nothing and return <code>t</code>.
 </div>
 </div>
 </div>
-<div id="outline-container-orge2ce24d" class="outline-2">
-<h2 id="orge2ce24d"><span class="section-number-2">4.</span> Function Types</h2>
+<div id="outline-container-orgbc7e1d1" class="outline-2">
+<h2 id="orgbc7e1d1"><span class="section-number-2">4.</span> Function Types</h2>
 <div class="outline-text-2" id="text-4">
 <hr />
 </div>
 </div>
-<div id="outline-container-org6892b4b" class="outline-2">
-<h2 id="org6892b4b"><span class="section-number-2">5.</span> Docstring Markup</h2>
+<div id="outline-container-org1a2c64d" class="outline-2">
+<h2 id="org1a2c64d"><span class="section-number-2">5.</span> Docstring Markup</h2>
 </div>
 </div>
 <div id="postamble" class="status">

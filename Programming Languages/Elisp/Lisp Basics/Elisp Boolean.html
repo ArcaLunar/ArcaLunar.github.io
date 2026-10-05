@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -220,8 +221,8 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgf9062eb">1. Equality Test</a></li>
-<li><a href="#orgd8a8185">2. Functions whose Names End in <code>p</code></a></li>
+<li><a href="#org7f1c675">1. Equality Test</a></li>
+<li><a href="#orgb60053a">2. Functions whose Names End in <code>p</code></a></li>
 </ul>
 </div>
 </div>
@@ -232,16 +233,16 @@ There&rsquo;s no boolean type in elisp. <code>nil</code>, <code>'nil</code>, and
 <p>
 There&rsquo;re also boolean functions, <code>and</code>, <code>or</code>, <code>not</code>. All of them can accept <span class="underline">any number</span> of arguments.
 </p>
-<div id="outline-container-orgf9062eb" class="outline-2">
-<h2 id="orgf9062eb"><span class="section-number-2">1.</span> Equality Test</h2>
+<div id="outline-container-org7f1c675" class="outline-2">
+<h2 id="org7f1c675"><span class="section-number-2">1.</span> Equality Test</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 We can use <code>equal</code> function to test both <span class="underline">datatype</span> and <span class="underline">value</span>; <code>eq</code> for checking if they are <span class="underline">same object</span>; <code>string-equal</code> for comparing strings
 </p>
 </div>
 </div>
-<div id="outline-container-orgd8a8185" class="outline-2">
-<h2 id="orgd8a8185"><span class="section-number-2">2.</span> Functions whose Names End in <code>p</code></h2>
+<div id="outline-container-orgb60053a" class="outline-2">
+<h2 id="orgb60053a"><span class="section-number-2">2.</span> Functions whose Names End in <code>p</code></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Functions whose names that end with <code>p</code> means that they returns boolean. <code>p</code> stands for <i>predicate</i>. For examples,

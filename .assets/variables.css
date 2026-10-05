@@ -1,8 +1,7 @@
-/* Design tokens shared by every stylesheet below: brand colors/fonts
- * (--site-*) and the footnote-presentation switch (--org-footnote-*, see
- * footnotes.css). Load this file first — everything else reads these
- * custom properties via var(...). */
-
+/* Design tokens shared by every stylesheet below: brand colors (--site-*)
+ * and the footnote-presentation switch (--org-footnote-*, see
+ * footnotes.css). Font stacks live in font-configs.css. Load this file
+ * early — everything else reads these custom properties via var(...). */
 /*
  * Org footnote presentation.
  *
@@ -26,8 +25,4 @@
    * hue so dense runs of code read as a faint wash, not a row of pills. */
   --site-code-ink: #2e3d49;
   --site-code-tint: rgba(94, 80, 50, 0.06);
-  --site-sans: ui-sans, "Inter", "Anthropic Sans Text", "Fira Sans", sans;
-  --site-serif: ui-serif, "Lora", "Anthropic Serif Text", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --site-mono: ui-monospace, "Consolas", "Cascadia Code",
-    Menlo, Consolas, monospace;
 }

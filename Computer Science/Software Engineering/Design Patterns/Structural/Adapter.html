@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Design Pattern: Adapter</title>
+<title>Structural Design Pattern: Adapter</title>
 <meta name="description" content="Adapter is a structural design pattern that allows objects with incompatible interfaces to collaborate." />
 <meta name="generator" content="Org Mode" />
 <style type="text/css">
@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/fonts.css"/>
@@ -216,43 +217,52 @@
 <p class="site-nav"><a href="/">Blog</a> · <a href="/academic/">Academic</a></p>
 </div>
 <div id="content" class="content">
-<h1 class="title">Design Pattern: Adapter</h1>
+<h1 class="title">Structural Design Pattern: Adapter</h1>
 <p class="article-desc">Adapter is a structural design pattern that allows objects with incompatible interfaces to collaborate.</p>
 <div id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org082fc15">1. Adapter Design Pattern</a>
+<li><a href="#orgad0aad6">1. Adapter Design Pattern</a>
 <ul>
-<li><a href="#org82345db">1.1. How to Implement?</a>
+<li><a href="#org7769967">1.1. How to Implement?</a>
 <ul>
-<li><a href="#org32c7491">1.1.1. Object Adapter</a></li>
-<li><a href="#org6210d14">1.1.2. Class Adapter</a></li>
+<li><a href="#org22acfb0">1.1.1. Object Adapter</a></li>
+<li><a href="#org5c50650">1.1.2. Class Adapter</a></li>
 </ul>
 </li>
-<li><a href="#orgb1b41f3">1.2. <span class="todo TODO">TODO</span> When to Use?</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org082fc15" class="outline-2">
-<h2 id="org082fc15"><span class="section-number-2">1.</span> Adapter Design Pattern</h2>
+<div id="outline-container-orgad0aad6" class="outline-2">
+<h2 id="orgad0aad6"><span class="section-number-2">1.</span> Adapter Design Pattern</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 <i>Adapter</i> is usually applied when endpoint processors cannot agree on the format of data, e.g., producers generates <code>.xml</code> files while consumers processes <code>.json</code> files.
 </p>
 
 <p>
-So we can create <i>adapters</i>, which converts the interface of one object so that other objects can understand it. The adapter also wraps the object to <i>hide</i> the complexity of conversion.
+So we can create <i>adapters</i>, which converts the interface of one object so that other objects can understand it. The adapter also wraps the object to <i>hide</i> the complexity of conversion. For example, if our program uses class <code>A</code>, we want to use another class <code>B</code> who have incompatible interfaces. We can create a new class <code>BtoA_Adapter</code> that exposes <code>A</code>-style APIs but its private fields are <code>B</code>, and use this adapter class as if the object is of class <code>A</code>.
 </p>
+
+<p>
+Adapters can also be used to help objects with different interfaces collaborate:
+</p>
+
+<ol class="org-ol">
+<li>The adapter gets an interface</li>
+<li>An existing object can call the adapter&rsquo;s methods using this interface</li>
+<li>Upon receiving a call, the adapter passes the request to the second object, but in a format and order that the second object expects.</li>
+</ol>
 </div>
-<div id="outline-container-org82345db" class="outline-3">
-<h3 id="org82345db"><span class="section-number-3">1.1.</span> How to Implement?</h3>
+<div id="outline-container-org7769967" class="outline-3">
+<h3 id="org7769967"><span class="section-number-3">1.1.</span> How to Implement?</h3>
 <div class="outline-text-3" id="text-1-1">
 </div>
-<div id="outline-container-org32c7491" class="outline-4">
-<h4 id="org32c7491"><span class="section-number-4">1.1.1.</span> Object Adapter</h4>
+<div id="outline-container-org22acfb0" class="outline-4">
+<h4 id="org22acfb0"><span class="section-number-4">1.1.1.</span> Object Adapter</h4>
 <div class="outline-text-4" id="text-1-1-1">
 <p>
 We should have a <code>ClientInterface</code> that describes a protocol for other classes to follow, to be able to collaborate with the client code, say, the protocol is <code>invoke(data)</code> where <code>data</code> must follow a certain format. Also suppose some <code>Service</code> class with method <code>serve(data_json)</code> that requires special format.
@@ -261,19 +271,24 @@ We should have a <code>ClientInterface</code> that describes a protocol for othe
 <p>
 The <code>Adapter</code> class implements the <code>ClientInterface</code> interface. The client have a pointer of class <code>ClientInterface</code> but points to an <code>Adapter</code> instance. Upon calling <code>Adapter.invoke(data)</code>, <code>Adapter</code> converts <code>data</code> into <code>data_json</code> and invokes <code>Service.serve(data_json)</code>.
 </p>
-</div>
-</div>
-<div id="outline-container-org6210d14" class="outline-4">
-<h4 id="org6210d14"><span class="section-number-4">1.1.2.</span> Class Adapter</h4>
-<div class="outline-text-4" id="text-1-1-2">
+
 <p>
-Similar to <i>Object Adapter</i>, the only difference is that <code>Adapter</code> class is also subclass of <code>Service</code> besides implementing <code>ClientInterface</code> interface.
+The key is to understand the chain of invocation: the client calls the adapter through interface; then, the adapter calls the service through the service&rsquo;s methods.
 </p>
 </div>
 </div>
+<div id="outline-container-org5c50650" class="outline-4">
+<h4 id="org5c50650"><span class="section-number-4">1.1.2.</span> Class Adapter</h4>
+<div class="outline-text-4" id="text-1-1-2">
+<p>
+Similar to <i>Object Adapter</i>, the only difference is that <code>Adapter</code> class is now a subclass of <code>Service</code> besides implementing <code>ClientInterface</code> interface.
+</p>
+
+<p>
+The chain of invocation is: the client calls the adapter through interface; then, the adapter calls the <i>inherited</i> service methods.
+</p>
 </div>
-<div id="outline-container-orgb1b41f3" class="outline-3">
-<h3 id="orgb1b41f3"><span class="section-number-3">1.2.</span> <span class="todo TODO">TODO</span> When to Use?</h3>
+</div>
 </div>
 </div>
 </div>

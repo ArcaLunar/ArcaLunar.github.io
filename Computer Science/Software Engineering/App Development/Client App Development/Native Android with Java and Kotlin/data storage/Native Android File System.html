@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../../../.assets/fonts.css"/>
@@ -220,15 +221,15 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org521a34a">1. Native Android File System</a></li>
+<li><a href="#orgd94aee1">1. Native Android File System</a></li>
 </ul>
 </div>
 </div>
 <p>
 Some functionality may not need advanced and complicated features like Room, SQLite. And it turns out that we can simply use native Android file system, e.g., storing notes.
 </p>
-<div id="outline-container-org521a34a" class="outline-2">
-<h2 id="org521a34a"><span class="section-number-2">1.</span> Native Android File System</h2>
+<div id="outline-container-orgd94aee1" class="outline-2">
+<h2 id="orgd94aee1"><span class="section-number-2">1.</span> Native Android File System</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The most important thing is that, how can we locate the private directory belonging to the package. The answer is easy, we can simply call the <code>getFilesDir()</code> method of the <code>android.content.Context</code> object.

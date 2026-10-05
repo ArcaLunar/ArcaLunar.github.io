@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../../.assets/fonts.css"/>
@@ -222,15 +223,15 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org721c29c">1. Cons Cell and List Types</a></li>
+<li><a href="#org81a455a">1. Cons Cell and List Types</a></li>
 </ul>
 </div>
 </div>
 <p>
 Lisp Lists are implemented as <b>linked lists</b>. Each element can be any type and need not to be of same type.
 </p>
-<div id="outline-container-org721c29c" class="outline-2">
-<h2 id="org721c29c"><span class="section-number-2">1.</span> Cons Cell and List Types</h2>
+<div id="outline-container-org81a455a" class="outline-2">
+<h2 id="org81a455a"><span class="section-number-2">1.</span> Cons Cell and List Types</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 A <b>cons cell</b> is an object consisting of 2 slots, the <code>car</code> slot and the <code>cdr</code> slot. A <b>list</b> is a series of cons cells, linked together so that the <code>cdr</code> of previous cons cell either holds the next cell or the empty list. The <code>car</code> slot stores the actual object.

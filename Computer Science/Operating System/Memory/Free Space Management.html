@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -224,14 +225,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org044d0e2">1. Basic Strategies</a>
+<li><a href="#orge2a1477">1. Basic Strategies</a>
 <ul>
-<li><a href="#org25c6bb2">1.1. Best Fit</a></li>
-<li><a href="#orgf3a6a6e">1.2. Worst Fit</a></li>
-<li><a href="#org22aa7c4">1.3. First Fit</a></li>
-<li><a href="#orgf33c770">1.4. Next Fit</a></li>
-<li><a href="#org02c1ca9">1.5. Segregated Lists</a></li>
-<li><a href="#org7d512f5">1.6. Buddy Allocation</a></li>
+<li><a href="#orgb3a2c07">1.1. Best Fit</a></li>
+<li><a href="#orgd840c57">1.2. Worst Fit</a></li>
+<li><a href="#orgbd6e8bf">1.3. First Fit</a></li>
+<li><a href="#orga5aef39">1.4. Next Fit</a></li>
+<li><a href="#org2fdee33">1.5. Segregated Lists</a></li>
+<li><a href="#org345783f">1.6. Buddy Allocation</a></li>
 </ul>
 </li>
 </ul>
@@ -241,7 +242,7 @@
 In <a href="Address Translation.html#ID-4b6a3661-4299-444a-9acd-f8e2a219c7c8">Address Translation: Segmentation</a>, we mentioned that segmentation introduces external fragmentation.
 </p>
 
-<div class="definition" id="org98f3c4b">
+<div class="definition" id="orgdbd17b8">
 <dl class="org-dl">
 <dt>Splitting and Coalescing</dt><dd>A common technique used in allocators. Splitting is that, For example, to allocate for \(A\) bytes within a \(B\) bytes block, we will split this block into 2 parts \(A,B-A\). While coalescing is the contrast that it merges adjacent continuous blocks.</dd>
 
@@ -249,32 +250,32 @@ In <a href="Address Translation.html#ID-4b6a3661-4299-444a-9acd-f8e2a219c7c8">Ad
 </dl>
 
 </div>
-<div id="outline-container-org044d0e2" class="outline-2">
-<h2 id="org044d0e2"><span class="section-number-2">1.</span> Basic Strategies</h2>
+<div id="outline-container-orge2a1477" class="outline-2">
+<h2 id="orge2a1477"><span class="section-number-2">1.</span> Basic Strategies</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org25c6bb2" class="outline-3">
-<h3 id="org25c6bb2"><span class="section-number-3">1.1.</span> Best Fit</h3>
+<div id="outline-container-orgb3a2c07" class="outline-3">
+<h3 id="orgb3a2c07"><span class="section-number-3">1.1.</span> Best Fit</h3>
 </div>
 
-<div id="outline-container-orgf3a6a6e" class="outline-3">
-<h3 id="orgf3a6a6e"><span class="section-number-3">1.2.</span> Worst Fit</h3>
+<div id="outline-container-orgd840c57" class="outline-3">
+<h3 id="orgd840c57"><span class="section-number-3">1.2.</span> Worst Fit</h3>
 </div>
 
-<div id="outline-container-org22aa7c4" class="outline-3">
-<h3 id="org22aa7c4"><span class="section-number-3">1.3.</span> First Fit</h3>
+<div id="outline-container-orgbd6e8bf" class="outline-3">
+<h3 id="orgbd6e8bf"><span class="section-number-3">1.3.</span> First Fit</h3>
 </div>
 
-<div id="outline-container-orgf33c770" class="outline-3">
-<h3 id="orgf33c770"><span class="section-number-3">1.4.</span> Next Fit</h3>
+<div id="outline-container-orga5aef39" class="outline-3">
+<h3 id="orga5aef39"><span class="section-number-3">1.4.</span> Next Fit</h3>
 </div>
 
-<div id="outline-container-org02c1ca9" class="outline-3">
-<h3 id="org02c1ca9"><span class="section-number-3">1.5.</span> Segregated Lists</h3>
+<div id="outline-container-org2fdee33" class="outline-3">
+<h3 id="org2fdee33"><span class="section-number-3">1.5.</span> Segregated Lists</h3>
 </div>
 
-<div id="outline-container-org7d512f5" class="outline-3">
-<h3 id="org7d512f5"><span class="section-number-3">1.6.</span> Buddy Allocation</h3>
+<div id="outline-container-org345783f" class="outline-3">
+<h3 id="org345783f"><span class="section-number-3">1.6.</span> Buddy Allocation</h3>
 </div>
 </div>
 </div>

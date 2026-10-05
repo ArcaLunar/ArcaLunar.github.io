@@ -375,6 +375,64 @@ document.addEventListener('DOMContentLoaded', function () {
   enhanceCodeBlocks();
   enhanceLinenotes();
 
+  // Rewrites a <pre>'s contents into one block-level .org-code-line per
+  // source line (re-opening any syntax-highlight spans that straddle a
+  // newline), so CSS can number the lines and soft-wrap long ones, and
+  // enhanceLinenotes can read each line's real rendered box. Idempotent:
+  // already-split content has no newlines left and just re-wraps as-is.
+  function splitCodeLines(pre) {
+    var source = document.createDocumentFragment();
+    while (pre.firstChild) source.appendChild(pre.firstChild);
+
+    var lines = [];
+    var openStack = [];
+    var chain = [];
+
+    function startLine() {
+      var line = document.createElement('span');
+      line.className = 'org-code-line';
+      lines.push(line);
+      chain = [line];
+      openStack.forEach(function (el) {
+        var clone = el.cloneNode(false);
+        chain[chain.length - 1].appendChild(clone);
+        chain.push(clone);
+      });
+    }
+
+    function walk(node) {
+      if (node.nodeType === 3) {
+        node.nodeValue.split('\n').forEach(function (part, i) {
+          if (i > 0) startLine();
+          if (part) chain[chain.length - 1].appendChild(document.createTextNode(part));
+        });
+      } else if (node.nodeType === 1) {
+        if (node.classList.contains('org-code-line')) {
+          Array.prototype.slice.call(node.childNodes).forEach(walk);
+          startLine();
+          return;
+        }
+        var clone = node.cloneNode(false);
+        chain[chain.length - 1].appendChild(clone);
+        chain.push(clone);
+        openStack.push(node);
+        Array.prototype.slice.call(node.childNodes).forEach(walk);
+        openStack.pop();
+        chain.pop();
+      }
+    }
+
+    startLine();
+    Array.prototype.slice.call(source.childNodes).forEach(walk);
+    if (lines.length > 1 && !lines[lines.length - 1].textContent) lines.pop();
+
+    var out = document.createDocumentFragment();
+    lines.forEach(function (line) { out.appendChild(line); });
+    pre.appendChild(out);
+    pre.classList.add('org-code-numbered');
+    pre.dispatchEvent(new CustomEvent('org-code-lines', { bubbles: true }));
+  }
+
   function enhanceCodeBlocks() {
     var codeBlocks = Array.prototype.slice.call(
       document.querySelectorAll('.org-src-container > pre.src')
@@ -490,6 +548,8 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       });
 
+      splitCodeLines(pre);
+
       return {
         language: language,
         pre: pre,
@@ -525,6 +585,7 @@ document.addEventListener('DOMContentLoaded', function () {
             detail.pre.replaceChildren(fragment);
             detail.pre.classList.add('org-code-highlighted');
             detail.pre.dataset.highlightState = 'complete';
+            splitCodeLines(detail.pre);
           } catch (error) {
             detail.pre.dataset.highlightState = 'failed';
           }
@@ -539,12 +600,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Vertically aligns each .org-linenote in a .org-linenotes-layer with the
-  // source line(s) it annotates. Code is monospace and never wraps
-  // (.org-src-container > pre has overflow:auto, not wrap), so a line's
-  // offset from the top of its <pre> is just paddingTop + (line-1) *
-  // lineHeight — this holds regardless of whether syntax highlighting (see
-  // enhanceCodeBlocks above) has run yet, since highlighting only recolors
-  // text inside <pre>, it never changes line layout.
+  // source line(s) it annotates, using the real boxes of the .org-code-line
+  // elements built by splitCodeLines (so soft-wrapped lines are handled). A
+  // note taller than the lines it covers grows its last line via
+  // min-height, pushing the following code down so nothing overlaps.
   function enhanceLinenotes() {
     var groups = Array.prototype.slice
       .call(document.querySelectorAll('.org-linenotes'))
@@ -558,7 +617,11 @@ document.addEventListener('DOMContentLoaded', function () {
         var notes = Array.prototype.slice
           .call(layer ? layer.querySelectorAll('.org-linenote') : [])
           .map(function (el) {
-            return { el: el, line: parseInt(el.dataset.lineStart, 10) };
+            return {
+              el: el,
+              line: parseInt(el.dataset.lineStart, 10),
+              end: parseInt(el.dataset.lineEnd, 10)
+            };
           })
           .sort(function (a, b) { return a.line - b.line; });
         return { wrapper: wrapper, pre: pre, layer: layer, notes: notes };
@@ -574,29 +637,47 @@ document.addEventListener('DOMContentLoaded', function () {
       if (layoutFrame !== null) cancelAnimationFrame(layoutFrame);
       layoutFrame = requestAnimationFrame(function () {
         layoutFrame = null;
-        if (!narrowViewport.matches) groups.forEach(layoutGroup);
+        groups.forEach(narrowViewport.matches ? resetLines : layoutGroup);
       });
     }
 
-    function layoutGroup(group) {
-      var wrapperRect = group.wrapper.getBoundingClientRect();
-      var preRect = group.pre.getBoundingClientRect();
-      var style = getComputedStyle(group.pre);
-      var paddingTop = parseFloat(style.paddingTop) || 0;
-      // code.css always sets an explicit numeric line-height on
-      // .org-src-container (inherited by pre), so this reliably resolves
-      // to a used px value; the fallback only guards a future style change.
-      var lineHeight = parseFloat(style.lineHeight) || preRect.height;
-      var baseTop = preRect.top - wrapperRect.top + paddingTop;
+    function codeLines(group) {
+      return Array.prototype.slice.call(group.pre.querySelectorAll('.org-code-line'));
+    }
 
-      var items = group.notes.map(function (note) {
-        return { desiredTop: baseTop + (note.line - 1) * lineHeight, el: note.el };
+    function resetLines(group) {
+      codeLines(group).forEach(function (line) { line.style.minHeight = ''; });
+    }
+
+    function layoutGroup(group) {
+      var lines = codeLines(group);
+      var gap = 10;
+      resetLines(group);
+
+      var items = [];
+      group.notes.forEach(function (note) {
+        var first = lines[Math.min(note.line, lines.length) - 1];
+        var last = lines[Math.min(note.end, lines.length) - 1];
+        if (!first || !last) return;
+
+        var noteHeight = note.el.getBoundingClientRect().height;
+        var span = last.getBoundingClientRect().bottom - first.getBoundingClientRect().top;
+        var deficit = noteHeight + gap - span;
+        if (deficit > 0) {
+          last.style.minHeight = Math.ceil(last.getBoundingClientRect().height + deficit) + 'px';
+        }
+        items.push({ note: note, first: first });
       });
-      var bottom = stackAnnotations(items, 10);
-      group.layer.style.setProperty(
-        '--org-linenotes-overflow',
-        Math.ceil(Math.max(0, bottom - preRect.height - paddingTop)) + 'px'
-      );
+
+      var layerTop = group.layer.getBoundingClientRect().top;
+      var stacked = items.map(function (item) {
+        return {
+          desiredTop: item.first.getBoundingClientRect().top - layerTop,
+          el: item.note.el
+        };
+      });
+      var bottom = stackAnnotations(stacked, gap);
+      group.layer.style.setProperty('--org-linenotes-overflow', Math.ceil(bottom) + 'px');
     }
 
     function applyLayoutMode() {
@@ -613,6 +694,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     window.addEventListener('resize', requestLayout);
+    document.addEventListener('org-code-lines', requestLayout);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestLayout);
     if (typeof ResizeObserver === 'function') {
       var observer = new ResizeObserver(requestLayout);

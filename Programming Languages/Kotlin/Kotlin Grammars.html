@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/fonts.css"/>
@@ -220,35 +221,35 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgf396631">1. Basic Grammars</a>
+<li><a href="#orgbb0dbfd">1. Basic Grammars</a>
 <ul>
-<li><a href="#org4f66b59">1.1. Basic Collections</a></li>
-<li><a href="#org2ab04fd">1.2. Control Flow</a></li>
-<li><a href="#org94de4bf">1.3. Lambda Functions</a></li>
+<li><a href="#org4e77aff">1.1. Basic Collections</a></li>
+<li><a href="#orgec3e9f0">1.2. Control Flow</a></li>
+<li><a href="#org3a10212">1.3. Lambda Functions</a></li>
 </ul>
 </li>
-<li><a href="#orgd75352c">2. Intermediate Kotlin Grammars</a>
+<li><a href="#orgeac1581">2. Intermediate Kotlin Grammars</a>
 <ul>
-<li><a href="#org19a69f8">2.1. Extension Function</a></li>
-<li><a href="#org1124f8b">2.2. Scope Functions</a>
+<li><a href="#org851cf07">2.1. Extension Function</a></li>
+<li><a href="#orge6daa2f">2.2. Scope Functions</a>
 <ul>
-<li><a href="#org324c667">2.2.1. <code>let</code> function</a></li>
-<li><a href="#orgfa89d12">2.2.2. <code>apply</code> function</a></li>
-<li><a href="#org968cb1f">2.2.3. <code>run</code> function</a></li>
-<li><a href="#orge458c41">2.2.4. <code>also</code> function</a></li>
-<li><a href="#orgec5987f">2.2.5. <code>with</code> function</a></li>
+<li><a href="#orgccd2ca4">2.2.1. <code>let</code> function</a></li>
+<li><a href="#org7d048b8">2.2.2. <code>apply</code> function</a></li>
+<li><a href="#orge09def8">2.2.3. <code>run</code> function</a></li>
+<li><a href="#org8860d6b">2.2.4. <code>also</code> function</a></li>
+<li><a href="#org60ff054">2.2.5. <code>with</code> function</a></li>
 </ul>
 </li>
-<li><a href="#orgba5573d">2.3. Lambda expression with receivers</a></li>
-<li><a href="#org9013fa7">2.4. Classes and Interfaces</a>
+<li><a href="#org79198f8">2.3. Lambda expression with receivers</a></li>
+<li><a href="#orgc55efc7">2.4. Classes and Interfaces</a>
 <ul>
-<li><a href="#org00cd3d1">2.4.1. Delegation</a></li>
+<li><a href="#orgd2ef2ea">2.4.1. Delegation</a></li>
 </ul>
 </li>
-<li><a href="#org87b2823">2.5. <span class="todo TODO">TODO</span> Object</a>
+<li><a href="#org865784d">2.5. <span class="todo TODO">TODO</span> Object</a>
 <ul>
-<li><a href="#org94425b2">2.5.1. Data Objects</a></li>
-<li><a href="#orgd0eb6d4">2.5.2. Companion Objects</a></li>
+<li><a href="#org98b96ee">2.5.1. Data Objects</a></li>
+<li><a href="#orgab711d1">2.5.2. Companion Objects</a></li>
 </ul>
 </li>
 </ul>
@@ -256,8 +257,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf396631" class="outline-2">
-<h2 id="orgf396631"><span class="section-number-2">1.</span> Basic Grammars</h2>
+<div id="outline-container-orgbb0dbfd" class="outline-2">
+<h2 id="orgbb0dbfd"><span class="section-number-2">1.</span> Basic Grammars</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li><i>Variables</i>. Variables declared by <code>val</code> is immutable, while declared by <code>var</code> is mutable.</li>
@@ -270,8 +271,8 @@
 </ul></li>
 </ul>
 </div>
-<div id="outline-container-org4f66b59" class="outline-3">
-<h3 id="org4f66b59"><span class="section-number-3">1.1.</span> Basic Collections</h3>
+<div id="outline-container-org4e77aff" class="outline-3">
+<h3 id="org4e77aff"><span class="section-number-3">1.1.</span> Basic Collections</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li><code>List</code>.</li>
@@ -293,8 +294,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org2ab04fd" class="outline-3">
-<h3 id="org2ab04fd"><span class="section-number-3">1.2.</span> Control Flow</h3>
+<div id="outline-container-orgec3e9f0" class="outline-3">
+<h3 id="orgec3e9f0"><span class="section-number-3">1.2.</span> Control Flow</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li><code>if</code> is similar to all PLs</li>
@@ -326,8 +327,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org94de4bf" class="outline-3">
-<h3 id="org94de4bf"><span class="section-number-3">1.3.</span> Lambda Functions</h3>
+<div id="outline-container-org3a10212" class="outline-3">
+<h3 id="org3a10212"><span class="section-number-3">1.3.</span> Lambda Functions</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 Lambda functions are wrapped by <code>{}</code>, the syntax is
@@ -340,12 +341,12 @@ Lambda functions are wrapped by <code>{}</code>, the syntax is
 </div>
 </div>
 </div>
-<div id="outline-container-orgd75352c" class="outline-2">
-<h2 id="orgd75352c"><span class="section-number-2">2.</span> Intermediate Kotlin Grammars</h2>
+<div id="outline-container-orgeac1581" class="outline-2">
+<h2 id="orgeac1581"><span class="section-number-2">2.</span> Intermediate Kotlin Grammars</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org19a69f8" class="outline-3">
-<h3 id="org19a69f8"><span class="section-number-3">2.1.</span> Extension Function</h3>
+<div id="outline-container-org851cf07" class="outline-3">
+<h3 id="org851cf07"><span class="section-number-3">2.1.</span> Extension Function</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Usually, we can define methods inside the definition of a class.
@@ -375,15 +376,15 @@ The syntax is <code>fun &lt;receiver_class&gt;.&lt;method&gt;(&lt;args&gt;): &lt
 </p>
 </div>
 </div>
-<div id="outline-container-org1124f8b" class="outline-3">
-<h3 id="org1124f8b"><span class="section-number-3">2.2.</span> Scope Functions</h3>
+<div id="outline-container-orge6daa2f" class="outline-3">
+<h3 id="orge6daa2f"><span class="section-number-3">2.2.</span> Scope Functions</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 In Kotlin, some scope functions allow us to create a temporary scope around an object and execute some code. Very similar to <code>if let</code> in Rust.
 </p>
 </div>
-<div id="outline-container-org324c667" class="outline-4">
-<h4 id="org324c667"><span class="section-number-4">2.2.1.</span> <code>let</code> function</h4>
+<div id="outline-container-orgccd2ca4" class="outline-4">
+<h4 id="orgccd2ca4"><span class="section-number-4">2.2.1.</span> <code>let</code> function</h4>
 <div class="outline-text-4" id="text-2-2-1">
 <p>
 The <code>let</code> function creates a scope that we can refer to the <i>receiver</i> with <code>it</code> keyword. Use the grammar sugar if we want to <i>perform null checks</i> and later <i>perform further actions with that object</i>.
@@ -404,8 +405,8 @@ The <code>let</code> function creates a scope that we can refer to the <i>receiv
 </div>
 </div>
 </div>
-<div id="outline-container-orgfa89d12" class="outline-4">
-<h4 id="orgfa89d12"><span class="section-number-4">2.2.2.</span> <code>apply</code> function</h4>
+<div id="outline-container-org7d048b8" class="outline-4">
+<h4 id="org7d048b8"><span class="section-number-4">2.2.2.</span> <code>apply</code> function</h4>
 <div class="outline-text-4" id="text-2-2-2">
 <p>
 Use <code>apply</code> scope function to initialize objects, e.g., class instances, at the time of <i>creation</i> rather than later in the code.
@@ -425,8 +426,8 @@ Use <code>apply</code> scope function to initialize objects, e.g., class instanc
 </div>
 </div>
 </div>
-<div id="outline-container-org968cb1f" class="outline-4">
-<h4 id="org968cb1f"><span class="section-number-4">2.2.3.</span> <code>run</code> function</h4>
+<div id="outline-container-orge09def8" class="outline-4">
+<h4 id="orge09def8"><span class="section-number-4">2.2.3.</span> <code>run</code> function</h4>
 <div class="outline-text-4" id="text-2-2-3">
 <p>
 Similar to <code>apply</code>, but used when a <i>result</i> needs to be computed.
@@ -448,8 +449,8 @@ Similar to <code>apply</code>, but used when a <i>result</i> needs to be compute
 </div>
 </div>
 </div>
-<div id="outline-container-orge458c41" class="outline-4">
-<h4 id="orge458c41"><span class="section-number-4">2.2.4.</span> <code>also</code> function</h4>
+<div id="outline-container-org8860d6b" class="outline-4">
+<h4 id="org8860d6b"><span class="section-number-4">2.2.4.</span> <code>also</code> function</h4>
 <div class="outline-text-4" id="text-2-2-4">
 <p>
 Use <code>also</code> to complete an <i>additional</i> action with the object. This object is returned for further computation.
@@ -474,8 +475,8 @@ Use <code>also</code> to complete an <i>additional</i> action with the object. T
 </div>
 </div>
 </div>
-<div id="outline-container-orgec5987f" class="outline-4">
-<h4 id="orgec5987f"><span class="section-number-4">2.2.5.</span> <code>with</code> function</h4>
+<div id="outline-container-org60ff054" class="outline-4">
+<h4 id="org60ff054"><span class="section-number-4">2.2.5.</span> <code>with</code> function</h4>
 <div class="outline-text-4" id="text-2-2-5">
 <p>
 Use <code>with</code> if we want to call multiple functions on the object.
@@ -500,16 +501,16 @@ Use <code>with</code> if we want to call multiple functions on the object.
 </div>
 </div>
 </div>
-<div id="outline-container-orgba5573d" class="outline-3">
-<h3 id="orgba5573d"><span class="section-number-3">2.3.</span> Lambda expression with receivers</h3>
+<div id="outline-container-org79198f8" class="outline-3">
+<h3 id="org79198f8"><span class="section-number-3">2.3.</span> Lambda expression with receivers</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 We can make lambda function accept a receiver to let it access member functions and properties. Its syntax is <code>ClassName.[ ... ]</code> where <code>[ ... ]</code> denotes the lambda function body.
 </p>
 </div>
 </div>
-<div id="outline-container-org9013fa7" class="outline-3">
-<h3 id="org9013fa7"><span class="section-number-3">2.4.</span> Classes and Interfaces</h3>
+<div id="outline-container-orgc55efc7" class="outline-3">
+<h3 id="orgc55efc7"><span class="section-number-3">2.4.</span> Classes and Interfaces</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 By default, all classes are <i>final</i>, i.e., cannot be inherited. However, <b>abstract classes</b> can be inherited. An abstract class can have <b>abstract property</b> and <b>abstract methods</b>, whose implementation should be provided by subclasses, with explicit <code>override</code> keyword.
@@ -519,8 +520,8 @@ By default, all classes are <i>final</i>, i.e., cannot be inherited. However, <b
 In Kotlin, each class can only have 1 parent, but can implement multiple interfaces. In short, abstract class uses &ldquo;<i>is-a</i>&rdquo; logic, while interfaces uses &ldquo;<i>can-do</i>&rdquo; logic.
 </p>
 </div>
-<div id="outline-container-org00cd3d1" class="outline-4">
-<h4 id="org00cd3d1"><span class="section-number-4">2.4.1.</span> Delegation</h4>
+<div id="outline-container-orgd2ef2ea" class="outline-4">
+<h4 id="orgd2ef2ea"><span class="section-number-4">2.4.1.</span> Delegation</h4>
 <div class="outline-text-4" id="text-2-4-1">
 <p>
 Suppose an interface <code>DrawingTool</code> and an already implemented class <code>PenTool</code>. Delegation is that when implementing <code>CanvasTool</code>, we directly reuse code from other implemented classes. Traditionally, if we want to do this, we have to declare each function
@@ -562,19 +563,19 @@ With <code>by</code> keyword, we can get rid of duplicated code. The compiler wi
 </div>
 </div>
 </div>
-<div id="outline-container-org87b2823" class="outline-3">
-<h3 id="org87b2823"><span class="section-number-3">2.5.</span> <span class="todo TODO">TODO</span> Object</h3>
+<div id="outline-container-org865784d" class="outline-3">
+<h3 id="org865784d"><span class="section-number-3">2.5.</span> <span class="todo TODO">TODO</span> Object</h3>
 <div class="outline-text-3" id="text-2-5">
 <p>
 Kotlin&rsquo;s built-in support for singletons.
 </p>
 </div>
-<div id="outline-container-org94425b2" class="outline-4">
-<h4 id="org94425b2"><span class="section-number-4">2.5.1.</span> Data Objects</h4>
+<div id="outline-container-org98b96ee" class="outline-4">
+<h4 id="org98b96ee"><span class="section-number-4">2.5.1.</span> Data Objects</h4>
 </div>
 
-<div id="outline-container-orgd0eb6d4" class="outline-4">
-<h4 id="orgd0eb6d4"><span class="section-number-4">2.5.2.</span> Companion Objects</h4>
+<div id="outline-container-orgab711d1" class="outline-4">
+<h4 id="orgab711d1"><span class="section-number-4">2.5.2.</span> Companion Objects</h4>
 </div>
 </div>
 </div>

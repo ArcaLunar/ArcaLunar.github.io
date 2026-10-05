@@ -192,6 +192,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -223,9 +224,9 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc1ce009">1. Del Operator</a></li>
-<li><a href="#orgd2fbb38">2. Divergence</a></li>
-<li><a href="#orga065034">3. Curl</a></li>
+<li><a href="#org1f5831e">1. Del Operator</a></li>
+<li><a href="#orgf850365">2. Divergence</a></li>
+<li><a href="#orgd237f38">3. Curl</a></li>
 </ul>
 </div>
 </div>
@@ -234,10 +235,10 @@
 
 <dt>Scalar field</dt><dd>A scalar field is a function \( f:X\mapsto\mathbb{R} \) where \( X\subset\mathbb{R}^{n} \)</dd>
 
-<dt>Gradient field (Conservative vector field)</dt><dd>A vector field \( \mathbf{F}:X\mapsto\mathbb{R}^{n} \) which is the gradient of some function \( f:X\mapsto\mathbb{R} \) where \( X\subset\mathbb{R}^{n} \)</dd>
+<dt>Gradient field (Conservative vector field)</dt><dd>Is a vector field \( \mathbf{F}:X\mapsto\mathbb{R}^{n} \) which is the gradient of some function \( f:X\mapsto\mathbb{R} \) where \( X\subset\mathbb{R}^{n} \)</dd>
 </dl>
-<div id="outline-container-orgc1ce009" class="outline-2">
-<h2 id="orgc1ce009"><span class="section-number-2">1.</span> Del Operator</h2>
+<div id="outline-container-org1f5831e" class="outline-2">
+<h2 id="org1f5831e"><span class="section-number-2">1.</span> Del Operator</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The del operator in \( \mathbb{R}^{n} \) is defined by
@@ -252,10 +253,21 @@ The del operator in \( \mathbb{R}^{n} \) is defined by
 <p>
 It maps a scalar field to a vector field.
 </p>
+
+<div class="eg" id="org4bcd579">
+<p>
+For example, let \(f:\mathbb{R}^{3}\mapsto\mathbb{R}\), we have
+</p>
+
+<p>
+\[ \nabla f = \frac{\partial}{\partial x}\mathbf{i}+\frac{\partial}{\partial y}\mathbf{j}+\frac{\partial}{\partial z}\mathbf{k} \]
+</p>
+
 </div>
 </div>
-<div id="outline-container-orgd2fbb38" class="outline-2">
-<h2 id="orgd2fbb38"><span class="section-number-2">2.</span> Divergence</h2>
+</div>
+<div id="outline-container-orgf850365" class="outline-2">
+<h2 id="orgf850365"><span class="section-number-2">2.</span> Divergence</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Let \( \mathbf{F}:X\mapsto\mathbb{R}^{n} \) be a differentiable vector field where \( X\subset\mathbb{R}^{n} \). The <b>divergence</b> of \( \mathbf{F} \) is defined by
@@ -268,8 +280,8 @@ Let \( \mathbf{F}:X\mapsto\mathbb{R}^{n} \) be a differentiable vector field whe
 </p>
 </div>
 </div>
-<div id="outline-container-orga065034" class="outline-2">
-<h2 id="orga065034"><span class="section-number-2">3.</span> Curl</h2>
+<div id="outline-container-orgd237f38" class="outline-2">
+<h2 id="orgd237f38"><span class="section-number-2">3.</span> Curl</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Let \( \mathbf{F}:X\mapsto\mathbb{R}^{3} \) be a differentiable vector field where \( X\subset\mathbb{R}^{3} \). The <b>curl</b> of \( \mathbf{F} \) is defined by
@@ -283,8 +295,9 @@ Let \( \mathbf{F}:X\mapsto\mathbb{R}^{3} \) be a differentiable vector field whe
 
 <hr />
 
+<div class="proposition" id="org835f0be">
 <p>
-<b>Proposition 1</b>. Let \( f:X\mapsto \mathbb{R} \) be a scalar field of class \(C^{2}\) where \(X\subset\mathbb{R}^{3}\). Then
+Let \( f:X\mapsto \mathbb{R} \) be a scalar field of class \(C^{2}\) where \(X\subset\mathbb{R}^{3}\). Then
 </p>
 
 <p>
@@ -293,8 +306,27 @@ Let \( \mathbf{F}:X\mapsto\mathbb{R}^{3} \) be a differentiable vector field whe
 \]
 </p>
 
+</div>
+
+<div class="proof" id="orgede0981">
 <p>
-<b>Proposition 2</b>. Let \( \mathbf{F}:X\mapsto\mathbb{R}^{3} \) be a vector field of class \( C^{2} \) where \(X\subset\mathbb{R}^{3}\). Then
+Let \( f(x_{1}, x_{2}, x_{3}) \), then \( \nabla f = (\frac{\partial f}{\partial x_{1}}, \frac{\partial f}{\partial x_{2}}, \frac{\partial f}{\partial x_{3}}) \). Therefore,
+</p>
+
+<p>
+\[\begin{aligned}
+& \nabla \times (\nabla f) \\
+= & \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ \frac{\partial}{\partial x_{1}} & \frac{\partial}{\partial x_{2}} & \frac{\partial}{\partial x_{3}} \\ \frac{\partial f}{\partial x_{1}} & \frac{\partial f}{\partial x_{2}} & \frac{\partial f}{\partial x_{3}} \end{vmatrix} \\
+= & (\frac{\partial^{2} f}{\partial x_{2}x_{3}} - \frac{\partial^{2} f}{\partial x_{3}x_{2}})\mathbf{i} - (\frac{\partial^{2} f}{\partial x_{1}x_{3}} - \frac{\partial^{2} f}{\partial x_{3}x_{1}})\mathbf{j} + (\frac{\partial^{2} f}{\partial x_{1}x_{2}} - \frac{\partial^{2} f}{\partial x_{2}x_{1}})\mathbf{k} \\
+= & \mathbf{0}
+\end{aligned}\]
+</p>
+
+</div>
+
+<div class="proposition" id="org169a1d4">
+<p>
+Let \( \mathbf{F}:X\mapsto\mathbb{R}^{3} \) be a vector field of class \( C^{2} \) where \(X\subset\mathbb{R}^{3}\). Then
 </p>
 
 <p>
@@ -302,6 +334,8 @@ Let \( \mathbf{F}:X\mapsto\mathbb{R}^{3} \) be a differentiable vector field whe
 \nabla\cdot(\nabla\times \mathbf{F}) = 0
 \]
 </p>
+
+</div>
 </div>
 </div>
 </div>

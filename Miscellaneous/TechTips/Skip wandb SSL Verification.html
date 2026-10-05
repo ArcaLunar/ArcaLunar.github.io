@@ -194,6 +194,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../.assets/fonts.css"/>
@@ -223,14 +224,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1627525">1. Make wandb Log Locally</a></li>
-<li><a href="#orgce78747">2. FAQ: SSLVerify Error</a></li>
-<li><a href="#orgf98709e">3. FAQ: ProxyError and TransientError</a></li>
+<li><a href="#org050fb20">1. Make wandb Log Locally</a></li>
+<li><a href="#orgc1ca233">2. FAQ: SSLVerify Error</a></li>
+<li><a href="#org53cf754">3. FAQ: ProxyError and TransientError</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org1627525" class="outline-2">
-<h2 id="org1627525"><span class="section-number-2">1.</span> Make wandb Log Locally</h2>
+<div id="outline-container-org050fb20" class="outline-2">
+<h2 id="org050fb20"><span class="section-number-2">1.</span> Make wandb Log Locally</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Sometimes, the server may not be connected to the internet for a long time. In this case, it&rsquo;s better to first let <code>wandb</code> log locally, then connect to internet for synchronizing logs. To make <code>wandb</code> log locally, simply set a global environment variable:
@@ -251,16 +252,16 @@ After training, we can find the logs (usually) located at <code>./wandb/run-&lt;
 </div>
 </div>
 </div>
-<div id="outline-container-orgce78747" class="outline-2">
-<h2 id="orgce78747"><span class="section-number-2">2.</span> FAQ: SSLVerify Error</h2>
+<div id="outline-container-orgc1ca233" class="outline-2">
+<h2 id="orgc1ca233"><span class="section-number-2">2.</span> FAQ: SSLVerify Error</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 To let <code>wandb</code> skip SSL verification, set <code>WANDB_INSECURE_DISABLE_SSL</code> to <code>true</code>.
 </p>
 </div>
 </div>
-<div id="outline-container-orgf98709e" class="outline-2">
-<h2 id="orgf98709e"><span class="section-number-2">3.</span> FAQ: ProxyError and TransientError</h2>
+<div id="outline-container-org53cf754" class="outline-2">
+<h2 id="org53cf754"><span class="section-number-2">3.</span> FAQ: ProxyError and TransientError</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 In my case, I just simply set up <code>http_proxy</code> and <code>https_proxy</code> to solve <code>ProxyError</code>. Make sure the proxy is actually accessible.

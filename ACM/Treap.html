@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
@@ -225,25 +226,25 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9cd4e8f">1. Split Operation</a>
+<li><a href="#orga48032a">1. Split Operation</a>
 <ul>
-<li><a href="#orgca52007">1.1. By Value</a></li>
-<li><a href="#org1bcb49c">1.2. By Size/Rank</a></li>
+<li><a href="#orgaf35f77">1.1. By Value</a></li>
+<li><a href="#org312b8e9">1.2. By Size/Rank</a></li>
 </ul>
 </li>
-<li><a href="#org228b3ff">2. Merging</a></li>
+<li><a href="#orgd806f0c">2. Merging</a></li>
 </ul>
 </div>
 </div>
 <p>
 Non-rotational treap (FHQ Treap) can be used to maintain sequence operations and balanced tree.
 </p>
-<div id="outline-container-org9cd4e8f" class="outline-2">
-<h2 id="org9cd4e8f"><span class="section-number-2">1.</span> Split Operation</h2>
+<div id="outline-container-orga48032a" class="outline-2">
+<h2 id="orga48032a"><span class="section-number-2">1.</span> Split Operation</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orgca52007" class="outline-3">
-<h3 id="orgca52007"><span class="section-number-3">1.1.</span> By Value</h3>
+<div id="outline-container-orgaf35f77" class="outline-3">
+<h3 id="orgaf35f77"><span class="section-number-3">1.1.</span> By Value</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Suppose treap root <code>cur</code> and key value <code>key</code>, and we want to split treap into 2 parts \(\le key\) (treap A) and \(\gt key\) (treap B). Also, we assume the treap is already in order.
@@ -254,8 +255,8 @@ Consider the current root. If <code>cur</code> has value smaller than <code>key<
 </p>
 </div>
 </div>
-<div id="outline-container-org1bcb49c" class="outline-3">
-<h3 id="org1bcb49c"><span class="section-number-3">1.2.</span> By Size/Rank</h3>
+<div id="outline-container-org312b8e9" class="outline-3">
+<h3 id="org312b8e9"><span class="section-number-3">1.2.</span> By Size/Rank</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 If we want to split by size or rank, we only need to know the <i>size</i> information.
@@ -263,8 +264,8 @@ If we want to split by size or rank, we only need to know the <i>size</i> inform
 </div>
 </div>
 </div>
-<div id="outline-container-org228b3ff" class="outline-2">
-<h2 id="org228b3ff"><span class="section-number-2">2.</span> Merging</h2>
+<div id="outline-container-orgd806f0c" class="outline-2">
+<h2 id="orgd806f0c"><span class="section-number-2">2.</span> Merging</h2>
 </div>
 </div>
 <div id="postamble" class="status">

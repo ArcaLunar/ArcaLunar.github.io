@@ -193,6 +193,7 @@
     { background-color: #ffff00; color: #000000; font-weight: bold; }
   .org-svg { }
 </style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
 <link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
@@ -221,9 +222,9 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgfa61538">1. Functor</a></li>
-<li><a href="#orgc20f8ad">2. Applicative</a></li>
-<li><a href="#org3c00d82">3. Monad</a></li>
+<li><a href="#org47c25da">1. Functor</a></li>
+<li><a href="#org5c049cc">2. Applicative</a></li>
+<li><a href="#org7c88232">3. Monad</a></li>
 </ul>
 </div>
 </div>
@@ -242,8 +243,8 @@ In Haskell, Functor, Applicative, and Monad describe how can we interact with va
 <p>
 Functors, Applicatives, and Monads answer the question that how can we interact with values wrapped in the context in different cases. 
 </p>
-<div id="outline-container-orgfa61538" class="outline-2">
-<h2 id="orgfa61538"><span class="section-number-2">1.</span> Functor</h2>
+<div id="outline-container-org47c25da" class="outline-2">
+<h2 id="org47c25da"><span class="section-number-2">1.</span> Functor</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The central operation is
@@ -261,8 +262,8 @@ The central operation is
 </p>
 </div>
 </div>
-<div id="outline-container-orgc20f8ad" class="outline-2">
-<h2 id="orgc20f8ad"><span class="section-number-2">2.</span> Applicative</h2>
+<div id="outline-container-org5c049cc" class="outline-2">
+<h2 id="org5c049cc"><span class="section-number-2">2.</span> Applicative</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The central operations are
@@ -282,8 +283,8 @@ Applicative is suitable for <span class="underline">combination of several <i>in
 </p>
 </div>
 </div>
-<div id="outline-container-org3c00d82" class="outline-2">
-<h2 id="org3c00d82"><span class="section-number-2">3.</span> Monad</h2>
+<div id="outline-container-org7c88232" class="outline-2">
+<h2 id="org7c88232"><span class="section-number-2">3.</span> Monad</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Monad can be used to model that <span class="underline">run one contextual computation, inspect its result, and then use it to decide or construct the next computation</span>.

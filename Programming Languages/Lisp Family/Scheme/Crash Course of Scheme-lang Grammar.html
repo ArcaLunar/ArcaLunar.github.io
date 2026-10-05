@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crash Course of Scheme-lang Grammar</title>
+<meta name="author" content="ArcaLunar" />
+<meta name="description" content="The ~let~ family in Scheme programming language. They are used to bind values to variables." />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../../../.assets/font-configs.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/variables.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/reset.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/fonts.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/base.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/toc.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/callouts.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/footnotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/two-column.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/foldable-lists.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/home.css"/>
+<link rel="stylesheet" type="text/css" href="../../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../../.assets/favicon.png"/>
+<script src="../../../.assets/foldable-lists.js"></script>
+<script src="../../../.assets/home.js"></script>
+<script src="../../../.assets/article.js"></script>
+</head>
+<body>
+<div id="preamble" class="status">
+<p class="site-nav"><a href="/">Blog</a> · <a href="/academic/">Academic</a></p>
+</div>
+<div id="content" class="content">
+<h1 class="title">Crash Course of Scheme-lang Grammar</h1>
+<p class="article-desc">The <code>let</code> family in Scheme programming language. They are used to bind values to variables.</p>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgc12beb4">1. Basic Grammars</a>
+<ul>
+<li><a href="#org422a667">1.1. Control Flow: <code>cond</code>, <code>case</code>, <code>and/or/not</code></a></li>
+</ul>
+</li>
+<li><a href="#org703e637">2. Advanced Grammars</a>
+<ul>
+<li><a href="#org5024fc2">2.1. <code>let</code> Family</a></li>
+<li><a href="#orgc037932">2.2. Closures</a></li>
+<li><a href="#org3e7fd18">2.3. Imperative Loops</a></li>
+<li><a href="#orgc64dfe4">2.4. Quote, Quasiquote, Unquote</a></li>
+<li><a href="#orgf3ac661">2.5. Hygienic Macro</a></li>
+<li><a href="#org62acf16">2.6. Call with Current Continuation and Delay &amp; Force</a></li>
+<li><a href="#org0dc103e">2.7. Multiple Return Values</a></li>
+<li><a href="#orgea40699">2.8. Record Type</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgc12beb4" class="outline-2">
+<h2 id="orgc12beb4"><span class="section-number-2">1.</span> Basic Grammars</h2>
+<div class="outline-text-2" id="text-1">
+</div>
+<div id="outline-container-org422a667" class="outline-3">
+<h3 id="org422a667"><span class="section-number-3">1.1.</span> Control Flow: <code>cond</code>, <code>case</code>, <code>and/or/not</code></h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+<code>cond</code> accepts a list of <code>((&lt;predicate&gt;) &lt;value&gt;)</code>. It examines each branch with the predicate, and immediately returns on match.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-scheme"><code><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">define</span> <span class="org-rainbow-delimiters-depth-2">(</span><span class="org-function-name">classify</span> x<span class="org-rainbow-delimiters-depth-2">)</span>
+  <span class="org-rainbow-delimiters-depth-2">(</span><span class="org-keyword">cond</span> <span class="org-rainbow-delimiters-depth-3">(</span><span class="org-rainbow-delimiters-depth-4">(</span>&gt; x 0<span class="org-rainbow-delimiters-depth-4">)</span> <span class="org-string">"Positive"</span><span class="org-rainbow-delimiters-depth-3">)</span>
+        <span class="org-rainbow-delimiters-depth-3">(</span><span class="org-rainbow-delimiters-depth-4">(</span>&lt; x 0<span class="org-rainbow-delimiters-depth-4">)</span> <span class="org-string">"Negative"</span><span class="org-rainbow-delimiters-depth-3">)</span>
+        <span class="org-rainbow-delimiters-depth-3">(</span><span class="org-keyword">else</span> <span class="org-string">"Zero"</span><span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span><span class="org-rainbow-delimiters-depth-1">)</span>
+<span class="org-comment-delimiter">; </span><span class="org-comment">the ~else~ is equivalent to ~default~ in ~switch-case~ in other languages
+</span><span class="org-rainbow-delimiters-depth-1">(</span>classify -5<span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; "Negative"</span>
+</code></pre>
+</div>
+
+<p>
+<code>case</code> pattern-matches on a variable against lists of candidates.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-scheme"><code><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">case</span> <span class="org-rainbow-delimiters-depth-2">(</span>* 2 3<span class="org-rainbow-delimiters-depth-2">)</span>
+  <span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>1 3 5 7 9<span class="org-rainbow-delimiters-depth-3">)</span> 'odd<span class="org-rainbow-delimiters-depth-2">)</span>
+  <span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>2 4 6 8<span class="org-rainbow-delimiters-depth-3">)</span> 'even<span class="org-rainbow-delimiters-depth-2">)</span>
+  <span class="org-rainbow-delimiters-depth-2">(</span><span class="org-keyword">else</span> 'unknown<span class="org-rainbow-delimiters-depth-2">)</span><span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; 'even</span>
+</code></pre>
+</div>
+
+<p>
+<code>and</code>, <code>or</code> are <b>short-circuit</b> that they exit and returns the first satisfying element. In Scheme, only <code>#f</code> is false, all the rest (including <code>0</code> and <code>'()</code>) are true.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-scheme"><code><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">and</span> 1 2 3<span class="org-rainbow-delimiters-depth-1">)</span>  <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; 3, returns the last value if all true
+</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">and</span> 1 #f 3<span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; #f
+</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">or</span> #f #f 5<span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; 5
+</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">or</span> #f #f<span class="org-rainbow-delimiters-depth-1">)</span>   <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; #f</span>
+</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org703e637" class="outline-2">
+<h2 id="org703e637"><span class="section-number-2">2.</span> Advanced Grammars</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-org5024fc2" class="outline-3">
+<h3 id="org5024fc2"><span class="section-number-3">2.1.</span> <code>let</code> Family</h3>
+</div>
+
+<div id="outline-container-orgc037932" class="outline-3">
+<h3 id="orgc037932"><span class="section-number-3">2.2.</span> Closures</h3>
+</div>
+
+<div id="outline-container-org3e7fd18" class="outline-3">
+<h3 id="org3e7fd18"><span class="section-number-3">2.3.</span> Imperative Loops</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+In Scheme, we can use <code>do</code> keyword to write imperative style loops:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-scheme"><code><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">do</span> <span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>i 0 <span class="org-rainbow-delimiters-depth-4">(</span>+ i 1<span class="org-rainbow-delimiters-depth-4">)</span><span class="org-rainbow-delimiters-depth-3">)</span>  <span class="org-comment-delimiter">; </span><span class="org-comment">initialize variables
+</span>     <span class="org-rainbow-delimiters-depth-3">(</span>s 0 <span class="org-rainbow-delimiters-depth-4">(</span>+ s i<span class="org-rainbow-delimiters-depth-4">)</span><span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span> <span class="org-comment-delimiter">; </span><span class="org-comment">((&lt;var_1&gt; &lt;value_1&gt; &lt;update_1&gt;))
+</span>
+    <span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>= i 5<span class="org-rainbow-delimiters-depth-3">)</span> s<span class="org-rainbow-delimiters-depth-2">)</span>     <span class="org-comment-delimiter">; </span><span class="org-comment">((&lt;ending_condition&gt;) &lt;return_value&gt;)
+</span>  <span class="org-rainbow-delimiters-depth-2">(</span>display i<span class="org-rainbow-delimiters-depth-2">)</span><span class="org-rainbow-delimiters-depth-1">)</span>      <span class="org-comment-delimiter">; </span><span class="org-comment">body of loop</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgc64dfe4" class="outline-3">
+<h3 id="orgc64dfe4"><span class="section-number-3">2.4.</span> Quote, Quasiquote, Unquote</h3>
+<div class="outline-text-3" id="text-2-4">
+<p>
+Quoting, an expression following <code>'</code>, stops the expression from being evaluated. It&rsquo;s usually used to express symbols or literal values of lists.
+</p>
+
+<p>
+Quasiquote, an expression following <code>`</code>, is similar to quoting, but it allows to evaluate expressions following an &ldquo;unquote&rdquo; (i.e., a comma <code>,</code>). Unquote-slicing <code>,@</code> flattens a list and concatenate it into the outter list. But it only consumes one layer of &ldquo;list wrapper&rdquo;
+</p>
+
+<div class="org-src-container">
+<pre class="src src-scheme"><code><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">define</span> <span class="org-function-name">lst</span> '<span class="org-rainbow-delimiters-depth-2">(</span>3 4 5<span class="org-rainbow-delimiters-depth-2">)</span><span class="org-rainbow-delimiters-depth-1">)</span>
+
+`<span class="org-rainbow-delimiters-depth-1">(</span>1 2 ,lst<span class="org-rainbow-delimiters-depth-1">)</span>  <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; (1 2 (3 4 5))
+</span>`<span class="org-rainbow-delimiters-depth-1">(</span>1 2 ,@lst<span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; (1 2 3 4 5)
+</span>
+<span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">define</span> <span class="org-function-name">lst</span> '<span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>3 4 5<span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span><span class="org-rainbow-delimiters-depth-1">)</span>
+`<span class="org-rainbow-delimiters-depth-1">(</span>1 2 ,lst<span class="org-rainbow-delimiters-depth-1">)</span>  <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; (1 2 ((3 4 5)))
+</span>`<span class="org-rainbow-delimiters-depth-1">(</span>1 2 ,@lst<span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; (1 2 (3 4 5))</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf3ac661" class="outline-3">
+<h3 id="orgf3ac661"><span class="section-number-3">2.5.</span> Hygienic Macro</h3>
+<div class="outline-text-3" id="text-2-5">
+<p>
+The behaviour is similar to macros in C, but Scheme will automatically try to avoid name conflicts between external variables and in-macro variables.
+</p>
+</div>
+</div>
+<div id="outline-container-org62acf16" class="outline-3">
+<h3 id="org62acf16"><span class="section-number-3">2.6.</span> Call with Current Continuation and Delay &amp; Force</h3>
+</div>
+
+<div id="outline-container-org0dc103e" class="outline-3">
+<h3 id="org0dc103e"><span class="section-number-3">2.7.</span> Multiple Return Values</h3>
+</div>
+
+<div id="outline-container-orgea40699" class="outline-3">
+<h3 id="orgea40699"><span class="section-number-3">2.8.</span> Record Type</h3>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026-09-13 Sun</p>
+<p class="author">Author: ArcaLunar</p>
+</div>
+</body>
+</html>
