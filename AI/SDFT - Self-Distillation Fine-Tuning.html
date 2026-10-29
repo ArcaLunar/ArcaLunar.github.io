@@ -226,27 +226,27 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org448be60">1. Challenge</a></li>
-<li><a href="#org799a975">2. SDFT Solution</a>
+<li><a href="#org8e93198">1. Challenge</a></li>
+<li><a href="#org1fa4800">2. SDFT Solution</a>
 <ul>
-<li><a href="#orga75f86d">2.1. From The Perspective of Inverse RL</a></li>
-<li><a href="#orgfeddc3b">2.2. In-Context Learning Assumption</a>
+<li><a href="#org4677ea2">2.1. From The Perspective of Inverse RL</a></li>
+<li><a href="#orgd809b30">2.2. In-Context Learning Assumption</a>
 <ul>
-<li><a href="#orga0e9e8d">2.2.1. Empirical Validation of Assumption</a></li>
+<li><a href="#org2fb3e28">2.2.1. Empirical Validation of Assumption</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org7c81a99">3. Experiments</a>
+<li><a href="#org34bf21a">3. Experiments</a>
 <ul>
-<li><a href="#org8e91f23">3.1. Effect of Model Size</a></li>
-<li><a href="#org102cf15">3.2. Training Reasoning Models w/o Reasoning Data</a></li>
-<li><a href="#orgbdac39c">3.3. What Drives the Improvement in Performance?</a></li>
+<li><a href="#orgc708ee4">3.1. Effect of Model Size</a></li>
+<li><a href="#org4d2aeda">3.2. Training Reasoning Models w/o Reasoning Data</a></li>
+<li><a href="#org2d5bc41">3.3. What Drives the Improvement in Performance?</a></li>
 </ul>
 </li>
-<li><a href="#orgff69a23">4. Ablation Studies</a>
+<li><a href="#org4a35537">4. Ablation Studies</a>
 <ul>
-<li><a href="#org7d90ee4">4.1. What to Demonstrate?</a></li>
+<li><a href="#orgc2aa8b1">4.1. What to Demonstrate?</a></li>
 </ul>
 </li>
 </ul>
@@ -255,12 +255,12 @@
 <p>
 The paper proposes Self-Distillation Fine-Tuning (SDFT) that aims to handle the problem of <span class="underline">continual learning</span>: keep learning new skills while not forgetting old skills.
 </p>
-<div id="outline-container-org448be60" class="outline-2">
-<h2 id="org448be60"><span class="section-number-2">1.</span> Challenge</h2>
+<div id="outline-container-org8e93198" class="outline-2">
+<h2 id="org8e93198"><span class="section-number-2">1.</span> Challenge</h2>
 </div>
 
-<div id="outline-container-org799a975" class="outline-2">
-<h2 id="org799a975"><span class="section-number-2">2.</span> SDFT Solution</h2>
+<div id="outline-container-org1fa4800" class="outline-2">
+<h2 id="org1fa4800"><span class="section-number-2">2.</span> SDFT Solution</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 SDFT uses <b>same</b> model as both teacher and student. Given a foundation model with policy \(\pi\), the teacher is conditioned with <span class="underline">task description</span> \(x\) and <span class="underline">expert demonstration</span> \(c\), denoted by \(\pi(\cdot | x,c)\); while the student is solely conditioned by <span class="underline">task description</span> \(x\), denoted by \(\pi_{\theta}(\cdot | x)\)
@@ -286,12 +286,12 @@ Since LLMs are autoregressive, we can rewrite the objective into <b>token-level 
 For the teacher model, SDFT uses Exponential Moving Average (EMA) of the student parameters.
 </p>
 </div>
-<div id="outline-container-orga75f86d" class="outline-3">
-<h3 id="orga75f86d"><span class="section-number-3">2.1.</span> From The Perspective of Inverse RL</h3>
+<div id="outline-container-org4677ea2" class="outline-3">
+<h3 id="org4677ea2"><span class="section-number-3">2.1.</span> From The Perspective of Inverse RL</h3>
 </div>
 
-<div id="outline-container-orgfeddc3b" class="outline-3">
-<h3 id="orgfeddc3b"><span class="section-number-3">2.2.</span> In-Context Learning Assumption</h3>
+<div id="outline-container-orgd809b30" class="outline-3">
+<h3 id="orgd809b30"><span class="section-number-3">2.2.</span> In-Context Learning Assumption</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 The ICL Assumption tells that, the optimal policy for the task can be approximated by \(\pi^{\ast}_{k+1}(y | x) \approx \pi(y | x,c)\) and therefore is a good teacher. The quality of this approximation depends on 2 conditions:
@@ -302,29 +302,29 @@ The ICL Assumption tells that, the optimal policy for the task can be approximat
 <li><b>Minimal deviation</b>.</li>
 </ol>
 </div>
-<div id="outline-container-orga0e9e8d" class="outline-4">
-<h4 id="orga0e9e8d"><span class="section-number-4">2.2.1.</span> Empirical Validation of Assumption</h4>
+<div id="outline-container-org2fb3e28" class="outline-4">
+<h4 id="org2fb3e28"><span class="section-number-4">2.2.1.</span> Empirical Validation of Assumption</h4>
 </div>
 </div>
 </div>
-<div id="outline-container-org7c81a99" class="outline-2">
-<h2 id="org7c81a99"><span class="section-number-2">3.</span> Experiments</h2>
+<div id="outline-container-org34bf21a" class="outline-2">
+<h2 id="org34bf21a"><span class="section-number-2">3.</span> Experiments</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org8e91f23" class="outline-3">
-<h3 id="org8e91f23"><span class="section-number-3">3.1.</span> Effect of Model Size</h3>
+<div id="outline-container-orgc708ee4" class="outline-3">
+<h3 id="orgc708ee4"><span class="section-number-3">3.1.</span> Effect of Model Size</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 Model size may influence model&rsquo;s in-context learning ability, thus influencing performance of SDFT. Larger model size results in better in-context learning ability.
 </p>
 </div>
 </div>
-<div id="outline-container-org102cf15" class="outline-3">
-<h3 id="org102cf15"><span class="section-number-3">3.2.</span> Training Reasoning Models w/o Reasoning Data</h3>
+<div id="outline-container-org4d2aeda" class="outline-3">
+<h3 id="org4d2aeda"><span class="section-number-3">3.2.</span> Training Reasoning Models w/o Reasoning Data</h3>
 </div>
 
-<div id="outline-container-orgbdac39c" class="outline-3">
-<h3 id="orgbdac39c"><span class="section-number-3">3.3.</span> What Drives the Improvement in Performance?</h3>
+<div id="outline-container-org2d5bc41" class="outline-3">
+<h3 id="org2d5bc41"><span class="section-number-3">3.3.</span> What Drives the Improvement in Performance?</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Paper tested 3 variants of student models for evaluating:
@@ -342,12 +342,12 @@ The results shows that SDFT always outperforms SFT and offline distillation.
 </div>
 </div>
 </div>
-<div id="outline-container-orgff69a23" class="outline-2">
-<h2 id="orgff69a23"><span class="section-number-2">4.</span> Ablation Studies</h2>
+<div id="outline-container-org4a35537" class="outline-2">
+<h2 id="org4a35537"><span class="section-number-2">4.</span> Ablation Studies</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org7d90ee4" class="outline-3">
-<h3 id="org7d90ee4"><span class="section-number-3">4.1.</span> What to Demonstrate?</h3>
+<div id="outline-container-orgc2aa8b1" class="outline-3">
+<h3 id="orgc2aa8b1"><span class="section-number-3">4.1.</span> What to Demonstrate?</h3>
 </div>
 </div>
 </div>

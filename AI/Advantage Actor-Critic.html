@@ -227,12 +227,12 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org57c3f2f">1. Advantage</a>
+<li><a href="#orgf958316">1. Advantage</a>
 <ul>
-<li><a href="#org93a2a90">1.1. How to Estimate</a>
+<li><a href="#org00d0b97">1.1. How to Estimate</a>
 <ul>
-<li><a href="#org7d46137">1.1.1. Monte-Carlo Estimation</a></li>
-<li><a href="#orga72f817">1.1.2. Single-Step Temporal-Difference Estimation</a></li>
+<li><a href="#org5751422">1.1.1. Monte-Carlo Estimation</a></li>
+<li><a href="#org22bdb2e">1.1.2. Single-Step Temporal-Difference Estimation</a></li>
 </ul>
 </li>
 </ul>
@@ -240,8 +240,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org57c3f2f" class="outline-2">
-<h2 id="org57c3f2f"><span class="section-number-2">1.</span> Advantage</h2>
+<div id="outline-container-orgf958316" class="outline-2">
+<h2 id="orgf958316"><span class="section-number-2">1.</span> Advantage</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The introduction of advantage is important. The reason is that, in a poorly defined enrivonment, even a bad policy could have high rewards. Therefore, directly training by maximizing rewards may falsely encourage actions that should be discouraged.
@@ -261,19 +261,19 @@ A^{\pi}(s,a) = Q^{\pi}(s,a) - V^{\pi}(s)
 If \(A^{\pi}\gt 0\), then this action is better than average, so we should increase its probability; conversely, if \(A^{\pi} \lt 0\), then this action is worse than the average, we should decrease its probability.
 </p>
 </div>
-<div id="outline-container-org93a2a90" class="outline-3">
-<h3 id="org93a2a90"><span class="section-number-3">1.1.</span> How to Estimate</h3>
+<div id="outline-container-org00d0b97" class="outline-3">
+<h3 id="org00d0b97"><span class="section-number-3">1.1.</span> How to Estimate</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 The \(A^{\pi}\) here is the accurate value that relies on accurate \(Q^{\pi}\) and \(V^{\pi}\). However, these two are often unknown in practice. We have to estimate \(A^{\pi}\). We use \(\hat{A}_{t}\) to denote the estimate of \(A^{\pi}\) of step \(t\).
 </p>
 </div>
-<div id="outline-container-org7d46137" class="outline-4">
-<h4 id="org7d46137"><span class="section-number-4">1.1.1.</span> Monte-Carlo Estimation</h4>
+<div id="outline-container-org5751422" class="outline-4">
+<h4 id="org5751422"><span class="section-number-4">1.1.1.</span> Monte-Carlo Estimation</h4>
 </div>
 
-<div id="outline-container-orga72f817" class="outline-4">
-<h4 id="orga72f817"><span class="section-number-4">1.1.2.</span> Single-Step Temporal-Difference Estimation</h4>
+<div id="outline-container-org22bdb2e" class="outline-4">
+<h4 id="org22bdb2e"><span class="section-number-4">1.1.2.</span> Single-Step Temporal-Difference Estimation</h4>
 </div>
 </div>
 </div>

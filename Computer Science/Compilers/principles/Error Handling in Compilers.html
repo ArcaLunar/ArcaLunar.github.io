@@ -221,11 +221,11 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgde40b6b">1. Error Recovery</a>
+<li><a href="#org15ce6e0">1. Error Recovery</a>
 <ul>
-<li><a href="#org298b408">1.1. Panic Mode</a></li>
-<li><a href="#org78525bd">1.2. Error Productions</a></li>
-<li><a href="#org5d4ec53">1.3. Error Corrections</a></li>
+<li><a href="#orgd68766c">1.1. Panic Mode</a></li>
+<li><a href="#orgeca962c">1.2. Error Productions</a></li>
+<li><a href="#orgaec0ef6">1.3. Error Corrections</a></li>
 </ul>
 </li>
 </ul>
@@ -274,28 +274,28 @@
 </tr>
 </tbody>
 </table>
-<div id="outline-container-orgde40b6b" class="outline-2">
-<h2 id="orgde40b6b"><span class="section-number-2">1.</span> Error Recovery</h2>
+<div id="outline-container-org15ce6e0" class="outline-2">
+<h2 id="org15ce6e0"><span class="section-number-2">1.</span> Error Recovery</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org298b408" class="outline-3">
-<h3 id="org298b408"><span class="section-number-3">1.1.</span> Panic Mode</h3>
+<div id="outline-container-orgd68766c" class="outline-3">
+<h3 id="orgd68766c"><span class="section-number-3">1.1.</span> Panic Mode</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 When an error is detected, parser <i>discards tokens</i> until one with clear role is found and then starts parsing from here.
 </p>
 </div>
 </div>
-<div id="outline-container-org78525bd" class="outline-3">
-<h3 id="org78525bd"><span class="section-number-3">1.2.</span> Error Productions</h3>
+<div id="outline-container-orgeca962c" class="outline-3">
+<h3 id="orgeca962c"><span class="section-number-3">1.2.</span> Error Productions</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 The idea is to speficy known common mistakes in the grammar. But it has the disadvantage that it complicates the grammar.
 </p>
 </div>
 </div>
-<div id="outline-container-org5d4ec53" class="outline-3">
-<h3 id="org5d4ec53"><span class="section-number-3">1.3.</span> Error Corrections</h3>
+<div id="outline-container-orgaec0ef6" class="outline-3">
+<h3 id="orgaec0ef6"><span class="section-number-3">1.3.</span> Error Corrections</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 To find a correct &ldquo;nearby&rdquo; program by trying token insertions and deletions, and exhaustive search.

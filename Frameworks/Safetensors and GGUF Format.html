@@ -224,19 +224,19 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgbfd1f1f">1. Safetensors</a></li>
-<li><a href="#org2724d8d">2. GGUF</a></li>
+<li><a href="#orge915e8c">1. Safetensors</a></li>
+<li><a href="#org4114a0e">2. GGUF</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbfd1f1f" class="outline-2">
-<h2 id="orgbfd1f1f"><span class="section-number-2">1.</span> Safetensors</h2>
+<div id="outline-container-orge915e8c" class="outline-2">
+<h2 id="orge915e8c"><span class="section-number-2">1.</span> Safetensors</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The safetensors layout is like this:
 </p>
 
-<pre class="example" id="orga54c5a4">
+<pre class="example" id="orge8246be">
 +-----------------------------------------------------------------------+
 | 8 Bytes: Header Size (N)   [Little-Endian uint64]                     |
 +-----------------------------------------------------------------------+
@@ -251,7 +251,7 @@ The safetensors layout is like this:
 +-----------------------------------------------------------------------+
 </pre>
 
-<div class="eg" id="org1cd1c6a">
+<div class="eg" id="org93608e4">
 <p>
 Here, we use <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M"><code>HuggingFaceTB/SmolLM2-135M</code></a> model as an example. First, download it.
 </p>
@@ -346,14 +346,14 @@ The output is like:
 </div>
 </div>
 </div>
-<div id="outline-container-org2724d8d" class="outline-2">
-<h2 id="org2724d8d"><span class="section-number-2">2.</span> GGUF</h2>
+<div id="outline-container-org4114a0e" class="outline-2">
+<h2 id="org4114a0e"><span class="section-number-2">2.</span> GGUF</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The layout of GGUF is:
 </p>
 
-<pre class="example" id="org2a46231">
+<pre class="example" id="org5e0d7f5">
 +-----------------------------------------------------------------------+
 | Header                                                                |
 |  - Magic Number: "GGUF" (4 Bytes, uint32)                             |

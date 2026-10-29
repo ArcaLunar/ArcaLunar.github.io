@@ -223,12 +223,12 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgad0aad6">1. Adapter Design Pattern</a>
+<li><a href="#orgdd88ed5">1. Adapter Design Pattern</a>
 <ul>
-<li><a href="#org7769967">1.1. How to Implement?</a>
+<li><a href="#org4c14616">1.1. How to Implement?</a>
 <ul>
-<li><a href="#org22acfb0">1.1.1. Object Adapter</a></li>
-<li><a href="#org5c50650">1.1.2. Class Adapter</a></li>
+<li><a href="#org369a440">1.1.1. Object Adapter</a></li>
+<li><a href="#org4df56bf">1.1.2. Class Adapter</a></li>
 </ul>
 </li>
 </ul>
@@ -236,8 +236,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgad0aad6" class="outline-2">
-<h2 id="orgad0aad6"><span class="section-number-2">1.</span> Adapter Design Pattern</h2>
+<div id="outline-container-orgdd88ed5" class="outline-2">
+<h2 id="orgdd88ed5"><span class="section-number-2">1.</span> Adapter Design Pattern</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 <i>Adapter</i> is usually applied when endpoint processors cannot agree on the format of data, e.g., producers generates <code>.xml</code> files while consumers processes <code>.json</code> files.
@@ -257,12 +257,12 @@ Adapters can also be used to help objects with different interfaces collaborate:
 <li>Upon receiving a call, the adapter passes the request to the second object, but in a format and order that the second object expects.</li>
 </ol>
 </div>
-<div id="outline-container-org7769967" class="outline-3">
-<h3 id="org7769967"><span class="section-number-3">1.1.</span> How to Implement?</h3>
+<div id="outline-container-org4c14616" class="outline-3">
+<h3 id="org4c14616"><span class="section-number-3">1.1.</span> How to Implement?</h3>
 <div class="outline-text-3" id="text-1-1">
 </div>
-<div id="outline-container-org22acfb0" class="outline-4">
-<h4 id="org22acfb0"><span class="section-number-4">1.1.1.</span> Object Adapter</h4>
+<div id="outline-container-org369a440" class="outline-4">
+<h4 id="org369a440"><span class="section-number-4">1.1.1.</span> Object Adapter</h4>
 <div class="outline-text-4" id="text-1-1-1">
 <p>
 We should have a <code>ClientInterface</code> that describes a protocol for other classes to follow, to be able to collaborate with the client code, say, the protocol is <code>invoke(data)</code> where <code>data</code> must follow a certain format. Also suppose some <code>Service</code> class with method <code>serve(data_json)</code> that requires special format.
@@ -277,8 +277,8 @@ The key is to understand the chain of invocation: the client calls the adapter t
 </p>
 </div>
 </div>
-<div id="outline-container-org5c50650" class="outline-4">
-<h4 id="org5c50650"><span class="section-number-4">1.1.2.</span> Class Adapter</h4>
+<div id="outline-container-org4df56bf" class="outline-4">
+<h4 id="org4df56bf"><span class="section-number-4">1.1.2.</span> Class Adapter</h4>
 <div class="outline-text-4" id="text-1-1-2">
 <p>
 Similar to <i>Object Adapter</i>, the only difference is that <code>Adapter</code> class is now a subclass of <code>Service</code> besides implementing <code>ClientInterface</code> interface.

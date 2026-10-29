@@ -227,17 +227,17 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga6d9190">1. Quantum Gates</a>
+<li><a href="#org89700c1">1. Quantum Gates</a>
 <ul>
-<li><a href="#orgcb62190">1.1. Intuition of Qubit Gates</a></li>
-<li><a href="#org2c53746">1.2. Realizing an Arbitrary Measurement</a></li>
+<li><a href="#org1c8cc98">1.1. Intuition of Qubit Gates</a></li>
+<li><a href="#org8caf514">1.2. Realizing an Arbitrary Measurement</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orga6d9190" class="outline-2">
-<h2 id="orga6d9190"><span class="section-number-2">1.</span> Quantum Gates</h2>
+<div id="outline-container-org89700c1" class="outline-2">
+<h2 id="org89700c1"><span class="section-number-2">1.</span> Quantum Gates</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Logical operations on traditional bits can be represented by matrices. Similarly, a <b>quantum gate</b> is also a linear function, transforming a qubit into another qubit with a few unique features:
@@ -266,7 +266,7 @@ U = \ket{\phi}\bra{\psi} + \ket{\phi^{\perp}}\bra{\psi^{\perp}}
 where \( \{\ket{\phi}, \ket{\phi^{\perp}}\} \) and \( \{\ket{\psi}, \ket{\psi^{\perp}}\} \) are all <b>orthonormal basis</b>.
 </p>
 
-<div class="eg" id="orgc412fc1">
+<div class="eg" id="org994a23f">
 <p>
 Some Important Qubit Gates
 </p>
@@ -324,16 +324,16 @@ For example, the Hadamard gate \( H = \ket{+}\bra{0} + \ket{-}\bra{1} \).
 
 </div>
 </div>
-<div id="outline-container-orgcb62190" class="outline-3">
-<h3 id="orgcb62190"><span class="section-number-3">1.1.</span> Intuition of Qubit Gates</h3>
+<div id="outline-container-org1c8cc98" class="outline-3">
+<h3 id="org1c8cc98"><span class="section-number-3">1.1.</span> Intuition of Qubit Gates</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Since qubit gates are unitary, it&rsquo;s equivalent to <b>rotations</b> on Bloch sphere.
 </p>
 </div>
 </div>
-<div id="outline-container-org2c53746" class="outline-3">
-<h3 id="org2c53746"><span class="section-number-3">1.2.</span> Realizing an Arbitrary Measurement</h3>
+<div id="outline-container-org8caf514" class="outline-3">
+<h3 id="org8caf514"><span class="section-number-3">1.2.</span> Realizing an Arbitrary Measurement</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 How can we realize a measurement in an arbitrary basis \( \{\ket{\phi_{0}}, \ket{\phi_{1}}\} \) on a computer that can only measure in \(\{\ket{0}, \ket{1}\}\)?

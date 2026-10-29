@@ -221,39 +221,39 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org45ac95a">1. Enumerations</a></li>
-<li><a href="#orgf7dcd19">2. Bit Sets</a></li>
-<li><a href="#org2d6ccd1">3. Pointers</a></li>
-<li><a href="#orgeb65cb9">4. Structs</a>
+<li><a href="#org141cf0f">1. Enumerations</a></li>
+<li><a href="#org43111ba">2. Bit Sets</a></li>
+<li><a href="#org3adad82">3. Pointers</a></li>
+<li><a href="#orgae2e162">4. Structs</a>
 <ul>
-<li><a href="#org55abace">4.1. Directives</a></li>
-<li><a href="#org502efb4">4.2. Struct field tags</a></li>
+<li><a href="#org7e7b9ae">4.1. Directives</a></li>
+<li><a href="#orgf3c37f4">4.2. Struct field tags</a></li>
 </ul>
 </li>
-<li><a href="#org6575179">5. Unions</a>
+<li><a href="#org7cb7da5">5. Unions</a>
 <ul>
-<li><a href="#org670b39e">5.1. Type switch statement</a></li>
-<li><a href="#orgfcfb7a2">5.2. Union Tags</a></li>
+<li><a href="#org1bde106">5.1. Type switch statement</a></li>
+<li><a href="#org5ac0c78">5.2. Union Tags</a></li>
 </ul>
 </li>
-<li><a href="#org207f66e">6. Maps</a></li>
-<li><a href="#org17cd31d">7. Bit Fields</a></li>
-<li><a href="#org92dd301">8. Procedure Type</a>
+<li><a href="#org11ca2eb">6. Maps</a></li>
+<li><a href="#org94859c9">7. Bit Fields</a></li>
+<li><a href="#orgd56c4aa">8. Procedure Type</a>
 <ul>
-<li><a href="#org8e6a938">8.1. Calling Conventions</a></li>
-<li><a href="#org54a9504">8.2. Pass context explicitly</a></li>
+<li><a href="#orgf8e54c9">8.1. Calling Conventions</a></li>
+<li><a href="#org7ba1af6">8.2. Pass context explicitly</a></li>
 </ul>
 </li>
-<li><a href="#org0dea2e4">9. Multi Pointers</a></li>
+<li><a href="#org8be0881">9. Multi Pointers</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org45ac95a" class="outline-2">
-<h2 id="org45ac95a"><span class="section-number-2">1.</span> Enumerations</h2>
+<div id="outline-container-org141cf0f" class="outline-2">
+<h2 id="org141cf0f"><span class="section-number-2">1.</span> Enumerations</h2>
 </div>
 
-<div id="outline-container-orgf7dcd19" class="outline-2">
-<h2 id="orgf7dcd19"><span class="section-number-2">2.</span> Bit Sets</h2>
+<div id="outline-container-org43111ba" class="outline-2">
+<h2 id="org43111ba"><span class="section-number-2">2.</span> Bit Sets</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 <code>bit_set</code> type models the mathematical notion of a set. A bit<sub>set</sub>&rsquo;s element type can be either an enumeration or a range. They are implemented as bit vectors internally for high performance.
@@ -269,16 +269,16 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org2d6ccd1" class="outline-2">
-<h2 id="org2d6ccd1"><span class="section-number-2">3.</span> Pointers</h2>
+<div id="outline-container-org3adad82" class="outline-2">
+<h2 id="org3adad82"><span class="section-number-2">3.</span> Pointers</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 <code>&amp;x</code> takes the address (reference) and <code>p^</code> dereferences pointer <code>p</code>.
 </p>
 </div>
 </div>
-<div id="outline-container-orgeb65cb9" class="outline-2">
-<h2 id="orgeb65cb9"><span class="section-number-2">4.</span> Structs</h2>
+<div id="outline-container-orgae2e162" class="outline-2">
+<h2 id="orgae2e162"><span class="section-number-2">4.</span> Structs</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Similar to structs in C. Struct fields can be accessed through struct pointer without dereferencing.
@@ -303,8 +303,8 @@ Similar to structs in C. Struct fields can be accessed through struct pointer wi
 structs can be nested.
 </p>
 </div>
-<div id="outline-container-org55abace" class="outline-3">
-<h3 id="org55abace"><span class="section-number-3">4.1.</span> Directives</h3>
+<div id="outline-container-org7e7b9ae" class="outline-3">
+<h3 id="org7e7b9ae"><span class="section-number-3">4.1.</span> Directives</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 structs can be annotated with different memory layout and alignment requirements.
@@ -321,8 +321,8 @@ structs can be annotated with different memory layout and alignment requirements
 </ul>
 </div>
 </div>
-<div id="outline-container-org502efb4" class="outline-3">
-<h3 id="org502efb4"><span class="section-number-3">4.2.</span> Struct field tags</h3>
+<div id="outline-container-orgf3c37f4" class="outline-3">
+<h3 id="orgf3c37f4"><span class="section-number-3">4.2.</span> Struct field tags</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 String attached to the field for documentation.
@@ -330,8 +330,8 @@ String attached to the field for documentation.
 </div>
 </div>
 </div>
-<div id="outline-container-org6575179" class="outline-2">
-<h2 id="org6575179"><span class="section-number-2">5.</span> Unions</h2>
+<div id="outline-container-org7cb7da5" class="outline-2">
+<h2 id="org7cb7da5"><span class="section-number-2">5.</span> Unions</h2>
 <div class="outline-text-2" id="text-5">
 <div class="org-src-container">
 <pre class="src src-odin"><code><span class="org-type">Value</span> <span class="org-punctuation">::</span> <span class="org-keyword">union</span> <span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">{</span></span>
@@ -348,8 +348,8 @@ String attached to the field for documentation.
 </code></pre>
 </div>
 </div>
-<div id="outline-container-org670b39e" class="outline-3">
-<h3 id="org670b39e"><span class="section-number-3">5.1.</span> Type switch statement</h3>
+<div id="outline-container-org1bde106" class="outline-3">
+<h3 id="org1bde106"><span class="section-number-3">5.1.</span> Type switch statement</h3>
 <div class="outline-text-3" id="text-5-1">
 <div class="org-src-container">
 <pre class="src src-odin"><code><span class="org-variable-use">value</span><span class="org-punctuation">:</span> <span class="org-type">Value</span> <span class="org-punctuation">=</span> <span class="org-punctuation">...</span>
@@ -373,8 +373,8 @@ String attached to the field for documentation.
 </div>
 </div>
 </div>
-<div id="outline-container-orgfcfb7a2" class="outline-3">
-<h3 id="orgfcfb7a2"><span class="section-number-3">5.2.</span> Union Tags</h3>
+<div id="outline-container-org5ac0c78" class="outline-3">
+<h3 id="org5ac0c78"><span class="section-number-3">5.2.</span> Union Tags</h3>
 <div class="outline-text-3" id="text-5-2">
 <p>
 <code>#no_nil</code> to a union type states it does not have a <code>nil</code> value. Union with <code>#no_nil</code> must have 2+ variants and the first variant is its default type.
@@ -386,12 +386,12 @@ String attached to the field for documentation.
 </div>
 </div>
 </div>
-<div id="outline-container-org207f66e" class="outline-2">
-<h2 id="org207f66e"><span class="section-number-2">6.</span> Maps</h2>
+<div id="outline-container-org11ca2eb" class="outline-2">
+<h2 id="org11ca2eb"><span class="section-number-2">6.</span> Maps</h2>
 </div>
 
-<div id="outline-container-org17cd31d" class="outline-2">
-<h2 id="org17cd31d"><span class="section-number-2">7.</span> Bit Fields</h2>
+<div id="outline-container-org94859c9" class="outline-2">
+<h2 id="org94859c9"><span class="section-number-2">7.</span> Bit Fields</h2>
 <div class="outline-text-2" id="text-7">
 <div class="org-src-container">
 <pre class="src src-odin"><code><span class="org-type">Foo</span> <span class="org-punctuation">::</span> <span class="org-keyword">bit_field</span> <span class="org-type">u16</span> <span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">{</span></span> <span class="org-comment">// backing type must be an integer or array of integers</span>
@@ -408,15 +408,15 @@ String attached to the field for documentation.
 </div>
 </div>
 </div>
-<div id="outline-container-org92dd301" class="outline-2">
-<h2 id="org92dd301"><span class="section-number-2">8.</span> Procedure Type</h2>
+<div id="outline-container-orgd56c4aa" class="outline-2">
+<h2 id="orgd56c4aa"><span class="section-number-2">8.</span> Procedure Type</h2>
 <div class="outline-text-2" id="text-8">
 <p>
 A procedure type is internally a <i>pointer</i> to a procedure in memory. <code>nil</code> is the zero value of a procedure type.
 </p>
 </div>
-<div id="outline-container-org8e6a938" class="outline-3">
-<h3 id="org8e6a938"><span class="section-number-3">8.1.</span> Calling Conventions</h3>
+<div id="outline-container-orgf8e54c9" class="outline-3">
+<h3 id="orgf8e54c9"><span class="section-number-3">8.1.</span> Calling Conventions</h3>
 <div class="outline-text-3" id="text-8-1">
 <dl class="org-dl">
 <dt><code>proc "odin" (...)</code></dt><dd>default convention. pass all params &gt;= 16 bytes by reference; pass an implicit <code>context</code> pointer on each call.</dd>
@@ -432,12 +432,12 @@ When working with C libs, often <code>proc "c"</code> is needed and should pass 
 </p>
 </div>
 </div>
-<div id="outline-container-org54a9504" class="outline-3">
-<h3 id="org54a9504"><span class="section-number-3">8.2.</span> Pass context explicitly</h3>
+<div id="outline-container-org7ba1af6" class="outline-3">
+<h3 id="org7ba1af6"><span class="section-number-3">8.2.</span> Pass context explicitly</h3>
 </div>
 </div>
-<div id="outline-container-org0dea2e4" class="outline-2">
-<h2 id="org0dea2e4"><span class="section-number-2">9.</span> Multi Pointers</h2>
+<div id="outline-container-org8be0881" class="outline-2">
+<h2 id="org8be0881"><span class="section-number-2">9.</span> Multi Pointers</h2>
 </div>
 </div>
 <div id="postamble" class="status">

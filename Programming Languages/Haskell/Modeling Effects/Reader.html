@@ -222,15 +222,15 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org62461fb">1. Main Operations</a>
+<li><a href="#org1bf4856">1. Main Operations</a>
 <ul>
-<li><a href="#org04086ee">1.1. <code>ask</code> Function</a></li>
-<li><a href="#orgc08c72a">1.2. <code>asks</code> Function</a></li>
-<li><a href="#org4034d55">1.3. <code>local</code> Function</a></li>
-<li><a href="#orgad525ae">1.4. <code>runReader</code> Function</a></li>
+<li><a href="#orgf46c491">1.1. <code>ask</code> Function</a></li>
+<li><a href="#org96ec31b">1.2. <code>asks</code> Function</a></li>
+<li><a href="#orge09f45d">1.3. <code>local</code> Function</a></li>
+<li><a href="#org3c6c40b">1.4. <code>runReader</code> Function</a></li>
 </ul>
 </li>
-<li><a href="#orgcfbf0fa">2. Reader as Monad</a></li>
+<li><a href="#org96afc26">2. Reader as Monad</a></li>
 </ul>
 </div>
 </div>
@@ -254,8 +254,8 @@ Conceptually, it can be regarded as
 <p>
 <code>Reader r a</code> models an operation of <code>r -&gt; a</code> within the monad.
 </p>
-<div id="outline-container-org62461fb" class="outline-2">
-<h2 id="org62461fb"><span class="section-number-2">1.</span> Main Operations</h2>
+<div id="outline-container-org1bf4856" class="outline-2">
+<h2 id="org1bf4856"><span class="section-number-2">1.</span> Main Operations</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 We first import it to build dependencies by including <code>mtl</code> hackage. Then import
@@ -266,8 +266,8 @@ We first import it to build dependencies by including <code>mtl</code> hackage. 
 </code></pre>
 </div>
 </div>
-<div id="outline-container-org04086ee" class="outline-3">
-<h3 id="org04086ee"><span class="section-number-3">1.1.</span> <code>ask</code> Function</h3>
+<div id="outline-container-orgf46c491" class="outline-3">
+<h3 id="orgf46c491"><span class="section-number-3">1.1.</span> <code>ask</code> Function</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 The <code>ask</code> function retrieves the entire environment.
@@ -289,8 +289,8 @@ The <code>ask</code> function retrieves the entire environment.
 </div>
 </div>
 </div>
-<div id="outline-container-orgc08c72a" class="outline-3">
-<h3 id="orgc08c72a"><span class="section-number-3">1.2.</span> <code>asks</code> Function</h3>
+<div id="outline-container-org96ec31b" class="outline-3">
+<h3 id="org96ec31b"><span class="section-number-3">1.2.</span> <code>asks</code> Function</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 <code>asks</code> accepts a query function, and extracts from the environment.
@@ -306,8 +306,8 @@ The <code>ask</code> function retrieves the entire environment.
 </div>
 </div>
 </div>
-<div id="outline-container-org4034d55" class="outline-3">
-<h3 id="org4034d55"><span class="section-number-3">1.3.</span> <code>local</code> Function</h3>
+<div id="outline-container-orge09f45d" class="outline-3">
+<h3 id="orge09f45d"><span class="section-number-3">1.3.</span> <code>local</code> Function</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 <code>local</code> function can temporarily modifies the environment for one sub-computation.
@@ -336,8 +336,8 @@ The <code>ask</code> function retrieves the entire environment.
 </div>
 </div>
 </div>
-<div id="outline-container-orgad525ae" class="outline-3">
-<h3 id="orgad525ae"><span class="section-number-3">1.4.</span> <code>runReader</code> Function</h3>
+<div id="outline-container-org3c6c40b" class="outline-3">
+<h3 id="org3c6c40b"><span class="section-number-3">1.4.</span> <code>runReader</code> Function</h3>
 <div class="outline-text-3" id="text-1-4">
 <p>
 Given all operations to do and an initial environment, <code>runReader</code> runs them and produces final result.
@@ -350,8 +350,8 @@ Given all operations to do and an initial environment, <code>runReader</code> ru
 </div>
 </div>
 </div>
-<div id="outline-container-orgcfbf0fa" class="outline-2">
-<h2 id="orgcfbf0fa"><span class="section-number-2">2.</span> Reader as Monad</h2>
+<div id="outline-container-org96afc26" class="outline-2">
+<h2 id="org96afc26"><span class="section-number-2">2.</span> Reader as Monad</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The monadic operation is

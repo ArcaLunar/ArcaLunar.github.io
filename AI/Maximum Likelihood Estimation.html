@@ -227,23 +227,23 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgecd38b6">1. Motivation</a></li>
-<li><a href="#org3c3c21b">2. Derivation</a>
+<li><a href="#org757b8c9">1. Motivation</a></li>
+<li><a href="#org4168125">2. Derivation</a>
 <ul>
-<li><a href="#org5b227fd">2.1. From Minimizing KL Divergence to Maximizing Expected Log-Likelihood</a></li>
-<li><a href="#org95aac16">2.2. Applying Monte Carlo Estimation</a></li>
-<li><a href="#orgcaad08b">2.3. Gradient Estimation</a></li>
+<li><a href="#org9449c34">2.1. From Minimizing KL Divergence to Maximizing Expected Log-Likelihood</a></li>
+<li><a href="#orgc636e9e">2.2. Applying Monte Carlo Estimation</a></li>
+<li><a href="#orgb406c43">2.3. Gradient Estimation</a></li>
 </ul>
 </li>
-<li><a href="#orgabaddf1">3. Take-Away</a></li>
+<li><a href="#org01da5f1">3. Take-Away</a></li>
 </ul>
 </div>
 </div>
 <p>
 Suppose we a general generative model \( \mathcal{M} \). We want to learn the model given a dataset \( \mathcal{D} \) of \( m \) samples from \( p_{data} \). The standard assumption is that the data instances are <b>independent and identically distributed</b>.
 </p>
-<div id="outline-container-orgecd38b6" class="outline-2">
-<h2 id="orgecd38b6"><span class="section-number-2">1.</span> Motivation</h2>
+<div id="outline-container-org757b8c9" class="outline-2">
+<h2 id="org757b8c9"><span class="section-number-2">1.</span> Motivation</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The goal of learning is to return a model \( p_{\theta} \) that <b>best</b> approximate the underlying distribution \( p_{data} \).
@@ -254,8 +254,8 @@ How can we define the &ldquo;best&rdquo;? It depends on our task. If our task is
 </p>
 </div>
 </div>
-<div id="outline-container-org3c3c21b" class="outline-2">
-<h2 id="org3c3c21b"><span class="section-number-2">2.</span> Derivation</h2>
+<div id="outline-container-org4168125" class="outline-2">
+<h2 id="org4168125"><span class="section-number-2">2.</span> Derivation</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 How can we evaluate &ldquo;closeness&rdquo; between 2 distributions? One common approach is the <span class="underline">KL-divergence</span>, which is defined as
@@ -281,8 +281,8 @@ D(p_{data}\parallel p_{\theta}) = \mathbb{E}_{x\sim p_{data}}\left[ \log\frac{p_
 The key here is that, KL-divergence measures the &ldquo;compression loss&rdquo; of using \( p_{\theta} \) instead of \( p_{data} \), because we can only modify \( p_{\theta} \) through training parameters.
 </p>
 </div>
-<div id="outline-container-org5b227fd" class="outline-3">
-<h3 id="org5b227fd"><span class="section-number-3">2.1.</span> From Minimizing KL Divergence to Maximizing Expected Log-Likelihood</h3>
+<div id="outline-container-org9449c34" class="outline-3">
+<h3 id="org9449c34"><span class="section-number-3">2.1.</span> From Minimizing KL Divergence to Maximizing Expected Log-Likelihood</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 We can simplify the KL divergence
@@ -303,8 +303,8 @@ However, the problem nowhere is: we don&rsquo;t know \( p_{data} \), how can we 
 </p>
 </div>
 </div>
-<div id="outline-container-org95aac16" class="outline-3">
-<h3 id="org95aac16"><span class="section-number-3">2.2.</span> Applying Monte Carlo Estimation</h3>
+<div id="outline-container-orgc636e9e" class="outline-3">
+<h3 id="orgc636e9e"><span class="section-number-3">2.2.</span> Applying Monte Carlo Estimation</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 We don&rsquo;t know \( p_{data} \), but we have dataset, which is assumed to be an unbiased sample from \( p_{data} \).
@@ -324,7 +324,7 @@ We can apply Monte Carlo Estimation on dataset
 <span class="underline">This can be regarded as the loss for training</span>, we denote it as \( \log L(\theta, \mathcal{D}) \). Then the rest is to figure out a expression of \( \log p_{\theta}(x) \) to train the model.
 </p>
 
-<div class="eg" id="orge94145e">
+<div class="eg" id="org840266e">
 <p>
 A typical example is autoregressive LLM.
 </p>
@@ -332,8 +332,8 @@ A typical example is autoregressive LLM.
 </div>
 </div>
 </div>
-<div id="outline-container-orgcaad08b" class="outline-3">
-<h3 id="orgcaad08b"><span class="section-number-3">2.3.</span> Gradient Estimation</h3>
+<div id="outline-container-orgb406c43" class="outline-3">
+<h3 id="orgb406c43"><span class="section-number-3">2.3.</span> Gradient Estimation</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 We may apply gradient descent with the loss, since \( \ell(\theta) = \log L(\theta, \mathcal{D}) \). Then the gradient can be computed by \( \nabla_{\theta}\ell(\theta) = \sum_{x\in\mathcal{D}} \nabla_{\theta} \log p_{\theta}(x) \).
@@ -341,8 +341,8 @@ We may apply gradient descent with the loss, since \( \ell(\theta) = \log L(\the
 </div>
 </div>
 </div>
-<div id="outline-container-orgabaddf1" class="outline-2">
-<h2 id="orgabaddf1"><span class="section-number-2">3.</span> Take-Away</h2>
+<div id="outline-container-org01da5f1" class="outline-2">
+<h2 id="org01da5f1"><span class="section-number-2">3.</span> Take-Away</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Under the framework of maximum likelihood estimation (MLE), the most important part is to <b>figure out a feasible form of \( p_{\theta}(x) \), as well as gradient \( \nabla_{\theta} \log p_{\theta}(x) \).</b> 

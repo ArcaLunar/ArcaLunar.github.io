@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Media Artifacts Interface of ~verl-omni~</title>
+<meta name="author" content="ArcaLunar" />
+<meta name="description" content="Pinned ~verl-omni~ version ~45fd746~. This is the specification for the media output of diffusion models." />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../../.assets/font-configs.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/variables.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/reset.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/fonts.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/base.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/toc.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/callouts.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/footnotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/two-column.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/foldable-lists.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/home.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../.assets/favicon.png"/>
+<script src="../../.assets/foldable-lists.js"></script>
+<script src="../../.assets/home.js"></script>
+<script src="../../.assets/article.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous"/>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+<div id="preamble" class="status">
+<p class="site-nav"><a href="/">Blog</a> · <a href="/academic/">Academic</a></p>
+</div>
+<div id="content" class="content">
+<h1 class="title">Media Artifacts Interface of <code>verl-omni</code></h1>
+<p class="article-desc">Pinned <code>verl-omni</code> version <code>45fd746</code>. This is the specification for the media output of diffusion models.</p>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgc207021">1. Motivation</a></li>
+<li><a href="#org09645cd">2. Solution</a>
+<ul>
+<li><a href="#org416ec4a">2.1. Contract Layer: Data Abstraction</a>
+<ul>
+<li><a href="#orgf79ec99">2.1.1. Declaration <code>MediaSpec</code></a></li>
+<li><a href="#org6909836">2.1.2. Runtime Object <code>MediaArtifact</code></a></li>
+<li><a href="#org7a9f5d6">2.1.3. Validators and Selectors</a></li>
+</ul>
+</li>
+<li><a href="#org1d702ea">2.2. Adapter Layer</a></li>
+<li><a href="#org93aba39">2.3. Rollout Parse Layer</a></li>
+<li><a href="#org848e191">2.4. Transport Layer</a></li>
+<li><a href="#orgfb44f2a">2.5. Reward Layer</a></li>
+<li><a href="#orgac1ad66">2.6. Export Layer</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgc207021" class="outline-2">
+<h2 id="orgc207021"><span class="section-number-2">1.</span> Motivation</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Before PR#557, <code>verl-omni</code> has to infer what a tensor is from its shape and return type. For example, take <code>ndim==5</code> tensors as videos; check if a tensor is SD3&rsquo;s latent by checking if one dimension is \(16\); distinguish videos and audios generated by LTX2 from tuple using convention.
+</p>
+
+<p>
+The core idea of PR#557 is to create a record data structure and ask adapter explicitly returns what each output is, so that downstreams can extract what they need from named fields from this record data structure, rather than guessing.
+</p>
+
+<hr />
+</div>
+</div>
+<div id="outline-container-org09645cd" class="outline-2">
+<h2 id="org09645cd"><span class="section-number-2">2.</span> Solution</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-org416ec4a" class="outline-3">
+<h3 id="org416ec4a"><span class="section-number-3">2.1.</span> Contract Layer: Data Abstraction</h3>
+<div class="outline-text-3" id="text-2-1">
+</div>
+<div id="outline-container-orgf79ec99" class="outline-4">
+<h4 id="orgf79ec99"><span class="section-number-4">2.1.1.</span> Declaration <code>MediaSpec</code></h4>
+<div class="outline-text-4" id="text-2-1-1">
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="org-type">@dataclass</span><span class="org-rainbow-delimiters-depth-1">(</span>frozen<span class="org-operator">=</span><span class="org-constant">True</span><span class="org-rainbow-delimiters-depth-1">)</span>
+<span class="org-keyword">class</span> <span class="org-type">MediaSpec</span>:
+    modality: Literal<span class="org-rainbow-delimiters-depth-1">[</span><span class="org-string">"image"</span>, <span class="org-string">"video"</span>, <span class="org-string">"audio"</span><span class="org-rainbow-delimiters-depth-1">]</span>
+    representation: Literal<span class="org-rainbow-delimiters-depth-1">[</span><span class="org-string">"decoded"</span>, <span class="org-string">"latent"</span><span class="org-rainbow-delimiters-depth-1">]</span>
+
+    <span class="org-comment-delimiter"># </span><span class="org-comment">For example "CHW" / "TCHW" / "CT" / "LC" / "CTHW"
+</span>    layout: <span class="org-builtin">str</span>
+
+    sample_rate: <span class="org-builtin">int</span> <span class="org-operator">|</span> <span class="org-constant">None</span> <span class="org-operator">=</span> <span class="org-constant">None</span>
+    fps: <span class="org-builtin">float</span> <span class="org-operator">|</span> <span class="org-constant">None</span> <span class="org-operator">=</span> <span class="org-constant">None</span>
+</code></pre>
+</div>
+
+<p>
+<code>MediaSpec</code> models the <b>metadata</b> of a single tensor, along with its semantic meanings, including <i>shape interpretation</i>, modality, decoded or latent, etc. Based on <code>MediaSpec</code>, we can model all outputs of a certain model, using dictionary that maps a string to a <code>MediaSpec</code>.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="org-type">@dataclass</span><span class="org-rainbow-delimiters-depth-1">(</span>frozen<span class="org-operator">=</span><span class="org-constant">True</span><span class="org-rainbow-delimiters-depth-1">)</span>
+<span class="org-keyword">class</span> <span class="org-type">DiffusionIOSpec</span>:
+    <span class="org-doc">"""Available named artifacts, with canonical decoded and native latent axes.
+
+    Each request selects its primary and optional preview explicitly. Runtime
+    sample rate/FPS live on returned artifacts; declarations constrain only the
+    adapter-owned artifact names, representations, and layouts.
+    """</span>
+
+    artifacts: Mapping<span class="org-rainbow-delimiters-depth-1">[</span><span class="org-builtin">str</span>, MediaSpec<span class="org-rainbow-delimiters-depth-1">]</span>
+
+    <span class="org-keyword">def</span> <span class="org-function-name">__post_init__</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">self</span><span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-operator">-&gt;</span> <span class="org-constant">None</span>:
+        <span class="org-keyword">if</span> <span class="org-keyword">not</span> <span class="org-builtin">isinstance</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">self</span>.artifacts, Mapping<span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-keyword">or</span> <span class="org-keyword">not</span> <span class="org-keyword">self</span>.artifacts:
+            <span class="org-keyword">raise</span> <span class="org-type">ValueError</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-string">"DiffusionIOSpec requires named artifacts"</span><span class="org-rainbow-delimiters-depth-1">)</span>
+        <span class="org-keyword">if</span> <span class="org-builtin">any</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">not</span> <span class="org-builtin">isinstance</span><span class="org-rainbow-delimiters-depth-2">(</span>name, <span class="org-builtin">str</span><span class="org-rainbow-delimiters-depth-2">)</span> <span class="org-keyword">or</span> <span class="org-keyword">not</span> <span class="org-builtin">isinstance</span><span class="org-rainbow-delimiters-depth-2">(</span>spec, MediaSpec<span class="org-rainbow-delimiters-depth-2">)</span> <span class="org-keyword">for</span> name, spec <span class="org-keyword">in</span> <span class="org-keyword">self</span>.artifacts.items<span class="org-rainbow-delimiters-depth-2">()</span><span class="org-rainbow-delimiters-depth-1">)</span>:
+            <span class="org-keyword">raise</span> <span class="org-type">TypeError</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-string">"DiffusionIOSpec requires artifact-name to MediaSpec declarations"</span><span class="org-rainbow-delimiters-depth-1">)</span>
+</code></pre>
+</div>
+
+<p>
+The <code>DiffusionIOSpec</code> maps a name to the corresponding semantic tensor, through <code>artifacts</code> field.
+</p>
+</div>
+</div>
+<div id="outline-container-org6909836" class="outline-4">
+<h4 id="org6909836"><span class="section-number-4">2.1.2.</span> Runtime Object <code>MediaArtifact</code></h4>
+<div class="outline-text-4" id="text-2-1-2">
+<p>
+<code>MediaArtifact(spec, data, context)</code> packs the metadata, the corresponding tensor, and <b>context</b>, which records <code>pipeline</code> and <code>request_id</code> for downstream debugging.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="org-type">@dataclass</span><span class="org-rainbow-delimiters-depth-1">(</span>frozen<span class="org-operator">=</span><span class="org-constant">True</span><span class="org-rainbow-delimiters-depth-1">)</span>
+<span class="org-keyword">class</span> <span class="org-type">MediaArtifact</span>:
+    <span class="org-doc">"""A named stream's declaration and one sample's tensor (no batch axis)."""</span>
+
+    spec: MediaSpec
+    data: torch.Tensor
+    <span class="org-variable-name">context</span>: <span class="org-builtin">str</span> <span class="org-operator">=</span> <span class="org-string">""</span>
+
+    <span class="org-keyword">def</span> <span class="org-function-name">validate</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">self</span>, <span class="org-operator">*</span>, context: <span class="org-builtin">str</span>, name: <span class="org-builtin">str</span><span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-operator">-&gt;</span> <span class="org-constant">None</span>: <span class="org-keyword">pass</span>
+    <span class="org-keyword">def</span> <span class="org-function-name">normalized</span><span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">self</span>, <span class="org-operator">*</span>, context: <span class="org-builtin">str</span>, name: <span class="org-builtin">str</span><span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-operator">-&gt;</span> MediaArtifact: <span class="org-keyword">pass</span>
+</code></pre>
+</div>
+
+<p>
+It has 2 methods. The <code>validate()</code> method is to check the validity of the metadata and tensor; the <code>normalized()</code> method is to <i>modify the underlying tensor to the required shape</i>.
+</p>
+</div>
+</div>
+<div id="outline-container-org7a9f5d6" class="outline-4">
+<h4 id="org7a9f5d6"><span class="section-number-4">2.1.3.</span> Validators and Selectors</h4>
+</div>
+</div>
+<div id="outline-container-org1d702ea" class="outline-3">
+<h3 id="org1d702ea"><span class="section-number-3">2.2.</span> Adapter Layer</h3>
+</div>
+
+<div id="outline-container-org93aba39" class="outline-3">
+<h3 id="org93aba39"><span class="section-number-3">2.3.</span> Rollout Parse Layer</h3>
+</div>
+
+<div id="outline-container-org848e191" class="outline-3">
+<h3 id="org848e191"><span class="section-number-3">2.4.</span> Transport Layer</h3>
+</div>
+
+<div id="outline-container-orgfb44f2a" class="outline-3">
+<h3 id="orgfb44f2a"><span class="section-number-3">2.5.</span> Reward Layer</h3>
+</div>
+
+<div id="outline-container-orgac1ad66" class="outline-3">
+<h3 id="orgac1ad66"><span class="section-number-3">2.6.</span> Export Layer</h3>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026-10-14 Wed</p>
+<p class="author">Author: ArcaLunar</p>
+</div>
+</body>
+</html>

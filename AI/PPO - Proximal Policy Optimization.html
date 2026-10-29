@@ -227,17 +227,17 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgde9367c">1. Motivation</a></li>
-<li><a href="#org0c6cfd4">2. Proximal Policy Optimization</a>
+<li><a href="#orgc318414">1. Motivation</a></li>
+<li><a href="#orgbfee653">2. Proximal Policy Optimization</a>
 <ul>
-<li><a href="#orgb0cb6e0">2.1. Generalized Advantage Estimation</a></li>
+<li><a href="#orgf47a325">2.1. Generalized Advantage Estimation</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgde9367c" class="outline-2">
-<h2 id="orgde9367c"><span class="section-number-2">1.</span> Motivation</h2>
+<div id="outline-container-orgc318414" class="outline-2">
+<h2 id="orgc318414"><span class="section-number-2">1.</span> Motivation</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 In traditional RL, we have state \(s_{t}\), action \(a_{t}\), reward \(r_{t}\) and policy \(\pi_{\theta}(a|s)\). We want to maximize the expected cumulative reward:
@@ -272,8 +272,8 @@ This comes the challenge: <span class="underline">a single gradient update could
 </p>
 </div>
 </div>
-<div id="outline-container-org0c6cfd4" class="outline-2">
-<h2 id="org0c6cfd4"><span class="section-number-2">2.</span> Proximal Policy Optimization</h2>
+<div id="outline-container-orgbfee653" class="outline-2">
+<h2 id="orgbfee653"><span class="section-number-2">2.</span> Proximal Policy Optimization</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Let&rsquo;s apply the <b>importance sampling</b> trick<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup>. Define importance weight
@@ -301,8 +301,8 @@ L^{\text{CLIP}}(\theta) = \mathbb{E}_{t}\left[ \min \left( w_{t}(\theta)\hat{A}_
 The key part is the clipping \([1-\epsilon, 1+\epsilon])\). Given \(\hat{A}_{t}\) could be both positive and negative, this clipping constrains \(\hat{A}_{t}\) within a narrow region.
 </p>
 </div>
-<div id="outline-container-orgb0cb6e0" class="outline-3">
-<h3 id="orgb0cb6e0"><span class="section-number-3">2.1.</span> Generalized Advantage Estimation</h3>
+<div id="outline-container-orgf47a325" class="outline-3">
+<h3 id="orgf47a325"><span class="section-number-3">2.1.</span> Generalized Advantage Estimation</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Monte-Carlo style estimation of advantage is

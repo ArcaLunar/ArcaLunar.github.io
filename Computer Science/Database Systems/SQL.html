@@ -5,8 +5,9 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SQL</title>
+<title>SQL: Structured Query Language</title>
 <meta name="author" content="ArcaLunar" />
+<meta name="description" content="SQL is designed for RDBMS (relational database management system)." />
 <meta name="generator" content="Org Mode" />
 <style type="text/css">
   #content { max-width: 60em; margin: auto; }
@@ -217,7 +218,390 @@
 <p class="site-nav"><a href="/">Blog</a> · <a href="/academic/">Academic</a></p>
 </div>
 <div id="content" class="content">
-<h1 class="title">SQL</h1>
+<h1 class="title">SQL: Structured Query Language</h1>
+<p class="article-desc">SQL is designed for RDBMS (relational database management system).</p>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org8ed4a62">1. Data Definition</a>
+<ul>
+<li><a href="#orgee8f9e3">1.1. Create Table</a></li>
+<li><a href="#orgb352c88">1.2. Remove Table</a></li>
+<li><a href="#org490414c">1.3. Modify Table</a></li>
+</ul>
+</li>
+<li><a href="#orgad841c8">2. Data Modification</a>
+<ul>
+<li><a href="#orge469ceb">2.1. Insert Records into a Table</a></li>
+<li><a href="#orgd1f25a2">2.2. Remove Records from Table</a></li>
+<li><a href="#orge028b1d">2.3. Update Records</a></li>
+</ul>
+</li>
+<li><a href="#orgaaaabb0">3. Query</a>
+<ul>
+<li><a href="#org16bb54f">3.1. Basic Selecting</a></li>
+<li><a href="#orga38df54">3.2. Operations on Selection</a></li>
+<li><a href="#org16d3575">3.3. Functions on Selection</a></li>
+</ul>
+</li>
+<li><a href="#orgc19e5a4">4. Nested Query</a>
+<ul>
+<li><a href="#org8fc715d">4.1. Nested Query Operator: <code>IN</code></a></li>
+<li><a href="#org90a8c87">4.2. Nested Query Operator: <code>ALL</code></a></li>
+<li><a href="#org1f62e65">4.3. Nested Query Operator: <code>SOME</code></a></li>
+<li><a href="#org5d776fc">4.4. Nested Query Operator: <code>EXISTS</code></a></li>
+</ul>
+</li>
+<li><a href="#orga126cb9">5. Set Operations</a>
+<ul>
+<li><a href="#org92f7efe">5.1. <code>Union, INTERSECT, EXCEPT</code></a></li>
+<li><a href="#org4f706e4">5.2. Merging Tables with <code>JOIN</code></a></li>
+<li><a href="#org5bbc82f">5.3. <code>NULL</code> values.</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<p>
+On top of the schema definition learned in <a href="Entity-Relationship Model.html#ID-8c17aca7-43e6-4445-9e71-00a39d8ce117">Entity-Relationship Model</a>, we can use SQL to create, modify, query, and view our database.
+</p>
+<div id="outline-container-org8ed4a62" class="outline-2">
+<h2 id="org8ed4a62"><span class="section-number-2">1.</span> Data Definition</h2>
+<div class="outline-text-2" id="text-1">
+</div>
+<div id="outline-container-orgee8f9e3" class="outline-3">
+<h3 id="orgee8f9e3"><span class="section-number-3">1.1.</span> Create Table</h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+We can use <code>CREATE TABLE</code> grammar.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">CREATE</span> <span class="org-keyword">TABLE</span> <span class="org-function-name">Owner</span>
+<span class="org-rainbow-delimiters-depth-1">(</span>
+  account_id <span class="org-type">VARCHAR</span><span class="org-rainbow-delimiters-depth-2">(</span>15<span class="org-rainbow-delimiters-depth-2">)</span>,
+  customer_id <span class="org-type">VARCHAR</span><span class="org-rainbow-delimiters-depth-2">(</span>15<span class="org-rainbow-delimiters-depth-2">)</span> <span class="org-keyword">NOT</span> <span class="org-keyword">NULL</span>,
+  <span class="org-keyword">PRIMARY</span> <span class="org-keyword">KEY</span> <span class="org-rainbow-delimiters-depth-2">(</span>account_id, customer_id<span class="org-rainbow-delimiters-depth-2">)</span>,
+  <span class="org-keyword">FOREIGN</span> <span class="org-keyword">KEY</span> <span class="org-rainbow-delimiters-depth-2">(</span>account_id<span class="org-rainbow-delimiters-depth-2">)</span> <span class="org-keyword">REFERENCES</span> Account<span class="org-rainbow-delimiters-depth-2">(</span>account_id<span class="org-rainbow-delimiters-depth-2">)</span>,
+  <span class="org-keyword">FOREIGN</span> <span class="org-keyword">KEY</span> <span class="org-rainbow-delimiters-depth-2">(</span>customer_id<span class="org-rainbow-delimiters-depth-2">)</span> <span class="org-keyword">REFERENCES</span> Customer<span class="org-rainbow-delimiters-depth-2">(</span>customer_id<span class="org-rainbow-delimiters-depth-2">)</span>
+<span class="org-rainbow-delimiters-depth-1">)</span>;
+</code></pre>
+</div>
+
+<p>
+Following the <code>CREATE TABLE</code> is the <i>table name</i>. Then all keys and corresponding attributes will be wrapped by paranthesis.
+</p>
+
+<p>
+To declare a column, type <i>field name</i> followed by <i>its type</i>. By appending <code>NOT NULL</code> to indicate the column cannot be a null value.
+</p>
+
+<p>
+<code>PRIMARY KEY</code> and <code>FOREIGN KEY</code> are constraints. <code>PRIMARY KEY</code> ensures <code>NOT NULL</code>.
+</p>
+</div>
+</div>
+<div id="outline-container-orgb352c88" class="outline-3">
+<h3 id="orgb352c88"><span class="section-number-3">1.2.</span> Remove Table</h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+Just simply <i>drop</i> it. But if this table is referenced via some constraints, the DBMS may reject the drop.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">DROP</span> <span class="org-keyword">TABLE</span> <span class="org-function-name">Branch</span>;
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org490414c" class="outline-3">
+<h3 id="org490414c"><span class="section-number-3">1.3.</span> Modify Table</h3>
+<div class="outline-text-3" id="text-1-3">
+<p>
+What it means by <i>modifying</i> the table, is to add or remove columns, or add constraints to the table, say, add a primary key or a foreign key.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-comment-delimiter">-- </span><span class="org-comment">Add column
+</span><span class="org-keyword">ALTER</span> <span class="org-keyword">TABLE</span> <span class="org-function-name">Branch</span> <span class="org-keyword">ADD</span> branch_phone <span class="org-type">VARCHAR</span><span class="org-rainbow-delimiters-depth-1">(</span>20<span class="org-rainbow-delimiters-depth-1">)</span>;
+
+<span class="org-comment-delimiter">-- </span><span class="org-comment">Remove a column
+</span><span class="org-keyword">ALTER</span> <span class="org-keyword">TABLE</span> <span class="org-function-name">Branch</span> <span class="org-keyword">DROP</span> branch_phone;
+
+<span class="org-comment-delimiter">-- </span><span class="org-comment">Add constraints: add primary key
+</span><span class="org-keyword">ALTER</span> <span class="org-keyword">TABLE</span> <span class="org-function-name">Branch</span> <span class="org-keyword">ADD</span> <span class="org-keyword">PRIMARY</span> <span class="org-keyword">KEY</span> <span class="org-rainbow-delimiters-depth-1">(</span>branch_id<span class="org-rainbow-delimiters-depth-1">)</span>;
+
+<span class="org-comment-delimiter">-- </span><span class="org-comment">Add constraints: add foreign key
+</span><span class="org-keyword">ALTER</span> <span class="org-keyword">TABLE</span> <span class="org-function-name">Branch</span> <span class="org-keyword">ADD</span> <span class="org-keyword">FOREIGN</span> <span class="org-keyword">KEY</span> <span class="org-rainbow-delimiters-depth-1">(</span>customer_id<span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-keyword">REFERENCES</span> Customer<span class="org-rainbow-delimiters-depth-1">(</span>customer_id<span class="org-rainbow-delimiters-depth-1">)</span>;
+</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgad841c8" class="outline-2">
+<h2 id="orgad841c8"><span class="section-number-2">2.</span> Data Modification</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-orge469ceb" class="outline-3">
+<h3 id="orge469ceb"><span class="section-number-3">2.1.</span> Insert Records into a Table</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+We can manually insert columns.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">INSERT</span> <span class="org-keyword">INTO</span> Branch <span class="org-keyword">VALUES</span>
+  <span class="org-rainbow-delimiters-depth-1">(</span>val_of_col1, val_of_col2, ...<span class="org-rainbow-delimiters-depth-1">)</span>,
+  <span class="org-rainbow-delimiters-depth-1">(</span>val_of_col1, val_of_col2, ...<span class="org-rainbow-delimiters-depth-1">)</span>;
+</code></pre>
+</div>
+
+<p>
+In MySQL, we can also use a file. Say, in the file <code>text.txt</code>, each record takes a whole line, columns are separated by <code>;</code>, then we can write the follow command to auto insert this file into DBMS.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code>LOAD <span class="org-keyword">DATA</span> <span class="org-keyword">LOCAL</span> INFILE <span class="org-string">'text.txt'</span>
+<span class="org-keyword">INTO</span> <span class="org-keyword">TABLE</span> Branch
+FIELDS TERMINATED <span class="org-keyword">BY</span> <span class="org-string">';'</span>
+LINES TERMINATED <span class="org-keyword">BY</span> <span class="org-string">'\n'</span>;
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd1f25a2" class="outline-3">
+<h3 id="orgd1f25a2"><span class="section-number-3">2.2.</span> Remove Records from Table</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+The idea if to use <code>WHERE</code> clause for conditioning.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">DELETE</span> <span class="org-keyword">FROM</span> Branch <span class="org-keyword">WHERE</span> field=<span class="org-string">'Central'</span>;
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orge028b1d" class="outline-3">
+<h3 id="orge028b1d"><span class="section-number-3">2.3.</span> Update Records</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+In the <code>SET</code> clause, we can also use arithmetics,
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">UPDATE</span> Branch
+<span class="org-keyword">SET</span> asset = asset * 1.05
+<span class="org-keyword">WHERE</span> branch_id = <span class="org-string">'B1'</span>;
+</code></pre>
+</div>
+
+<p>
+as well as if-else,
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">UPDATE</span> Account
+<span class="org-keyword">SET</span> balance = <span class="org-keyword">CASE</span>
+  <span class="org-keyword">WHEN</span> balance &lt; 500 <span class="org-keyword">THEN</span> balance * 1.05
+  <span class="org-keyword">ELSE</span> balance * 1.06
+  <span class="org-keyword">END</span>;
+</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgaaaabb0" class="outline-2">
+<h2 id="orgaaaabb0"><span class="section-number-2">3.</span> Query</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org16bb54f" class="outline-3">
+<h3 id="org16bb54f"><span class="section-number-3">3.1.</span> Basic Selecting</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+The <code>SELECT</code> clause lists the attributes desired in the results of a query. An asterisk denotes &ldquo;<i>all attributes</i>&rdquo;
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">SELECT</span> age, religion <span class="org-keyword">from</span> Customer;
+<span class="org-keyword">SELECT</span> * <span class="org-keyword">from</span> Customer;
+</code></pre>
+</div>
+
+<p>
+We can also perform arithmetics on attributes. The effect is equivalent to performing arithmetics to all values of that attribute.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">SELECT</span> load_id, amount/7.8 <span class="org-keyword">FROM</span> Loan;
+</code></pre>
+</div>
+
+<p>
+<b>Conditioning</b>. We may also use <code>WHERE</code> to condition, as well as <code>AND, OR, NOT</code> predicates.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-comment-delimiter">-- </span><span class="org-comment">For each loan, find out the name of the customer who borrowed the loan.
+</span><span class="org-keyword">SELECT</span> Borrower.load_id, Customer.<span class="org-keyword">name</span>
+<span class="org-keyword">FROM</span> Customer, Borrower
+<span class="org-keyword">WHERE</span> Customer.customer_id = Borrower.customer_id;
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orga38df54" class="outline-3">
+<h3 id="orga38df54"><span class="section-number-3">3.2.</span> Operations on Selection</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+<b>Rename</b>. We can use <code>AS</code> to signify the renamed attributes and the renamed tables
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">SELECT</span> <span class="org-keyword">DISTINCT</span> Branch.<span class="org-keyword">name</span> <span class="org-keyword">AS</span> <span class="org-string">'Branch name'</span>
+<span class="org-keyword">FROM</span> Branch, Loan
+<span class="org-keyword">WHERE</span> Branch.branch_id = Loan.branch_id;
+
+<span class="org-keyword">SELECT</span> <span class="org-keyword">DISTINCT</span> B.<span class="org-keyword">name</span> <span class="org-keyword">AS</span> <span class="org-string">'Branch name'</span>
+<span class="org-keyword">FROM</span> Branch B, Loan L
+<span class="org-keyword">WHERE</span> B.branch_id = L.branch_id;
+</code></pre>
+</div>
+
+<p>
+<b>Pattern Matching</b>. <code>LIKE</code> clause allows us to pattern matching: <code>%</code> matches any substring (can be null), <code>_</code> matches any single character. They are <b>case sensitive</b>.
+</p>
+</div>
+</div>
+<div id="outline-container-org16d3575" class="outline-3">
+<h3 id="org16d3575"><span class="section-number-3">3.3.</span> Functions on Selection</h3>
+<div class="outline-text-3" id="text-3-3">
+<p>
+To <b>order results</b>, we can explicitly set <code>ORDER BY</code>, the following snippet sort names in alphabetic order, then amount in descending order.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">SELECT</span> <span class="org-keyword">name</span>
+<span class="org-keyword">FROM</span> Customer
+<span class="org-keyword">ORDER</span> <span class="org-keyword">BY</span> <span class="org-keyword">name</span> <span class="org-keyword">ASC</span>, amount <span class="org-keyword">DESC</span>;
+<span class="org-comment-delimiter">-- </span><span class="org-comment">DESC for descending order.
+</span><span class="org-comment-delimiter">-- </span><span class="org-comment">ASC by default.
+</span><span class="org-comment-delimiter">-- </span><span class="org-comment">can have multiple sort keys</span>
+</code></pre>
+</div>
+
+<p>
+<b>Aggregation functions</b> take a collection of values as input and return a single value. For example, <code>AVG, SUM, MIN, MAX, COUNT</code>.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">SELECT</span> <span class="org-builtin">AVG</span><span class="org-rainbow-delimiters-depth-1">(</span>balance<span class="org-rainbow-delimiters-depth-1">)</span>
+<span class="org-keyword">FROM</span> Account
+<span class="org-keyword">WHERE</span> balance_id = <span class="org-string">'B2'</span>;
+
+<span class="org-keyword">SELECT</span> branch_id, <span class="org-builtin">AVG</span><span class="org-rainbow-delimiters-depth-1">(</span>balance<span class="org-rainbow-delimiters-depth-1">)</span>
+<span class="org-keyword">FROM</span> Account
+<span class="org-keyword">GROUP</span> <span class="org-keyword">BY</span> branch_id;
+</code></pre>
+</div>
+
+<p>
+The <code>HAVING</code> clause states a condition that applies to groups.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">SELECT</span> branch_id, <span class="org-builtin">AVG</span><span class="org-rainbow-delimiters-depth-1">(</span>balance<span class="org-rainbow-delimiters-depth-1">)</span>   <span class="org-comment-delimiter">-- </span><span class="org-comment">step 4
+</span><span class="org-keyword">FROM</span> Account                     <span class="org-comment-delimiter">-- </span><span class="org-comment">step 1
+</span><span class="org-keyword">GROUP</span> <span class="org-keyword">BY</span> branch_id;              <span class="org-comment-delimiter">-- </span><span class="org-comment">step 2
+</span><span class="org-keyword">HAVING</span> <span class="org-builtin">AVG</span><span class="org-rainbow-delimiters-depth-1">(</span>balance<span class="org-rainbow-delimiters-depth-1">)</span> &gt;= 650;      <span class="org-comment-delimiter">-- </span><span class="org-comment">step 3</span>
+</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgc19e5a4" class="outline-2">
+<h2 id="orgc19e5a4"><span class="section-number-2">4.</span> Nested Query</h2>
+<div class="outline-text-2" id="text-4">
+</div>
+<div id="outline-container-org8fc715d" class="outline-3">
+<h3 id="org8fc715d"><span class="section-number-3">4.1.</span> Nested Query Operator: <code>IN</code></h3>
+<div class="outline-text-3" id="text-4-1">
+<p>
+We can simply nest queries in <code>()</code>, connected by nested operators, e.g., <code>IN()</code>. <code>IN()</code> asks the value must <i>appear in the set</i> indicated by <code>()</code>.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-keyword">SELECT</span> E.<span class="org-keyword">name</span>
+<span class="org-keyword">FROM</span> Employee E
+<span class="org-keyword">WHERE</span> E.employee_id <span class="org-keyword">IN</span> <span class="org-rainbow-delimiters-depth-1">(</span>
+    <span class="org-keyword">SELECT</span> W.employee_id
+    <span class="org-keyword">FROM</span> Works_in W
+    <span class="org-keyword">WHERE</span> W.department_id = 1
+<span class="org-rainbow-delimiters-depth-1">)</span>;
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org90a8c87" class="outline-3">
+<h3 id="org90a8c87"><span class="section-number-3">4.2.</span> Nested Query Operator: <code>ALL</code></h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+Operator <code>ALL()</code> asks the value of the column must satisfy all conditions.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sql"><code><span class="org-comment-delimiter">-- </span><span class="org-comment">Find the names of departments whose budget is greater than the budget of every department where employee 4 has worked.
+</span><span class="org-keyword">SELECT</span> D.<span class="org-keyword">name</span>
+<span class="org-keyword">FROM</span> Department D
+<span class="org-keyword">WHERE</span> D.budget &gt; <span class="org-keyword">ALL</span> <span class="org-rainbow-delimiters-depth-1">(</span>
+    <span class="org-keyword">SELECT</span> D2.budget
+    <span class="org-keyword">FROM</span> Department D2
+    <span class="org-keyword">WHERE</span> D2.department_id <span class="org-keyword">IN</span> <span class="org-rainbow-delimiters-depth-2">(</span>
+        <span class="org-keyword">SELECT</span> W.department_id
+        <span class="org-keyword">FROM</span> Works_in W
+        <span class="org-keyword">WHERE</span> W.employee_id = 4
+    <span class="org-rainbow-delimiters-depth-2">)</span>
+<span class="org-rainbow-delimiters-depth-1">)</span>;
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org1f62e65" class="outline-3">
+<h3 id="org1f62e65"><span class="section-number-3">4.3.</span> Nested Query Operator: <code>SOME</code></h3>
+<div class="outline-text-3" id="text-4-3">
+<p>
+Similar to <code>ALL()</code>, but only requires at least one satisfaction. <span class="underline">If the nested query result is empty, the <code>SOME()</code> will return false</span>.
+</p>
+</div>
+</div>
+<div id="outline-container-org5d776fc" class="outline-3">
+<h3 id="org5d776fc"><span class="section-number-3">4.4.</span> Nested Query Operator: <code>EXISTS</code></h3>
+<div class="outline-text-3" id="text-4-4">
+<p>
+Tests whether a subquery returns at least one row.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orga126cb9" class="outline-2">
+<h2 id="orga126cb9"><span class="section-number-2">5.</span> Set Operations</h2>
+<div class="outline-text-2" id="text-5">
+</div>
+<div id="outline-container-org92f7efe" class="outline-3">
+<h3 id="org92f7efe"><span class="section-number-3">5.1.</span> <code>Union, INTERSECT, EXCEPT</code></h3>
+</div>
+
+<div id="outline-container-org4f706e4" class="outline-3">
+<h3 id="org4f706e4"><span class="section-number-3">5.2.</span> Merging Tables with <code>JOIN</code></h3>
+</div>
+
+
+
+<div id="outline-container-org5bbc82f" class="outline-3">
+<h3 id="org5bbc82f"><span class="section-number-3">5.3.</span> <code>NULL</code> values.</h3>
+</div>
+</div>
 </div>
 <div id="postamble" class="status">
 <p class="date">Date: 2026-09-29 Tue</p>

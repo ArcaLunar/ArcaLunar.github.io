@@ -226,76 +226,76 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org26d4e73">1. Preliminary Definitions of RL Modeling for LRMs</a>
+<li><a href="#orgf15315c">1. Preliminary Definitions of RL Modeling for LRMs</a>
 <ul>
-<li><a href="#org1edd207">1.1. Reinforcement Learning</a></li>
-<li><a href="#orge4dee1f">1.2. Frontier Models</a></li>
+<li><a href="#org95ecd68">1.1. Reinforcement Learning</a></li>
+<li><a href="#orge193dac">1.2. Frontier Models</a></li>
 </ul>
 </li>
-<li><a href="#orgbf92280">2. Foundational Components of RL for LRMs</a>
+<li><a href="#orga0938ea">2. Foundational Components of RL for LRMs</a>
 <ul>
-<li><a href="#org072964d">2.1. Reward Design</a>
+<li><a href="#org8c828b2">2.1. Reward Design</a>
 <ul>
-<li><a href="#orga7ac345">2.1.1. Verifiable Rewards</a></li>
-<li><a href="#org0059902">2.1.2. Generative Rewards</a></li>
-<li><a href="#org9b870fa">2.1.3. Dense Rewards</a></li>
-<li><a href="#orge5ae076">2.1.4. Unsupervised Rewards</a></li>
-<li><a href="#org107ea60">2.1.5. Reward Shaping</a></li>
+<li><a href="#orgcdceb16">2.1.1. Verifiable Rewards</a></li>
+<li><a href="#org5c96713">2.1.2. Generative Rewards</a></li>
+<li><a href="#org6ac727c">2.1.3. Dense Rewards</a></li>
+<li><a href="#org142d58d">2.1.4. Unsupervised Rewards</a></li>
+<li><a href="#orgfe0d529">2.1.5. Reward Shaping</a></li>
 </ul>
 </li>
-<li><a href="#orgadfaebb">2.2. Policy Optimization</a>
+<li><a href="#orgf9475a3">2.2. Policy Optimization</a>
 <ul>
-<li><a href="#org56031c4">2.2.1. Policy Gradient Objective</a></li>
-<li><a href="#org6655f61">2.2.2. Critic-based Algorithms</a></li>
-<li><a href="#orgf2d03b8">2.2.3. Critic-Free Algorithms</a></li>
-<li><a href="#orgb10b250">2.2.4. Off-Policy Optimization</a></li>
-<li><a href="#org0cd31ce">2.2.5. Regularization Objectives</a></li>
+<li><a href="#org601cd7b">2.2.1. Policy Gradient Objective</a></li>
+<li><a href="#orgd83403a">2.2.2. Critic-based Algorithms</a></li>
+<li><a href="#org85001ee">2.2.3. Critic-Free Algorithms</a></li>
+<li><a href="#orgf9ca698">2.2.4. Off-Policy Optimization</a></li>
+<li><a href="#org106444e">2.2.5. Regularization Objectives</a></li>
 </ul>
 </li>
-<li><a href="#org3fb919f">2.3. Sampling Strategies</a>
+<li><a href="#org33b4757">2.3. Sampling Strategies</a>
 <ul>
-<li><a href="#org3760c21">2.3.1. Dynamic and Structured Sampling</a></li>
-<li><a href="#org18351f9">2.3.2. Sampling Hyper Parameters</a></li>
+<li><a href="#org1e733e5">2.3.1. Dynamic and Structured Sampling</a></li>
+<li><a href="#org6c20e37">2.3.2. Sampling Hyper Parameters</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org187eeaf">3. Problems in RL for LRMs</a>
+<li><a href="#org2d00e7d">3. Problems in RL for LRMs</a>
 <ul>
-<li><a href="#org9559f4e">3.1. Role of RL</a></li>
-<li><a href="#org69f354d">3.2. RL vs. SFT</a></li>
-<li><a href="#org1e99db9">3.3. Model Priors</a></li>
-<li><a href="#org16780b2">3.4. Training Recipes</a></li>
-<li><a href="#org722d3a4">3.5. Reward Definitions</a></li>
+<li><a href="#org2137187">3.1. Role of RL</a></li>
+<li><a href="#orgacd886b">3.2. RL vs. SFT</a></li>
+<li><a href="#org7d46dc5">3.3. Model Priors</a></li>
+<li><a href="#org6a2ac53">3.4. Training Recipes</a></li>
+<li><a href="#org7a8bcd8">3.5. Reward Definitions</a></li>
 </ul>
 </li>
-<li><a href="#orgefdc589">4. Training Resources for RL</a>
+<li><a href="#orge9a724d">4. Training Resources for RL</a>
 <ul>
-<li><a href="#orgd061f80">4.1. Static Corpus</a></li>
-<li><a href="#org4e4f974">4.2. Dynamic Environments</a></li>
-<li><a href="#org360826a">4.3. Training Infrastructure</a></li>
+<li><a href="#orgf23b2dd">4.1. Static Corpus</a></li>
+<li><a href="#org2ac4fd2">4.2. Dynamic Environments</a></li>
+<li><a href="#org0b8476d">4.3. Training Infrastructure</a></li>
 </ul>
 </li>
-<li><a href="#org0afff3c">5. Application of RL</a></li>
-<li><a href="#orgf06f264">6. Future Directions in RL for Language Models</a></li>
+<li><a href="#org2d603c4">5. Application of RL</a></li>
+<li><a href="#orgc9dd4ae">6. Future Directions in RL for Language Models</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org26d4e73" class="outline-2">
-<h2 id="org26d4e73"><span class="section-number-2">1.</span> Preliminary Definitions of RL Modeling for LRMs</h2>
+<div id="outline-container-orgf15315c" class="outline-2">
+<h2 id="orgf15315c"><span class="section-number-2">1.</span> Preliminary Definitions of RL Modeling for LRMs</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 We quickly go through the basic components of RL, and describe how language models can be adapted into the RL framework.
 </p>
 
 
-<div id="orgc8f090a" class="figure">
+<div id="org6fd35f4" class="figure">
 <p><img src="/.assets/rl/rl-llm.png" alt="rl-llm.png" />
 </p>
 </div>
 </div>
-<div id="outline-container-org1edd207" class="outline-3">
-<h3 id="org1edd207"><span class="section-number-3">1.1.</span> Reinforcement Learning</h3>
+<div id="outline-container-org95ecd68" class="outline-3">
+<h3 id="org95ecd68"><span class="section-number-3">1.1.</span> Reinforcement Learning</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 RL is a general framework for <i>sequential decision making</i>, in which an <i>agent</i> interacts with an <i>environment</i> by taking <i>actions</i> to <i>maximize cumulative reward</i>. The main components include state space \(\mathcal{S}\), action space \(\mathcal{A}\), transition function \( \mathcal{P}:\mathcal{S}\times\mathcal{A}\mapsto\mathcal{S} \), reward function \( R:\mathcal{S}\times\mathcal{A}\mapsto \mathbb{R} \), and a discounting factor \( \gamma \in [0,1] \).
@@ -334,8 +334,8 @@ In practice, we usually have a reference policy \(\pi_{ref}\) for model regulari
 </p>
 </div>
 </div>
-<div id="outline-container-orge4dee1f" class="outline-3">
-<h3 id="orge4dee1f"><span class="section-number-3">1.2.</span> Frontier Models</h3>
+<div id="outline-container-orge193dac" class="outline-3">
+<h3 id="orge193dac"><span class="section-number-3">1.2.</span> Frontier Models</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 There are 3 major directions: LRMs, agentic LRMs and multimodal LRMs.
@@ -343,23 +343,23 @@ There are 3 major directions: LRMs, agentic LRMs and multimodal LRMs.
 </div>
 </div>
 </div>
-<div id="outline-container-orgbf92280" class="outline-2">
-<h2 id="orgbf92280"><span class="section-number-2">2.</span> Foundational Components of RL for LRMs</h2>
+<div id="outline-container-orga0938ea" class="outline-2">
+<h2 id="orga0938ea"><span class="section-number-2">2.</span> Foundational Components of RL for LRMs</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org072964d" class="outline-3">
-<h3 id="org072964d"><span class="section-number-3">2.1.</span> Reward Design</h3>
+<div id="outline-container-org8c828b2" class="outline-3">
+<h3 id="org8c828b2"><span class="section-number-3">2.1.</span> Reward Design</h3>
 <div class="outline-text-3" id="text-2-1">
 </div>
-<div id="outline-container-orga7ac345" class="outline-4">
-<h4 id="orga7ac345"><span class="section-number-4">2.1.1.</span> Verifiable Rewards</h4>
+<div id="outline-container-orgcdceb16" class="outline-4">
+<h4 id="orgcdceb16"><span class="section-number-4">2.1.1.</span> Verifiable Rewards</h4>
 <div class="outline-text-4" id="text-2-1-1">
 <p>
 Only tasks <b>comparatively easy to verify</b> benefit from outcome-based RL algorithms. Tasks lacking fast or objective verification remain challenging for outcome-based RL.
 </p>
 </div>
 <ol class="org-ol">
-<li><a id="orgdacdac2"></a>Rule-based Rewards<br />
+<li><a id="orgb12869a"></a>Rule-based Rewards<br />
 <div class="outline-text-5" id="text-2-1-1-1">
 <p>
 In rule-based rewards method, we usually have a programmatic verifier. They provide <b>binary and checkable</b> signals in domains with objectively verifiable outcomes, for example, coding and mathematics, thus improving models&rsquo; performance in these 2 fields through <b>accuracy and format checks</b>.
@@ -371,7 +371,7 @@ In rule-based rewards method, we usually have a programmatic verifier. They prov
 </ul>
 </div>
 </li>
-<li><a id="orgd850d75"></a>Rule-based Verifiers<br />
+<li><a id="org528b247"></a>Rule-based Verifiers<br />
 <div class="outline-text-5" id="text-2-1-1-2">
 <p>
 Usually rely on a large collection of predefined equivalent rules to check if the generated answer matches the ground truth.
@@ -380,8 +380,8 @@ Usually rely on a large collection of predefined equivalent rules to check if th
 </li>
 </ol>
 </div>
-<div id="outline-container-org0059902" class="outline-4">
-<h4 id="org0059902"><span class="section-number-4">2.1.2.</span> Generative Rewards</h4>
+<div id="outline-container-org5c96713" class="outline-4">
+<h4 id="org5c96713"><span class="section-number-4">2.1.2.</span> Generative Rewards</h4>
 <div class="outline-text-4" id="text-2-1-2">
 <blockquote>
 <p>
@@ -390,14 +390,14 @@ Generative reward models (GenRMs) extend RL to <i>subjective, non-verifiable</i>
 </blockquote>
 </div>
 <ol class="org-ol">
-<li><a id="orgc6a639e"></a>Model-based Verifiers for Verifiable Tasks<br />
+<li><a id="orgbde8fc6"></a>Model-based Verifiers for Verifiable Tasks<br />
 <div class="outline-text-5" id="text-2-1-2-1">
 <p>
 Use model to evaluate model&rsquo;s free-form output with reference answer. This technique is adopted in augmenting existing rule-based systems, as well as multi-domain veirifiers that handles diverse data types and reasoning tasks.
 </p>
 </div>
 </li>
-<li><a id="org574e9c1"></a>Generative Rewards for Non-Verifiable Tasks<br />
+<li><a id="org6843a91"></a>Generative Rewards for Non-Verifiable Tasks<br />
 <div class="outline-text-5" id="text-2-1-2-2">
 <p>
 AKA <i>assessment-based GenRMs</i>, which can be roughly categorized into:
@@ -423,109 +423,109 @@ AKA <i>assessment-based GenRMs</i>, which can be roughly categorized into:
 </li>
 </ol>
 </div>
-<div id="outline-container-org9b870fa" class="outline-4">
-<h4 id="org9b870fa"><span class="section-number-4">2.1.3.</span> Dense Rewards</h4>
+<div id="outline-container-org6ac727c" class="outline-4">
+<h4 id="org6ac727c"><span class="section-number-4">2.1.3.</span> Dense Rewards</h4>
 <div class="outline-text-4" id="text-2-1-3">
 <p>
 Dense rewards provide fine-grained credit assignment and improve training efficiency and optimization stability in RL. However, <i>scaling</i> remains challenging for open-domain tasks due to difficulty in defining dense rewards or using verifiers.
 </p>
 </div>
 </div>
-<div id="outline-container-orge5ae076" class="outline-4">
-<h4 id="orge5ae076"><span class="section-number-4">2.1.4.</span> Unsupervised Rewards</h4>
+<div id="outline-container-org142d58d" class="outline-4">
+<h4 id="org142d58d"><span class="section-number-4">2.1.4.</span> Unsupervised Rewards</h4>
 <div class="outline-text-4" id="text-2-1-4">
 <p>
 Unsupervised rewards eliminate human annotation bottleneck, making reward signal generation scalable. Main approaches either from <i>model&rsquo;s own processes</i> (output consistency, internal confidence, self-generated knowledge), or from <i>automated external sources</i> (heuristics, data corpora).
 </p>
 </div>
 </div>
-<div id="outline-container-org107ea60" class="outline-4">
-<h4 id="org107ea60"><span class="section-number-4">2.1.5.</span> Reward Shaping</h4>
+<div id="outline-container-orgfe0d529" class="outline-4">
+<h4 id="orgfe0d529"><span class="section-number-4">2.1.5.</span> Reward Shaping</h4>
 </div>
 </div>
-<div id="outline-container-orgadfaebb" class="outline-3">
-<h3 id="orgadfaebb"><span class="section-number-3">2.2.</span> Policy Optimization</h3>
+<div id="outline-container-orgf9475a3" class="outline-3">
+<h3 id="orgf9475a3"><span class="section-number-3">2.2.</span> Policy Optimization</h3>
 <div class="outline-text-3" id="text-2-2">
 </div>
-<div id="outline-container-org56031c4" class="outline-4">
-<h4 id="org56031c4"><span class="section-number-4">2.2.1.</span> Policy Gradient Objective</h4>
+<div id="outline-container-org601cd7b" class="outline-4">
+<h4 id="org601cd7b"><span class="section-number-4">2.2.1.</span> Policy Gradient Objective</h4>
 </div>
 
-<div id="outline-container-org6655f61" class="outline-4">
-<h4 id="org6655f61"><span class="section-number-4">2.2.2.</span> Critic-based Algorithms</h4>
+<div id="outline-container-orgd83403a" class="outline-4">
+<h4 id="orgd83403a"><span class="section-number-4">2.2.2.</span> Critic-based Algorithms</h4>
 </div>
 
-<div id="outline-container-orgf2d03b8" class="outline-4">
-<h4 id="orgf2d03b8"><span class="section-number-4">2.2.3.</span> Critic-Free Algorithms</h4>
+<div id="outline-container-org85001ee" class="outline-4">
+<h4 id="org85001ee"><span class="section-number-4">2.2.3.</span> Critic-Free Algorithms</h4>
 </div>
 
-<div id="outline-container-orgb10b250" class="outline-4">
-<h4 id="orgb10b250"><span class="section-number-4">2.2.4.</span> Off-Policy Optimization</h4>
+<div id="outline-container-orgf9ca698" class="outline-4">
+<h4 id="orgf9ca698"><span class="section-number-4">2.2.4.</span> Off-Policy Optimization</h4>
 </div>
 
-<div id="outline-container-org0cd31ce" class="outline-4">
-<h4 id="org0cd31ce"><span class="section-number-4">2.2.5.</span> Regularization Objectives</h4>
+<div id="outline-container-org106444e" class="outline-4">
+<h4 id="org106444e"><span class="section-number-4">2.2.5.</span> Regularization Objectives</h4>
 </div>
 </div>
-<div id="outline-container-org3fb919f" class="outline-3">
-<h3 id="org3fb919f"><span class="section-number-3">2.3.</span> Sampling Strategies</h3>
+<div id="outline-container-org33b4757" class="outline-3">
+<h3 id="org33b4757"><span class="section-number-3">2.3.</span> Sampling Strategies</h3>
 <div class="outline-text-3" id="text-2-3">
 </div>
-<div id="outline-container-org3760c21" class="outline-4">
-<h4 id="org3760c21"><span class="section-number-4">2.3.1.</span> Dynamic and Structured Sampling</h4>
+<div id="outline-container-org1e733e5" class="outline-4">
+<h4 id="org1e733e5"><span class="section-number-4">2.3.1.</span> Dynamic and Structured Sampling</h4>
 </div>
 
-<div id="outline-container-org18351f9" class="outline-4">
-<h4 id="org18351f9"><span class="section-number-4">2.3.2.</span> Sampling Hyper Parameters</h4>
+<div id="outline-container-org6c20e37" class="outline-4">
+<h4 id="org6c20e37"><span class="section-number-4">2.3.2.</span> Sampling Hyper Parameters</h4>
 </div>
 </div>
 </div>
-<div id="outline-container-org187eeaf" class="outline-2">
-<h2 id="org187eeaf"><span class="section-number-2">3.</span> Problems in RL for LRMs</h2>
+<div id="outline-container-org2d00e7d" class="outline-2">
+<h2 id="org2d00e7d"><span class="section-number-2">3.</span> Problems in RL for LRMs</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org9559f4e" class="outline-3">
-<h3 id="org9559f4e"><span class="section-number-3">3.1.</span> Role of RL</h3>
+<div id="outline-container-org2137187" class="outline-3">
+<h3 id="org2137187"><span class="section-number-3">3.1.</span> Role of RL</h3>
 </div>
 
-<div id="outline-container-org69f354d" class="outline-3">
-<h3 id="org69f354d"><span class="section-number-3">3.2.</span> RL vs. SFT</h3>
+<div id="outline-container-orgacd886b" class="outline-3">
+<h3 id="orgacd886b"><span class="section-number-3">3.2.</span> RL vs. SFT</h3>
 </div>
 
-<div id="outline-container-org1e99db9" class="outline-3">
-<h3 id="org1e99db9"><span class="section-number-3">3.3.</span> Model Priors</h3>
+<div id="outline-container-org7d46dc5" class="outline-3">
+<h3 id="org7d46dc5"><span class="section-number-3">3.3.</span> Model Priors</h3>
 </div>
 
-<div id="outline-container-org16780b2" class="outline-3">
-<h3 id="org16780b2"><span class="section-number-3">3.4.</span> Training Recipes</h3>
+<div id="outline-container-org6a2ac53" class="outline-3">
+<h3 id="org6a2ac53"><span class="section-number-3">3.4.</span> Training Recipes</h3>
 </div>
 
-<div id="outline-container-org722d3a4" class="outline-3">
-<h3 id="org722d3a4"><span class="section-number-3">3.5.</span> Reward Definitions</h3>
+<div id="outline-container-org7a8bcd8" class="outline-3">
+<h3 id="org7a8bcd8"><span class="section-number-3">3.5.</span> Reward Definitions</h3>
 </div>
 </div>
-<div id="outline-container-orgefdc589" class="outline-2">
-<h2 id="orgefdc589"><span class="section-number-2">4.</span> Training Resources for RL</h2>
+<div id="outline-container-orge9a724d" class="outline-2">
+<h2 id="orge9a724d"><span class="section-number-2">4.</span> Training Resources for RL</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-orgd061f80" class="outline-3">
-<h3 id="orgd061f80"><span class="section-number-3">4.1.</span> Static Corpus</h3>
+<div id="outline-container-orgf23b2dd" class="outline-3">
+<h3 id="orgf23b2dd"><span class="section-number-3">4.1.</span> Static Corpus</h3>
 </div>
 
-<div id="outline-container-org4e4f974" class="outline-3">
-<h3 id="org4e4f974"><span class="section-number-3">4.2.</span> Dynamic Environments</h3>
+<div id="outline-container-org2ac4fd2" class="outline-3">
+<h3 id="org2ac4fd2"><span class="section-number-3">4.2.</span> Dynamic Environments</h3>
 </div>
 
-<div id="outline-container-org360826a" class="outline-3">
-<h3 id="org360826a"><span class="section-number-3">4.3.</span> Training Infrastructure</h3>
+<div id="outline-container-org0b8476d" class="outline-3">
+<h3 id="org0b8476d"><span class="section-number-3">4.3.</span> Training Infrastructure</h3>
 </div>
 </div>
-<div id="outline-container-org0afff3c" class="outline-2">
-<h2 id="org0afff3c"><span class="section-number-2">5.</span> Application of RL</h2>
+<div id="outline-container-org2d603c4" class="outline-2">
+<h2 id="org2d603c4"><span class="section-number-2">5.</span> Application of RL</h2>
 </div>
 
-<div id="outline-container-orgf06f264" class="outline-2">
-<h2 id="orgf06f264"><span class="section-number-2">6.</span> Future Directions in RL for Language Models</h2>
+<div id="outline-container-orgc9dd4ae" class="outline-2">
+<h2 id="orgc9dd4ae"><span class="section-number-2">6.</span> Future Directions in RL for Language Models</h2>
 <div class="outline-text-2" id="text-6">
 </div>
 </div>

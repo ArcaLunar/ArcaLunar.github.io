@@ -226,10 +226,10 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org93b92d3">1. Token Classes</a></li>
-<li><a href="#org5888ef7">2. Regular Languages</a>
+<li><a href="#org9d3e4a5">1. Token Classes</a></li>
+<li><a href="#org8bc982c">2. Regular Languages</a>
 <ul>
-<li><a href="#org3b808af">2.1. Formal Languages</a></li>
+<li><a href="#org4726999">2.1. Formal Languages</a></li>
 </ul>
 </li>
 </ul>
@@ -238,8 +238,8 @@
 <p>
 Lexical analysis is about &ldquo;classify program substrings according to their role&rdquo; and then &ldquo;communicate tokens to the parser&rdquo;
 </p>
-<div id="outline-container-org93b92d3" class="outline-2">
-<h2 id="org93b92d3"><span class="section-number-2">1.</span> Token Classes</h2>
+<div id="outline-container-org9d3e4a5" class="outline-2">
+<h2 id="org9d3e4a5"><span class="section-number-2">1.</span> Token Classes</h2>
 <div class="outline-text-2" id="text-1">
 <dl class="org-dl">
 <dt>Token class</dt><dd>A token class corresponds to a set of strings, following a certain rule.</dd>
@@ -263,8 +263,8 @@ If we do a left-to-right scan for lexical analysis, then <code>lookahead</code> 
 </p>
 </div>
 </div>
-<div id="outline-container-org5888ef7" class="outline-2">
-<h2 id="org5888ef7"><span class="section-number-2">2.</span> Regular Languages</h2>
+<div id="outline-container-org8bc982c" class="outline-2">
+<h2 id="org8bc982c"><span class="section-number-2">2.</span> Regular Languages</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Regular languages (regular expressions) are used to identify token classes. Regex can be constructed by atomic regex (single character and epsilon) and compound operators (union, concat, iteration).
@@ -277,8 +277,8 @@ Regular languages (regular expressions) are used to identify token classes. Rege
 <li>iteration: \(A^\ast=\cup_{i\ge 0} A^i\), where \(A^i\) means concat \(A\) to itself by \(i\) times.</li>
 </ul>
 </div>
-<div id="outline-container-org3b808af" class="outline-3">
-<h3 id="org3b808af"><span class="section-number-3">2.1.</span> Formal Languages</h3>
+<div id="outline-container-org4726999" class="outline-3">
+<h3 id="org4726999"><span class="section-number-3">2.1.</span> Formal Languages</h3>
 <div class="outline-text-3" id="text-2-1">
 <dl class="org-dl">
 <dt>Formal language</dt><dd>Let \(\Sigma\) be a set of characters. A language over \(\Sigma\) is a set of strings of characters drawn from \(\Sigma\).</dd>

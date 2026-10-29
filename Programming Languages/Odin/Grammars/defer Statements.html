@@ -5,7 +5,8 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>defer Statements</title>
+<title>~defer~ Statements</title>
+<meta name="description" content="~defer~ statement has (kind of) become a standard design in C-alternatives for manual resource management. Compared to C, we can write defer early to prevent from leakage." />
 <meta name="generator" content="Org Mode" />
 <style type="text/css">
   #content { max-width: 60em; margin: auto; }
@@ -216,7 +217,8 @@
 <p class="site-nav"><a href="/">Blog</a> · <a href="/academic/">Academic</a></p>
 </div>
 <div id="content" class="content">
-<h1 class="title">defer Statements</h1>
+<h1 class="title"><code>defer</code> Statements</h1>
+<p class="article-desc"><code>defer</code> statement has (kind of) become a standard design in C-alternatives for manual resource management. Compared to C, we can write defer early to prevent from leakage.</p>
 <p>
 Sometimes you create something that needs to be destroyed at the end of the scope. Rather than manually putting the code that handles this destruction at the end of the scope, you can instead use <code>defer</code>. This means that you can write some code in the middle of a scope and slap <code>defer</code> in front of it, making it actually happen at the end of the scope.
 </p>
@@ -241,7 +243,23 @@ Sometimes you create something that needs to be destroyed at the end of the scop
 </div>
 
 <p>
-<code>defer</code> statement is happened after returning from procedure.
+In addition, we may also defer a whole block, or defer conditionally using <code>if</code>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-odin"><code><span class="org-variable-use">defer</span> <span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">{</span></span>
+    <span class="org-function-call">foo</span><span class="org-punctuation"><span class="org-rainbow-delimiters-depth-2">()</span></span>
+    <span class="org-variable-use">bar</span><span class="org-punctuation"><span class="org-rainbow-delimiters-depth-2">()</span></span>
+<span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">}</span></span>
+
+<span class="org-variable-use">defer</span> <span class="org-keyword">if</span> <span class="org-variable-use">cond</span> <span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">{</span></span>
+    <span class="org-function-call">do_sth</span><span class="org-punctuation"><span class="org-rainbow-delimiters-depth-2">()</span></span>
+<span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">}</span></span>
+</code></pre>
+</div>
+
+<p>
+<b>NOTE</b>: <code>defer</code> statement is happened after exiting from procedure (the value has already been returned).
 </p>
 </div>
 <div id="postamble" class="status">

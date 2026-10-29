@@ -227,34 +227,34 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgba5052d">1. Motivation</a></li>
-<li><a href="#org90479f1">2. Latent Diffusion Models</a>
+<li><a href="#org76f7bf9">1. Motivation</a></li>
+<li><a href="#orge6136b3">2. Latent Diffusion Models</a>
 <ul>
-<li><a href="#org1cb3faf">2.1. Stage One: Encoder and Decoder</a></li>
-<li><a href="#org242e93c">2.2. Stage Two: Diffusion in Latent Space</a></li>
-<li><a href="#orgfd38e56">2.3. Flexible Multimodal Conditioning via Cross-Attention</a></li>
+<li><a href="#orgc115902">2.1. Stage One: Encoder and Decoder</a></li>
+<li><a href="#org57f4a0c">2.2. Stage Two: Diffusion in Latent Space</a></li>
+<li><a href="#org40f8dae">2.3. Flexible Multimodal Conditioning via Cross-Attention</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgba5052d" class="outline-2">
-<h2 id="orgba5052d"><span class="section-number-2">1.</span> Motivation</h2>
+<div id="outline-container-org76f7bf9" class="outline-2">
+<h2 id="org76f7bf9"><span class="section-number-2">1.</span> Motivation</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Directly training and predicting in pixel space is computationally expensive. Therefore, a natural flow is to try training and predicting in a <i>lower-dimensional space</i>.
 </p>
 </div>
 </div>
-<div id="outline-container-org90479f1" class="outline-2">
-<h2 id="org90479f1"><span class="section-number-2">2.</span> Latent Diffusion Models</h2>
+<div id="outline-container-orge6136b3" class="outline-2">
+<h2 id="orge6136b3"><span class="section-number-2">2.</span> Latent Diffusion Models</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Given the motivation and observations, LDMs adopts a two-stage solution. In the first stage, an encoder-decoder pair is trained to connect latent space and pixel space. In the second stage, a diffusion model is trained to operate in the learned latent space.
 </p>
 </div>
-<div id="outline-container-org1cb3faf" class="outline-3">
-<h3 id="org1cb3faf"><span class="section-number-3">2.1.</span> Stage One: Encoder and Decoder</h3>
+<div id="outline-container-orgc115902" class="outline-3">
+<h3 id="orgc115902"><span class="section-number-3">2.1.</span> Stage One: Encoder and Decoder</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 An image \(x \in \mathbb{R}^{H\times W\times 3}\) is encoded by an encoder \(\mathcal{E}\) into a lower-dimensional latent representation \(z = \mathcal{E}(x) \in \mathbb{R}^{h \times w \times c}\) by a factor \(f = H/h = W/w = 2^{m}\) where \(m \in \mathbb{N}\).
@@ -273,16 +273,16 @@ The training objective involves a <i>perceptual loss</i> and a <i>patch-based ad
 </p>
 </div>
 </div>
-<div id="outline-container-org242e93c" class="outline-3">
-<h3 id="org242e93c"><span class="section-number-3">2.2.</span> Stage Two: Diffusion in Latent Space</h3>
+<div id="outline-container-org57f4a0c" class="outline-3">
+<h3 id="org57f4a0c"><span class="section-number-3">2.2.</span> Stage Two: Diffusion in Latent Space</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 At this stage, it&rsquo;s just applying diffusion technique in the learned latent space, as normal pixel space do. More specifically, it&rsquo;s denoising Gaussian noise \(z_{T}\) to image latent \(z_{0}\). The authors uses U-Net here to predict the denoised noise from the input latent, as the original DDPM do.
 </p>
 </div>
 </div>
-<div id="outline-container-orgfd38e56" class="outline-3">
-<h3 id="orgfd38e56"><span class="section-number-3">2.3.</span> Flexible Multimodal Conditioning via Cross-Attention</h3>
+<div id="outline-container-org40f8dae" class="outline-3">
+<h3 id="org40f8dae"><span class="section-number-3">2.3.</span> Flexible Multimodal Conditioning via Cross-Attention</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Maybe we can discuss a little bit about multimodal conditioning in latent space. The conditioning could be text (e.g., tasks like generating images from text prompts), images (e.g., image editing), etc.

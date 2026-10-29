@@ -221,16 +221,16 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org4cc3007">1. Android.Room</a>
+<li><a href="#orge4416e6">1. Android.Room</a>
 <ul>
-<li><a href="#orgb8976b3">1.1. Setup</a></li>
-<li><a href="#org2384916">1.2. Primary Components&nbsp;&nbsp;&nbsp<span class="tag"><span class="ATTACH">ATTACH</span></span></a></li>
-<li><a href="#org4115b5f">1.3. Sample Implementation</a>
+<li><a href="#org5aca55d">1.1. Setup</a></li>
+<li><a href="#orgec85a70">1.2. Primary Components&nbsp;&nbsp;&nbsp<span class="tag"><span class="ATTACH">ATTACH</span></span></a></li>
+<li><a href="#orgbe31c31">1.3. Sample Implementation</a>
 <ul>
-<li><a href="#org2b28ffc">1.3.1. Data Entity</a></li>
-<li><a href="#org5b394cf">1.3.2. Data Access Object (DAO)</a></li>
-<li><a href="#org3e51e20">1.3.3. Database</a></li>
-<li><a href="#org1efb649">1.3.4. Usage</a></li>
+<li><a href="#org5cff870">1.3.1. Data Entity</a></li>
+<li><a href="#orgd24edb5">1.3.2. Data Access Object (DAO)</a></li>
+<li><a href="#orgc1bba34">1.3.3. Database</a></li>
+<li><a href="#orgea1095b">1.3.4. Usage</a></li>
 </ul>
 </li>
 </ul>
@@ -238,23 +238,23 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org4cc3007" class="outline-2">
-<h2 id="org4cc3007"><span class="section-number-2">1.</span> Android.Room</h2>
+<div id="outline-container-orge4416e6" class="outline-2">
+<h2 id="orge4416e6"><span class="section-number-2">1.</span> Android.Room</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Although <code>SQLiteOpenHelper</code> is powerful, but we still need to write template codes, and <i>lacks compile-time SQL grammar check</i>. Thus, <b>Room</b> is introduced.
 </p>
 </div>
-<div id="outline-container-orgb8976b3" class="outline-3">
-<h3 id="orgb8976b3"><span class="section-number-3">1.1.</span> Setup</h3>
+<div id="outline-container-org5aca55d" class="outline-3">
+<h3 id="org5aca55d"><span class="section-number-3">1.1.</span> Setup</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 We need to include relevant dependencies in <code>build.gradle</code>.
 </p>
 </div>
 </div>
-<div id="outline-container-org2384916" class="outline-3">
-<h3 id="org2384916"><span class="section-number-3">1.2.</span> Primary Components&nbsp;&nbsp;&nbsp<span class="tag"><span class="ATTACH">ATTACH</span></span></h3>
+<div id="outline-container-orgec85a70" class="outline-3">
+<h3 id="orgec85a70"><span class="section-number-3">1.2.</span> Primary Components&nbsp;&nbsp;&nbsp<span class="tag"><span class="ATTACH">ATTACH</span></span></h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 There are 3 components in Room:
@@ -267,18 +267,18 @@ There are 3 components in Room:
 </ol>
 
 
-<div id="org98f557d" class="figure">
+<div id="orgaaadd8b" class="figure">
 <p><img src="./data/87/d09844-ea59-4485-87b5-5566079f105e/room_architecture.png" alt="room_architecture.png" />
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org4115b5f" class="outline-3">
-<h3 id="org4115b5f"><span class="section-number-3">1.3.</span> Sample Implementation</h3>
+<div id="outline-container-orgbe31c31" class="outline-3">
+<h3 id="orgbe31c31"><span class="section-number-3">1.3.</span> Sample Implementation</h3>
 <div class="outline-text-3" id="text-1-3">
 </div>
-<div id="outline-container-org2b28ffc" class="outline-4">
-<h4 id="org2b28ffc"><span class="section-number-4">1.3.1.</span> Data Entity</h4>
+<div id="outline-container-org5cff870" class="outline-4">
+<h4 id="org5cff870"><span class="section-number-4">1.3.1.</span> Data Entity</h4>
 <div class="outline-text-4" id="text-1-3-1">
 <p>
 <i>Data entity</i> acts as tables in app&rsquo;s database. Each instance represents a row in the table (default, table name is the same name but lowercased)
@@ -314,8 +314,8 @@ Or in Java,
 </div>
 </div>
 </div>
-<div id="outline-container-org5b394cf" class="outline-4">
-<h4 id="org5b394cf"><span class="section-number-4">1.3.2.</span> Data Access Object (DAO)</h4>
+<div id="outline-container-orgd24edb5" class="outline-4">
+<h4 id="orgd24edb5"><span class="section-number-4">1.3.2.</span> Data Access Object (DAO)</h4>
 <div class="outline-text-4" id="text-1-3-2">
 <p>
 <code>UserDAO</code> provides the methods that the rest of the app uses to interact with data in the <code>user</code> table.
@@ -344,8 +344,8 @@ Or in Java,
 </div>
 </div>
 </div>
-<div id="outline-container-org3e51e20" class="outline-4">
-<h4 id="org3e51e20"><span class="section-number-4">1.3.3.</span> Database</h4>
+<div id="outline-container-orgc1bba34" class="outline-4">
+<h4 id="orgc1bba34"><span class="section-number-4">1.3.3.</span> Database</h4>
 <div class="outline-text-4" id="text-1-3-3">
 <p>
 Then, we need a <code>AppDatabase</code> class to hold the database that defines the database configuration and is the main access point to persisted data.
@@ -366,8 +366,8 @@ Then, we need a <code>AppDatabase</code> class to hold the database that defines
 </div>
 </div>
 </div>
-<div id="outline-container-org1efb649" class="outline-4">
-<h4 id="org1efb649"><span class="section-number-4">1.3.4.</span> Usage</h4>
+<div id="outline-container-orgea1095b" class="outline-4">
+<h4 id="orgea1095b"><span class="section-number-4">1.3.4.</span> Usage</h4>
 <div class="outline-text-4" id="text-1-3-4">
 <p>
 To use the DB, we first create an instance of the DB:

@@ -223,13 +223,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org60c8fe3">1. Creating Hash Table</a></li>
-<li><a href="#org10e5a30">2. Useful Operations</a>
+<li><a href="#org170bec4">1. Creating Hash Table</a></li>
+<li><a href="#org00072f5">2. Useful Operations</a>
 <ul>
-<li><a href="#org13403ab">2.1. Length</a></li>
-<li><a href="#org18fc5b5">2.2. Modification</a></li>
-<li><a href="#org528d82f">2.3. Transformation</a></li>
-<li><a href="#org61cfbe1">2.4. Retrieval</a></li>
+<li><a href="#org1314acd">2.1. Length</a></li>
+<li><a href="#orgeea99d0">2.2. Modification</a></li>
+<li><a href="#orgacfee9c">2.3. Transformation</a></li>
+<li><a href="#orgbbf1c10">2.4. Retrieval</a></li>
 </ul>
 </li>
 </ul>
@@ -238,8 +238,8 @@
 <p>
 Elisp has 2 types of KV collections. Hash table is <i>unordered set</i> of KV pairs with no duplicate keys and constant access time; Association list is <i>ordered set</i> of KV pairs with possibly repeated keys.
 </p>
-<div id="outline-container-org60c8fe3" class="outline-2">
-<h2 id="org60c8fe3"><span class="section-number-2">1.</span> Creating Hash Table</h2>
+<div id="outline-container-org170bec4" class="outline-2">
+<h2 id="org170bec4"><span class="section-number-2">1.</span> Creating Hash Table</h2>
 <div class="outline-text-2" id="text-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><code>  <span class="org-rainbow-delimiters-depth-1">(</span><span class="org-constant">make-hash-table</span> <span class="org-builtin">:test</span> <span class="org-highlight-quoted-quote">'</span><span class="org-highlight-quoted-symbol">OPTION</span><span class="org-rainbow-delimiters-depth-1">)</span>
@@ -255,12 +255,12 @@ Usually, for <span class="underline">strings</span>, use <code>'equal</code>; fo
 </p>
 </div>
 </div>
-<div id="outline-container-org10e5a30" class="outline-2">
-<h2 id="org10e5a30"><span class="section-number-2">2.</span> Useful Operations</h2>
+<div id="outline-container-org00072f5" class="outline-2">
+<h2 id="org00072f5"><span class="section-number-2">2.</span> Useful Operations</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org13403ab" class="outline-3">
-<h3 id="org13403ab"><span class="section-number-3">2.1.</span> Length</h3>
+<div id="outline-container-org1314acd" class="outline-3">
+<h3 id="org1314acd"><span class="section-number-3">2.1.</span> Length</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Use <code>hash-table-count</code> function.
@@ -272,8 +272,8 @@ Use <code>hash-table-count</code> function.
 </div>
 </div>
 </div>
-<div id="outline-container-org18fc5b5" class="outline-3">
-<h3 id="org18fc5b5"><span class="section-number-3">2.2.</span> Modification</h3>
+<div id="outline-container-orgeea99d0" class="outline-3">
+<h3 id="orgeea99d0"><span class="section-number-3">2.2.</span> Modification</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 <b>Add entries</b>. Use <code>puthash</code> function.
@@ -303,8 +303,8 @@ Use <code>hash-table-count</code> function.
 </div>
 </div>
 </div>
-<div id="outline-container-org528d82f" class="outline-3">
-<h3 id="org528d82f"><span class="section-number-3">2.3.</span> Transformation</h3>
+<div id="outline-container-orgacfee9c" class="outline-3">
+<h3 id="orgacfee9c"><span class="section-number-3">2.3.</span> Transformation</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 We use invoke <code>maphash</code> to apply a function to all entries in a hash table. The function must take 2 arguments.
@@ -323,8 +323,8 @@ We use invoke <code>maphash</code> to apply a function to all entries in a hash 
 </div>
 </div>
 </div>
-<div id="outline-container-org61cfbe1" class="outline-3">
-<h3 id="org61cfbe1"><span class="section-number-3">2.4.</span> Retrieval</h3>
+<div id="outline-container-orgbbf1c10" class="outline-3">
+<h3 id="orgbbf1c10"><span class="section-number-3">2.4.</span> Retrieval</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 <b>Get single item</b>. Use <code>gethash</code> to get value from hash table or optional default value. <code>gethash</code> can also be used to <span class="underline">check key existence</span>.

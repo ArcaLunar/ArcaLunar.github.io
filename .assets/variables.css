@@ -10,6 +10,12 @@
  *   card     — floating cards on every screen
  */
 :root {
+  /* Math size relative to the surrounding text. KaTeX's own default
+   * is 1.21em for both. Display math is $$...$$ / \[...\]; inline math
+   * is $...$ / \(...\). */
+  --math-display-size: 1.05em;
+  --math-inline-size: 1.1em;
+
   --org-footnote-style: sidenote;
   --org-footnote-accent: #527d9a;
   --org-footnote-card-background: #fff;

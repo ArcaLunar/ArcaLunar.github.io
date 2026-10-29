@@ -221,19 +221,19 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8b77300">1. Struct Definition</a></li>
-<li><a href="#orgd55a911">2. Structs within Structs</a>
+<li><a href="#org89b02df">1. Struct Definition</a></li>
+<li><a href="#orgbb340c9">2. Structs within Structs</a>
 <ul>
-<li><a href="#org1474073">2.1. <code>using</code> on Struct Fields</a></li>
-<li><a href="#org57a744d">2.2. <code>using</code> Acts like Inheritance</a></li>
+<li><a href="#orgb026dd4">2.1. <code>using</code> on Struct Fields</a></li>
+<li><a href="#org2a5716a">2.2. <code>using</code> Acts like Inheritance</a></li>
 </ul>
 </li>
-<li><a href="#orgdb1ae35">3. Using Structs as Interfaces</a></li>
+<li><a href="#orgc35fe05">3. Using Structs as Interfaces</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org8b77300" class="outline-2">
-<h2 id="org8b77300"><span class="section-number-2">1.</span> Struct Definition</h2>
+<div id="outline-container-org89b02df" class="outline-2">
+<h2 id="org89b02df"><span class="section-number-2">1.</span> Struct Definition</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The basic grammar for structs is similar to C.
@@ -266,8 +266,8 @@ Unmentioned fields will be automatically initialized to zero value.
 </p>
 </div>
 </div>
-<div id="outline-container-orgd55a911" class="outline-2">
-<h2 id="orgd55a911"><span class="section-number-2">2.</span> Structs within Structs</h2>
+<div id="outline-container-orgbb340c9" class="outline-2">
+<h2 id="orgbb340c9"><span class="section-number-2">2.</span> Structs within Structs</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Basically, since structs are types, so we can define fields of other structs within a struct.
@@ -303,8 +303,8 @@ We can then initialize <code>Person</code> instances in a nested way, as well as
 </code></pre>
 </div>
 </div>
-<div id="outline-container-org1474073" class="outline-3">
-<h3 id="org1474073"><span class="section-number-3">2.1.</span> <code>using</code> on Struct Fields</h3>
+<div id="outline-container-orgb026dd4" class="outline-3">
+<h3 id="orgb026dd4"><span class="section-number-3">2.1.</span> <code>using</code> on Struct Fields</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 It&rsquo;s sometime too redundant to type <code>p.stats.age</code>. By <code>using</code> keyword, we can make <code>age</code> field directly available on <code>p</code>.
@@ -331,8 +331,8 @@ Not only we can access it directly, we can also initialize it directly.
 </div>
 </div>
 </div>
-<div id="outline-container-org57a744d" class="outline-3">
-<h3 id="org57a744d"><span class="section-number-3">2.2.</span> <code>using</code> Acts like Inheritance</h3>
+<div id="outline-container-org2a5716a" class="outline-3">
+<h3 id="org2a5716a"><span class="section-number-3">2.2.</span> <code>using</code> Acts like Inheritance</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 The <code>using</code> keyword can play the role of inheritance to some extend. In this example, although <code>p</code> is of type <code>Person</code>, but since <code>Person</code> is <code>using</code> type <code>Entity</code>, calling <code>printposition</code> with <code>p</code> that requires an <code>Entity</code> argument still compiles.  
@@ -367,8 +367,8 @@ The <code>using</code> keyword can play the role of inheritance to some extend. 
 </div>
 </div>
 </div>
-<div id="outline-container-orgdb1ae35" class="outline-2">
-<h2 id="orgdb1ae35"><span class="section-number-2">3.</span> Using Structs as Interfaces</h2>
+<div id="outline-container-orgc35fe05" class="outline-2">
+<h2 id="orgc35fe05"><span class="section-number-2">3.</span> Using Structs as Interfaces</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Although we cannot define methods on structs, we can do something similar to <span class="underline">storing function pointers</span> in C to make a struct an interface.

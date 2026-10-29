@@ -227,30 +227,30 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9d2c98e">1. Takeaways</a></li>
-<li><a href="#org9253cca">2. Fundamental Concepts</a></li>
-<li><a href="#org7015229">3. Constraints</a></li>
-<li><a href="#org4674256">4. Keys</a></li>
-<li><a href="#orgb02d318">5. Weak Entity Set</a></li>
-<li><a href="#org12d5148">6. Role</a></li>
-<li><a href="#orgb9140b4">7. Different Attribute Types</a></li>
-<li><a href="#org501a03d">8. E-R Design Decision</a></li>
-<li><a href="#org07409f9">9. Converting E-R Diagrams to Relational Tables</a>
+<li><a href="#org93dcdca">1. Takeaways</a></li>
+<li><a href="#org62836c1">2. Fundamental Concepts</a></li>
+<li><a href="#org8eb6448">3. Constraints</a></li>
+<li><a href="#org126bafc">4. Keys</a></li>
+<li><a href="#orgc4eb84a">5. Weak Entity Set</a></li>
+<li><a href="#org322264a">6. Role</a></li>
+<li><a href="#orge755560">7. Different Attribute Types</a></li>
+<li><a href="#org62541fb">8. E-R Design Decision</a></li>
+<li><a href="#orgc885749">9. Converting E-R Diagrams to Relational Tables</a>
 <ul>
-<li><a href="#orgac4eafd">9.1. Regular Entity Sets and Attributes</a></li>
-<li><a href="#org74b7562">9.2. Weak Entity Set</a></li>
-<li><a href="#org3e4c040">9.3. Regular Relationship Set</a></li>
-<li><a href="#orge95d00e">9.4. Specialization</a></li>
-<li><a href="#org240d7fb">9.5. Foreign Key</a></li>
+<li><a href="#org335e554">9.1. Regular Entity Sets and Attributes</a></li>
+<li><a href="#org78f67fd">9.2. Weak Entity Set</a></li>
+<li><a href="#org76a8cc1">9.3. Regular Relationship Set</a></li>
+<li><a href="#orgf365205">9.4. Specialization</a></li>
+<li><a href="#org05708de">9.5. Foreign Key</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org9d2c98e" class="outline-2">
-<h2 id="org9d2c98e"><span class="section-number-2">1.</span> Takeaways</h2>
+<div id="outline-container-org93dcdca" class="outline-2">
+<h2 id="org93dcdca"><span class="section-number-2">1.</span> Takeaways</h2>
 <div class="outline-text-2" id="text-1">
-<div class="note" id="org29d20c3">
+<div class="note" id="org8f56327">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -380,8 +380,8 @@
 </div>
 </div>
 </div>
-<div id="outline-container-org9253cca" class="outline-2">
-<h2 id="org9253cca"><span class="section-number-2">2.</span> Fundamental Concepts</h2>
+<div id="outline-container-org62836c1" class="outline-2">
+<h2 id="org62836c1"><span class="section-number-2">2.</span> Fundamental Concepts</h2>
 <div class="outline-text-2" id="text-2">
 <dl class="org-dl">
 <dt>Entity</dt><dd>is an object that exists and is distinguishable from other objects. Represented by a <i>rectangle</i> in the E-R diagram.</dd>
@@ -392,8 +392,8 @@
 </dl>
 </div>
 </div>
-<div id="outline-container-org7015229" class="outline-2">
-<h2 id="org7015229"><span class="section-number-2">3.</span> Constraints</h2>
+<div id="outline-container-org8eb6448" class="outline-2">
+<h2 id="org8eb6448"><span class="section-number-2">3.</span> Constraints</h2>
 <div class="outline-text-2" id="text-3">
 <dl class="org-dl">
 <dt>Mapping Cardinalities</dt><dd>Concerns the number of entities to which another entities can be associated via a relationship set</dd>
@@ -409,8 +409,8 @@ To indicate <i>participation constraints</i>, use <i>double line</i> to indicate
 </p>
 </div>
 </div>
-<div id="outline-container-org4674256" class="outline-2">
-<h2 id="org4674256"><span class="section-number-2">4.</span> Keys</h2>
+<div id="outline-container-org126bafc" class="outline-2">
+<h2 id="org126bafc"><span class="section-number-2">4.</span> Keys</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Keys are used to <b>determine an entity bby attributes</b>.
@@ -423,8 +423,8 @@ Keys are used to <b>determine an entity bby attributes</b>.
 </dl>
 </div>
 </div>
-<div id="outline-container-orgb02d318" class="outline-2">
-<h2 id="orgb02d318"><span class="section-number-2">5.</span> Weak Entity Set</h2>
+<div id="outline-container-orgc4eb84a" class="outline-2">
+<h2 id="orgc4eb84a"><span class="section-number-2">5.</span> Weak Entity Set</h2>
 <div class="outline-text-2" id="text-5">
 <dl class="org-dl">
 <dt>Weak Entity Set</dt><dd>refers to entity sets whose attributes are not sufficient to form a primary key to uniquely identify each entity. Denoted by <i>double triangles</i> in diagrams.</dd>
@@ -443,8 +443,8 @@ For a weak entity set, the primary key is formed by the <i>primary key</i> of th
 </p>
 </div>
 </div>
-<div id="outline-container-org12d5148" class="outline-2">
-<h2 id="org12d5148"><span class="section-number-2">6.</span> Role</h2>
+<div id="outline-container-org322264a" class="outline-2">
+<h2 id="org322264a"><span class="section-number-2">6.</span> Role</h2>
 <div class="outline-text-2" id="text-6">
 <dl class="org-dl">
 <dt>Roles</dt><dd>The labels are called <b>roles</b>, as they specify how these entity sets interact via relationship sets.</dd>
@@ -469,8 +469,8 @@ For specialization, lower-level entities automatically <b>inherits</b> all attri
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb9140b4" class="outline-2">
-<h2 id="orgb9140b4"><span class="section-number-2">7.</span> Different Attribute Types</h2>
+<div id="outline-container-orge755560" class="outline-2">
+<h2 id="orge755560"><span class="section-number-2">7.</span> Different Attribute Types</h2>
 <div class="outline-text-2" id="text-7">
 <dl class="org-dl">
 <dt>Single vs. Composite Attributes</dt><dd>A composite attribute can be further decomposed into several single attributes, called <i>component attributes</i>.</dd>
@@ -479,8 +479,8 @@ For specialization, lower-level entities automatically <b>inherits</b> all attri
 </dl>
 </div>
 </div>
-<div id="outline-container-org501a03d" class="outline-2">
-<h2 id="org501a03d"><span class="section-number-2">8.</span> E-R Design Decision</h2>
+<div id="outline-container-org62541fb" class="outline-2">
+<h2 id="org62541fb"><span class="section-number-2">8.</span> E-R Design Decision</h2>
 <div class="outline-text-2" id="text-8">
 <p>
 Some common design principles:
@@ -491,12 +491,12 @@ Some common design principles:
 </ul>
 </div>
 </div>
-<div id="outline-container-org07409f9" class="outline-2">
-<h2 id="org07409f9"><span class="section-number-2">9.</span> Converting E-R Diagrams to Relational Tables</h2>
+<div id="outline-container-orgc885749" class="outline-2">
+<h2 id="orgc885749"><span class="section-number-2">9.</span> Converting E-R Diagrams to Relational Tables</h2>
 <div class="outline-text-2" id="text-9">
 </div>
-<div id="outline-container-orgac4eafd" class="outline-3">
-<h3 id="orgac4eafd"><span class="section-number-3">9.1.</span> Regular Entity Sets and Attributes</h3>
+<div id="outline-container-org335e554" class="outline-3">
+<h3 id="org335e554"><span class="section-number-3">9.1.</span> Regular Entity Sets and Attributes</h3>
 <div class="outline-text-3" id="text-9-1">
 <p>
 An entity set can be reduced to a table with the same attributes. E.g., <code>schema customer(id, name, address)</code>.
@@ -511,16 +511,16 @@ A multi-valued attribute \(M\) of an entity set \(E\) is represented by a <i>sep
 </p>
 </div>
 </div>
-<div id="outline-container-org74b7562" class="outline-3">
-<h3 id="org74b7562"><span class="section-number-3">9.2.</span> Weak Entity Set</h3>
+<div id="outline-container-org78f67fd" class="outline-3">
+<h3 id="org78f67fd"><span class="section-number-3">9.2.</span> Weak Entity Set</h3>
 <div class="outline-text-3" id="text-9-2">
 <p>
 A weak entity set becomes a table that includes the columns for the <i>primary key of the identifying entity set</i>.
 </p>
 </div>
 </div>
-<div id="outline-container-org3e4c040" class="outline-3">
-<h3 id="org3e4c040"><span class="section-number-3">9.3.</span> Regular Relationship Set</h3>
+<div id="outline-container-org76a8cc1" class="outline-3">
+<h3 id="org76a8cc1"><span class="section-number-3">9.3.</span> Regular Relationship Set</h3>
 <div class="outline-text-3" id="text-9-3">
 <p>
 The reduction depends on mapping cardinality, i.e., many-to-many, one-to-many, many-to-one, one-to-one.
@@ -539,8 +539,8 @@ For <b>one-to-one</b> relationship sets, either side can be chosen to act as the
 </p>
 </div>
 </div>
-<div id="outline-container-orge95d00e" class="outline-3">
-<h3 id="orge95d00e"><span class="section-number-3">9.4.</span> Specialization</h3>
+<div id="outline-container-orgf365205" class="outline-3">
+<h3 id="orgf365205"><span class="section-number-3">9.4.</span> Specialization</h3>
 <div class="outline-text-3" id="text-9-4">
 <p>
 Method 1. Form a table from the higher-level entity set. Then, for each lower-level entity set, which contains the primary key of the higher-level entity set and local attributes.
@@ -551,8 +551,8 @@ Method 2. Form a table for each entity with all local and inherited attributes. 
 </p>
 </div>
 </div>
-<div id="outline-container-org240d7fb" class="outline-3">
-<h3 id="org240d7fb"><span class="section-number-3">9.5.</span> Foreign Key</h3>
+<div id="outline-container-org05708de" class="outline-3">
+<h3 id="org05708de"><span class="section-number-3">9.5.</span> Foreign Key</h3>
 <div class="outline-text-3" id="text-9-5">
 <p>
 A <b>foreign key</b> is a <i>referential constraint</i> between two tables. The foreign key is a field(s) in a relational table that matches a <i>candidate key</i> of another table, and can be used to cross-reference tables.

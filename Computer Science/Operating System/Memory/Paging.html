@@ -227,26 +227,26 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgf741731">1. Overview of Paging</a>
+<li><a href="#orgeb4d961">1. Overview of Paging</a>
 <ul>
-<li><a href="#org32c7929">1.1. Procedure of a Full Translation</a></li>
+<li><a href="#org4774c26">1.1. Procedure of a Full Translation</a></li>
 </ul>
 </li>
-<li><a href="#org1d4a531">2. Page Table Entry</a></li>
-<li><a href="#org675d8a5">3. Translation-Lookaside Buffer (TLB)</a>
+<li><a href="#orgf41ef35">2. Page Table Entry</a></li>
+<li><a href="#org5757daa">3. Translation-Lookaside Buffer (TLB)</a>
 <ul>
-<li><a href="#org5382120">3.1. TLB Miss</a></li>
-<li><a href="#orga93cf20">3.2. TLB at Context Switch</a></li>
+<li><a href="#orgb1d6cbc">3.1. TLB Miss</a></li>
+<li><a href="#orgbd069dd">3.2. TLB at Context Switch</a></li>
 </ul>
 </li>
-<li><a href="#org695be57">4. Multi-Level Page Tables</a></li>
-<li><a href="#org940368d">5. Inverted Page Table</a></li>
-<li><a href="#orgc404824">6. Swapping and Page Fault</a></li>
+<li><a href="#org33c8f47">4. Multi-Level Page Tables</a></li>
+<li><a href="#org8d5589b">5. Inverted Page Table</a></li>
+<li><a href="#orgc593df0">6. Swapping and Page Fault</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf741731" class="outline-2">
-<h2 id="orgf741731"><span class="section-number-2">1.</span> Overview of Paging</h2>
+<div id="outline-container-orgeb4d961" class="outline-2">
+<h2 id="orgeb4d961"><span class="section-number-2">1.</span> Overview of Paging</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Paging is built on top of the idea of segmentation. It breaks a virtual address space into fixed-size segments, called <b>pages</b>. For convenience of managing free space, the physical memory is also chopped up into segments of <b>same size as pages</b>, called <b>page frames</b>, or <b>frames</b>.
@@ -264,8 +264,8 @@ In the case of 4KB page size, if the system is byte-addressable, since 4KB = \(2
 The duty of address translation is to convert the VPN to PFN to get the physical address. Here, we need to help of <b>page tables</b> to help maintain the mapping from VPN to PFN. Also, to accelerate address translation, <b>translation-lookaside buffers (TLBs)</b> are introduced to cache the mapping.
 </p>
 </div>
-<div id="outline-container-org32c7929" class="outline-3">
-<h3 id="org32c7929"><span class="section-number-3">1.1.</span> Procedure of a Full Translation</h3>
+<div id="outline-container-org4774c26" class="outline-3">
+<h3 id="org4774c26"><span class="section-number-3">1.1.</span> Procedure of a Full Translation</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Here, we include TLBs and multi-level page tables.
@@ -278,8 +278,8 @@ Here, we include TLBs and multi-level page tables.
 </div>
 </div>
 </div>
-<div id="outline-container-org1d4a531" class="outline-2">
-<h2 id="org1d4a531"><span class="section-number-2">2.</span> Page Table Entry</h2>
+<div id="outline-container-orgf41ef35" class="outline-2">
+<h2 id="orgf41ef35"><span class="section-number-2">2.</span> Page Table Entry</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 A page table is a linear array of page table entries (PTEs), indexed by VPN. OS checks PTEs to find out PFN, given VPN. A page table usually fits a single page (frame), meaning their sizes are equal.
@@ -290,12 +290,12 @@ Each page table entry maintains PFN and extra bits that convey information.
 </p>
 </div>
 </div>
-<div id="outline-container-org675d8a5" class="outline-2">
-<h2 id="org675d8a5"><span class="section-number-2">3.</span> Translation-Lookaside Buffer (TLB)</h2>
+<div id="outline-container-org5757daa" class="outline-2">
+<h2 id="org5757daa"><span class="section-number-2">3.</span> Translation-Lookaside Buffer (TLB)</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org5382120" class="outline-3">
-<h3 id="org5382120"><span class="section-number-3">3.1.</span> TLB Miss</h3>
+<div id="outline-container-orgb1d6cbc" class="outline-3">
+<h3 id="orgb1d6cbc"><span class="section-number-3">3.1.</span> TLB Miss</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 What happens when TLB miss occurs?
@@ -314,8 +314,8 @@ Thus, the return-from-trap should be different. Upon TLB miss, return-from-trap 
 </p>
 </div>
 </div>
-<div id="outline-container-orga93cf20" class="outline-3">
-<h3 id="orga93cf20"><span class="section-number-3">3.2.</span> TLB at Context Switch</h3>
+<div id="outline-container-orgbd069dd" class="outline-3">
+<h3 id="orgbd069dd"><span class="section-number-3">3.2.</span> TLB at Context Switch</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 TLB entries should only be valid for the current-running process. A simple solution is to simply <b>flush</b> by setting valid bits of all entries to \(0\).
@@ -331,8 +331,8 @@ Therefore, TLBs can store translation caches for multiple processes, as well as 
 </div>
 </div>
 </div>
-<div id="outline-container-org695be57" class="outline-2">
-<h2 id="org695be57"><span class="section-number-2">4.</span> Multi-Level Page Tables</h2>
+<div id="outline-container-org33c8f47" class="outline-2">
+<h2 id="org33c8f47"><span class="section-number-2">4.</span> Multi-Level Page Tables</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Multi-level page tables are to reduce the size of page tables by further ignoring unallocated pages through breaking up page tables into pages. MLPT chops up a page table into page-sized units. If all entries in the unit are invalid (which means that, none of the pages are allocated), then we don&rsquo;t need to allocate memory to store these entries.
@@ -343,12 +343,12 @@ These units are called <b>page directory</b>, and each unit is called <b>page di
 </p>
 </div>
 </div>
-<div id="outline-container-org940368d" class="outline-2">
-<h2 id="org940368d"><span class="section-number-2">5.</span> Inverted Page Table</h2>
+<div id="outline-container-org8d5589b" class="outline-2">
+<h2 id="org8d5589b"><span class="section-number-2">5.</span> Inverted Page Table</h2>
 </div>
 
-<div id="outline-container-orgc404824" class="outline-2">
-<h2 id="orgc404824"><span class="section-number-2">6.</span> Swapping and Page Fault</h2>
+<div id="outline-container-orgc593df0" class="outline-2">
+<h2 id="orgc593df0"><span class="section-number-2">6.</span> Swapping and Page Fault</h2>
 </div>
 </div>
 <div id="postamble" class="status">

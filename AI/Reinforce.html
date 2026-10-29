@@ -227,31 +227,31 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga442c0b">1. Introduction of REINFORCE</a></li>
-<li><a href="#orgfb60108">2. Derivation of Objective Function</a></li>
-<li><a href="#orga833a11">3. The Gradient</a>
+<li><a href="#orga510d2f">1. Introduction of REINFORCE</a></li>
+<li><a href="#org691d47c">2. Derivation of Objective Function</a></li>
+<li><a href="#org731c60d">3. The Gradient</a>
 <ul>
-<li><a href="#org5108904">3.1. Decoupling World Dynamics from Gradients through Log Tricks</a></li>
+<li><a href="#org355bb84">3.1. Decoupling World Dynamics from Gradients through Log Tricks</a></li>
 </ul>
 </li>
-<li><a href="#orgf5bc972">4. The REINFORCE Algorithm</a>
+<li><a href="#orgf9d14f2">4. The REINFORCE Algorithm</a>
 <ul>
-<li><a href="#org5c9f7f0">4.1. Variance Reduction</a></li>
+<li><a href="#org6a3e86c">4.1. Variance Reduction</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orga442c0b" class="outline-2">
-<h2 id="orga442c0b"><span class="section-number-2">1.</span> Introduction of REINFORCE</h2>
+<div id="outline-container-orga510d2f" class="outline-2">
+<h2 id="orga510d2f"><span class="section-number-2">1.</span> Introduction of REINFORCE</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 In policy-gradient methods, we directly learn to approximate \(\pi^{\ast}\). The idea is to parameterize it, say a neural network, and it will output a <b>distribution over actions</b>, i.e., stochastic policy. Our objective is to <b>maximize the performance</b> of the parameterize policy using <b>gradient ascent</b>. To do that, we define an objective function \(J(\theta)\), <b>expected cumulative reward</b>, and we want to find the value \(\theta\) that maximizes it.
 </p>
 </div>
 </div>
-<div id="outline-container-orgfb60108" class="outline-2">
-<h2 id="orgfb60108"><span class="section-number-2">2.</span> Derivation of Objective Function</h2>
+<div id="outline-container-org691d47c" class="outline-2">
+<h2 id="org691d47c"><span class="section-number-2">2.</span> Derivation of Objective Function</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Any trajectory can be expressed as
@@ -292,8 +292,8 @@ where \(R(\tau)=\sum_{t=0}^{T} \gamma^{t}r_{t}\) is the <b>discounted cumulative
 </p>
 </div>
 </div>
-<div id="outline-container-orga833a11" class="outline-2">
-<h2 id="orga833a11"><span class="section-number-2">3.</span> The Gradient</h2>
+<div id="outline-container-org731c60d" class="outline-2">
+<h2 id="org731c60d"><span class="section-number-2">3.</span> The Gradient</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 As we know the objective function, all we need to do is gradient ascent:
@@ -318,8 +318,8 @@ But the problem is, how to compute the derivative of \(J(\theta)\)?
 Thankfully, we have a theorem to reformulate the objective function to a differentiable function, that does not involve the differentiation of the state distribution.
 </p>
 </div>
-<div id="outline-container-org5108904" class="outline-3">
-<h3 id="org5108904"><span class="section-number-3">3.1.</span> Decoupling World Dynamics from Gradients through Log Tricks</h3>
+<div id="outline-container-org355bb84" class="outline-3">
+<h3 id="org355bb84"><span class="section-number-3">3.1.</span> Decoupling World Dynamics from Gradients through Log Tricks</h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="theorem">
 <p>
@@ -338,8 +338,8 @@ To prove it,
 </div>
 </div>
 </div>
-<div id="outline-container-orgf5bc972" class="outline-2">
-<h2 id="orgf5bc972"><span class="section-number-2">4.</span> The REINFORCE Algorithm</h2>
+<div id="outline-container-orgf9d14f2" class="outline-2">
+<h2 id="orgf9d14f2"><span class="section-number-2">4.</span> The REINFORCE Algorithm</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Now, we can apply the <span class="underline">Monte-Carlo trick</span>. We sample \(m\) trajectories, for each of which, we compute their \(\sum_{t} \nabla_{\theta}\log \pi_{\theta}(a_{t}|s_{t})R(\tau)\), that is to say,
@@ -361,8 +361,8 @@ However, in practice, to eliminate the effect of the past, the full cumulative r
 \]
 </p>
 </div>
-<div id="outline-container-org5c9f7f0" class="outline-3">
-<h3 id="org5c9f7f0"><span class="section-number-3">4.1.</span> Variance Reduction</h3>
+<div id="outline-container-org6a3e86c" class="outline-3">
+<h3 id="org6a3e86c"><span class="section-number-3">4.1.</span> Variance Reduction</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 Intuitively, if in an environment, all rewards are positive. Then, almost every action will have its probability increased. This could cause (1) slower convergence; (2) higher variance, since the scale of \(G_{t}\) could largely affect the scale of gradient.

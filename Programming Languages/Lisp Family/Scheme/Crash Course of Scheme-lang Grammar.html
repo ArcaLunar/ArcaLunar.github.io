@@ -224,32 +224,32 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc12beb4">1. Basic Grammars</a>
+<li><a href="#orgc1ea1e7">1. Basic Grammars</a>
 <ul>
-<li><a href="#org422a667">1.1. Control Flow: <code>cond</code>, <code>case</code>, <code>and/or/not</code></a></li>
+<li><a href="#orgdf2789f">1.1. Control Flow: <code>cond</code>, <code>case</code>, <code>and/or/not</code></a></li>
 </ul>
 </li>
-<li><a href="#org703e637">2. Advanced Grammars</a>
+<li><a href="#org0500160">2. Advanced Grammars</a>
 <ul>
-<li><a href="#org5024fc2">2.1. <code>let</code> Family</a></li>
-<li><a href="#orgc037932">2.2. Closures</a></li>
-<li><a href="#org3e7fd18">2.3. Imperative Loops</a></li>
-<li><a href="#orgc64dfe4">2.4. Quote, Quasiquote, Unquote</a></li>
-<li><a href="#orgf3ac661">2.5. Hygienic Macro</a></li>
-<li><a href="#org62acf16">2.6. Call with Current Continuation and Delay &amp; Force</a></li>
-<li><a href="#org0dc103e">2.7. Multiple Return Values</a></li>
-<li><a href="#orgea40699">2.8. Record Type</a></li>
+<li><a href="#org5a823c1">2.1. <code>let</code> Family</a></li>
+<li><a href="#org29fd2d7">2.2. Closures</a></li>
+<li><a href="#org35a7364">2.3. Imperative Loops</a></li>
+<li><a href="#orgd06e34b">2.4. Quote, Quasiquote, Unquote</a></li>
+<li><a href="#org7a67a16">2.5. Hygienic Macro</a></li>
+<li><a href="#org329785b">2.6. Call with Current Continuation and Delay &amp; Force</a></li>
+<li><a href="#orgc33608a">2.7. Multiple Return Values</a></li>
+<li><a href="#org30d7d1d">2.8. Record Type</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc12beb4" class="outline-2">
-<h2 id="orgc12beb4"><span class="section-number-2">1.</span> Basic Grammars</h2>
+<div id="outline-container-orgc1ea1e7" class="outline-2">
+<h2 id="orgc1ea1e7"><span class="section-number-2">1.</span> Basic Grammars</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org422a667" class="outline-3">
-<h3 id="org422a667"><span class="section-number-3">1.1.</span> Control Flow: <code>cond</code>, <code>case</code>, <code>and/or/not</code></h3>
+<div id="outline-container-orgdf2789f" class="outline-3">
+<h3 id="orgdf2789f"><span class="section-number-3">1.1.</span> Control Flow: <code>cond</code>, <code>case</code>, <code>and/or/not</code></h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 <code>cond</code> accepts a list of <code>((&lt;predicate&gt;) &lt;value&gt;)</code>. It examines each branch with the predicate, and immediately returns on match.
@@ -291,20 +291,20 @@
 </div>
 </div>
 </div>
-<div id="outline-container-org703e637" class="outline-2">
-<h2 id="org703e637"><span class="section-number-2">2.</span> Advanced Grammars</h2>
+<div id="outline-container-org0500160" class="outline-2">
+<h2 id="org0500160"><span class="section-number-2">2.</span> Advanced Grammars</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org5024fc2" class="outline-3">
-<h3 id="org5024fc2"><span class="section-number-3">2.1.</span> <code>let</code> Family</h3>
+<div id="outline-container-org5a823c1" class="outline-3">
+<h3 id="org5a823c1"><span class="section-number-3">2.1.</span> <code>let</code> Family</h3>
 </div>
 
-<div id="outline-container-orgc037932" class="outline-3">
-<h3 id="orgc037932"><span class="section-number-3">2.2.</span> Closures</h3>
+<div id="outline-container-org29fd2d7" class="outline-3">
+<h3 id="org29fd2d7"><span class="section-number-3">2.2.</span> Closures</h3>
 </div>
 
-<div id="outline-container-org3e7fd18" class="outline-3">
-<h3 id="org3e7fd18"><span class="section-number-3">2.3.</span> Imperative Loops</h3>
+<div id="outline-container-org35a7364" class="outline-3">
+<h3 id="org35a7364"><span class="section-number-3">2.3.</span> Imperative Loops</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 In Scheme, we can use <code>do</code> keyword to write imperative style loops:
@@ -320,8 +320,8 @@ In Scheme, we can use <code>do</code> keyword to write imperative style loops:
 </div>
 </div>
 </div>
-<div id="outline-container-orgc64dfe4" class="outline-3">
-<h3 id="orgc64dfe4"><span class="section-number-3">2.4.</span> Quote, Quasiquote, Unquote</h3>
+<div id="outline-container-orgd06e34b" class="outline-3">
+<h3 id="orgd06e34b"><span class="section-number-3">2.4.</span> Quote, Quasiquote, Unquote</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 Quoting, an expression following <code>'</code>, stops the expression from being evaluated. It&rsquo;s usually used to express symbols or literal values of lists.
@@ -344,24 +344,24 @@ Quasiquote, an expression following <code>`</code>, is similar to quoting, but i
 </div>
 </div>
 </div>
-<div id="outline-container-orgf3ac661" class="outline-3">
-<h3 id="orgf3ac661"><span class="section-number-3">2.5.</span> Hygienic Macro</h3>
+<div id="outline-container-org7a67a16" class="outline-3">
+<h3 id="org7a67a16"><span class="section-number-3">2.5.</span> Hygienic Macro</h3>
 <div class="outline-text-3" id="text-2-5">
 <p>
 The behaviour is similar to macros in C, but Scheme will automatically try to avoid name conflicts between external variables and in-macro variables.
 </p>
 </div>
 </div>
-<div id="outline-container-org62acf16" class="outline-3">
-<h3 id="org62acf16"><span class="section-number-3">2.6.</span> Call with Current Continuation and Delay &amp; Force</h3>
+<div id="outline-container-org329785b" class="outline-3">
+<h3 id="org329785b"><span class="section-number-3">2.6.</span> Call with Current Continuation and Delay &amp; Force</h3>
 </div>
 
-<div id="outline-container-org0dc103e" class="outline-3">
-<h3 id="org0dc103e"><span class="section-number-3">2.7.</span> Multiple Return Values</h3>
+<div id="outline-container-orgc33608a" class="outline-3">
+<h3 id="orgc33608a"><span class="section-number-3">2.7.</span> Multiple Return Values</h3>
 </div>
 
-<div id="outline-container-orgea40699" class="outline-3">
-<h3 id="orgea40699"><span class="section-number-3">2.8.</span> Record Type</h3>
+<div id="outline-container-org30d7d1d" class="outline-3">
+<h3 id="org30d7d1d"><span class="section-number-3">2.8.</span> Record Type</h3>
 </div>
 </div>
 </div>

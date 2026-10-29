@@ -224,43 +224,103 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org18b2385">1. The Main Entrance</a></li>
-<li><a href="#org5f5197d">2. <code>run_diffusion_v1()</code></a></li>
+<li><a href="#org515c261">1. Overview of Workflow</a></li>
+<li><a href="#orgb330cd2">2. Stage 1: Configuration Parsing and Process Invocation</a>
+<ul>
+<li><a href="#org2929ec6">2.1. Configuration Validation</a></li>
+<li><a href="#org3cad3ff">2.2. Overview of Workflow <code>run_diffusion_v1()</code></a></li>
+</ul>
+</li>
+<li><a href="#org6bbedfa">3. Stage 2: Trainer Initialization</a></li>
 </ul>
 </div>
 </div>
 <p>
-The <code>bash examples/......sh</code> file in examples are actually a wrapper over <code>verl_omni.trainer.main_diffusion.py</code> or <code>main_diffusion_v1.py</code>.
+The <code>bash examples/......sh</code> file in examples are actually a wrapper over <code>verl_omni.trainer.main_diffusion.py</code> or <code>main_diffusion_v1.py</code>. Hereafter, we take <code>main_diffusion_v1.py</code> as example.
 </p>
-<div id="outline-container-org18b2385" class="outline-2">
-<h2 id="org18b2385"><span class="section-number-2">1.</span> The Main Entrance</h2>
+<div id="outline-container-org515c261" class="outline-2">
+<h2 id="org515c261"><span class="section-number-2">1.</span> Overview of Workflow</h2>
 <div class="outline-text-2" id="text-1">
 <p>
-The entrance is at <code>main_diffusion_v1.py:L136</code>. It first sets up devices, resolves the configuration using <code>OmegaConf</code>, validates configurations, and validates attention consistency.
+The workflow can be approximately decomposed into 4 sequential parts.
 </p>
 
+<ol class="org-ol">
+<li>Run bash, and start from <code>verl_omni.trainer.main_diffusion_v1</code></li>
+<li>Run <code>run_diffusion_v1()</code> function to parse configurations.</li>
+<li><code>trainer.init()</code> to initialize tokenizers, weights, resource pools, etc.</li>
+<li><code>trainer.fit()</code> to really train the model.</li>
+</ol>
+
 <p>
-Then, based on the <code>use_v1</code> switch in configuration, it routes to <code>run_diffusion_v1()</code> or legacy <code>run_diffusion()</code> function. In this post, we follow the <code>run_diffusion_v1()</code> path.
+Next, we&rsquo;ll go through parts 2-4.
 </p>
+
+<hr />
 </div>
 </div>
-<div id="outline-container-org5f5197d" class="outline-2">
-<h2 id="org5f5197d"><span class="section-number-2">2.</span> <code>run_diffusion_v1()</code></h2>
+<div id="outline-container-orgb330cd2" class="outline-2">
+<h2 id="orgb330cd2"><span class="section-number-2">2.</span> Stage 1: Configuration Parsing and Process Invocation</h2>
 <div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-org2929ec6" class="outline-3">
+<h3 id="org2929ec6"><span class="section-number-3">2.1.</span> Configuration Validation</h3>
+<div class="outline-text-3" id="text-2-1">
 <p>
-Although this function takes a <code>config</code> parameter and a <code>task_runner_class</code> parameter, the second parameter is always set to <code>None</code> when invoked within <code>main()</code>, so the <code>task_runner_class</code> is always initialized to the <code>DiffusionTaskRunnerV1</code> class<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup>. After initializing the <code>task_runner_class</code> class, we initialize the <code>runner</code>, which is a <b>handle</b> in Ray to the object managed by Ray and is obtained through <code>remote()</code> method.
+Inside <code>main()</code>, we will check 3 conditions.
+</p>
+
+<ol class="org-ol">
+<li><code>auto_set_device(config)</code> that initializes the environment, e.g., NPU or GPU</li>
+<li><code>validate_config(config)</code></li>
+<li><code>validate_attention_consistency(config)</code>. This is to ensure that actor&rsquo;s <code>attn_backend</code> and rollout&rsquo;s <code>rollout_attn_backend</code> must match.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org3cad3ff" class="outline-3">
+<h3 id="org3cad3ff"><span class="section-number-3">2.2.</span> Overview of Workflow <code>run_diffusion_v1()</code></h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+Next, we move on to <code>run_diffusion_v1()</code> function. This function sketches the framework of the exact workflow that we first initialize Ray resource manager, initialize trainer, and then fit the model.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span class="org-comment-delimiter"># </span><span class="org-comment">force enable v1
+</span>config.transfer_queue.<span class="org-variable-name">enable</span> <span class="org-operator">=</span> <span class="org-constant">True</span>
+
+<span class="org-comment-delimiter"># </span><span class="org-comment">initialize TQ in Ray task runner
+</span>tq.init<span class="org-rainbow-delimiters-depth-1">(</span>config.transfer_queue<span class="org-rainbow-delimiters-depth-1">)</span>
+
+<span class="org-comment-delimiter"># </span><span class="org-comment">Get which trainer to use from config
+</span><span class="org-variable-name">trainer_cls</span> <span class="org-operator">=</span> get_diffusion_trainer_cls<span class="org-rainbow-delimiters-depth-1">(</span>config.trainer.v1.trainer_mode<span class="org-rainbow-delimiters-depth-1">)</span>  <span class="org-comment-delimiter"># </span><span class="org-comment">say, "sync"
+</span><span class="org-keyword">self</span>.<span class="org-variable-name">trainer</span> <span class="org-operator">=</span> trainer_cls<span class="org-rainbow-delimiters-depth-1">(</span>config<span class="org-operator">=</span>config<span class="org-rainbow-delimiters-depth-1">)</span>
+
+<span class="org-comment-delimiter"># </span><span class="org-comment">initialize the trainer
+</span><span class="org-keyword">self</span>.trainer.init<span class="org-rainbow-delimiters-depth-1">()</span>
+
+<span class="org-comment-delimiter"># </span><span class="org-comment">initialize agent loop manager
+</span><span class="org-keyword">self</span>.init_agent_loop_manager<span class="org-rainbow-delimiters-depth-1">()</span>
+
+<span class="org-comment-delimiter"># </span><span class="org-comment">invoke the trainer to train the model
+</span><span class="org-keyword">self</span>.trainer.fit<span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">self</span>.agent_loop_manager<span class="org-rainbow-delimiters-depth-1">)</span>
+</code></pre>
+</div>
+
+<p>
+Note, the <code>self.trainer</code> here is of any class that inherits <code>verl_omni.trainer.diffusion.v1.trainer_base.PolicyGradientDiffusionTrainerV1</code> and is registered through a decorator <code>@register_diffusion_trainer("xxxx")</code>, for example, <code>verl_omni.trainer.diffusion.v1.trainer_sync.PolicyGradientDiffusionTrainerV1Sync</code> and <code>verl_omni.trainer.diffusion.v1.trainer_separate_async.PolicyGradientDiffusionTrainerV1SeparateAsync</code>
 </p>
 </div>
 </div>
-<div id="footnotes">
-<h2 class="footnotes">Footnotes: </h2>
-<div id="text-footnotes">
-
-<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara"><code>main_diffusion_v1.py:L87</code></p></div></div>
-
-
 </div>
-</div></div>
+<div id="outline-container-org6bbedfa" class="outline-2">
+<h2 id="org6bbedfa"><span class="section-number-2">3.</span> Stage 2: Trainer Initialization</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+Next, let&rsquo;s look at how trainers and &ldquo;agent loop manager&rdquo; are initialized.
+</p>
+</div>
+</div>
+</div>
 <div id="postamble" class="status">
 <p class="date">Date: 2026-09-24 Thu</p>
 <p class="author">Author: ArcaLunar</p>

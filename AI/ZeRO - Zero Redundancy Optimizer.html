@@ -227,19 +227,19 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org39a8a7f">1. GPU Memory Breakdown</a></li>
-<li><a href="#org53fa9f0">2. Methodology</a>
+<li><a href="#orgf1effee">1. GPU Memory Breakdown</a></li>
+<li><a href="#org66722ac">2. Methodology</a>
 <ul>
-<li><a href="#org9a7e6ed">2.1. ZeRO-1: Optimizer States Sharding</a></li>
-<li><a href="#orgcfe9caf">2.2. ZeRO-2: Gradients Sharding</a></li>
-<li><a href="#orgd605b93">2.3. ZeRO-3: Parameters Sharding</a></li>
+<li><a href="#org1069de6">2.1. ZeRO-1: Optimizer States Sharding</a></li>
+<li><a href="#orgcae745b">2.2. ZeRO-2: Gradients Sharding</a></li>
+<li><a href="#org2a8753c">2.3. ZeRO-3: Parameters Sharding</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org39a8a7f" class="outline-2">
-<h2 id="org39a8a7f"><span class="section-number-2">1.</span> GPU Memory Breakdown</h2>
+<div id="outline-container-orgf1effee" class="outline-2">
+<h2 id="orgf1effee"><span class="section-number-2">1.</span> GPU Memory Breakdown</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 When training a model on GPU, the GPU memory can be divided into 6 parts.
@@ -254,7 +254,7 @@ When training a model on GPU, the GPU memory can be divided into 6 parts.
 <li>Fragmentation</li>
 </ul>
 
-<div class="eg" id="orga8b4114">
+<div class="eg" id="org3d30480">
 <p>
 For example, training a 7B model in FP16 (2 bytes).
 </p>
@@ -272,8 +272,8 @@ Even if we have already ignored activations and all other consumptions, training
 </div>
 </div>
 </div>
-<div id="outline-container-org53fa9f0" class="outline-2">
-<h2 id="org53fa9f0"><span class="section-number-2">2.</span> Methodology</h2>
+<div id="outline-container-org66722ac" class="outline-2">
+<h2 id="org66722ac"><span class="section-number-2">2.</span> Methodology</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 In classic distributed data parallelism (DDP), each GPU has a <b>full copy</b> of the model and processes a fraction of data. After each step of backprop, gradients are <code>allreduce</code>-ed for updating the parameters. Each rank in DDP have a full and identical copy of parameters, gradients and optimizer states.
@@ -297,20 +297,20 @@ ZeRO can be divided into 3 levels, based on aggressiveness of elimination.
 It&rsquo;s worth noticing that FSDP is PyTorch&rsquo;s implementation of ZeRO-3.
 </p>
 </div>
-<div id="outline-container-org9a7e6ed" class="outline-3">
-<h3 id="org9a7e6ed"><span class="section-number-3">2.1.</span> ZeRO-1: Optimizer States Sharding</h3>
+<div id="outline-container-org1069de6" class="outline-3">
+<h3 id="org1069de6"><span class="section-number-3">2.1.</span> ZeRO-1: Optimizer States Sharding</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 ZeRO-1 shards optimizer states by DP size. On each rank, the parameters and gradients are still full copy, but optimizer states are sharded.
 </p>
 </div>
 </div>
-<div id="outline-container-orgcfe9caf" class="outline-3">
-<h3 id="orgcfe9caf"><span class="section-number-3">2.2.</span> ZeRO-2: Gradients Sharding</h3>
+<div id="outline-container-orgcae745b" class="outline-3">
+<h3 id="orgcae745b"><span class="section-number-3">2.2.</span> ZeRO-2: Gradients Sharding</h3>
 </div>
 
-<div id="outline-container-orgd605b93" class="outline-3">
-<h3 id="orgd605b93"><span class="section-number-3">2.3.</span> ZeRO-3: Parameters Sharding</h3>
+<div id="outline-container-org2a8753c" class="outline-3">
+<h3 id="org2a8753c"><span class="section-number-3">2.3.</span> ZeRO-3: Parameters Sharding</h3>
 </div>
 </div>
 </div>

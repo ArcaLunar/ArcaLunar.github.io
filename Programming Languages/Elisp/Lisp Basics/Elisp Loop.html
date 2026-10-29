@@ -221,29 +221,29 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org14142ee">1. Loops</a>
+<li><a href="#orgafa935f">1. Loops</a>
 <ul>
-<li><a href="#org0afc2ff">1.1. While Loop</a></li>
-<li><a href="#orgab2ccc8">1.2. Loop for a Fixed Number of Times</a></li>
+<li><a href="#orgcb89a8b">1.1. While Loop</a></li>
+<li><a href="#orgee267fb">1.2. Loop for a Fixed Number of Times</a></li>
 </ul>
 </li>
-<li><a href="#orgb3fd458">2. Iteration over List</a></li>
-<li><a href="#orgc6ebc97">3. Exit Loops or Functions</a>
+<li><a href="#orgd107f04">2. Iteration over List</a></li>
+<li><a href="#orgacb6aad">3. Exit Loops or Functions</a>
 <ul>
-<li><a href="#orgf1ca87f">3.1. Throw and Catch</a></li>
-<li><a href="#org4a12f1e">3.2. Use <code>seq-some</code> or <code>seq-every-p</code></a></li>
-<li><a href="#orgd43e31f">3.3. Use <code>error</code> or <code>user-error</code> to Signal Error and Exit Process</a></li>
+<li><a href="#orgf16bbaa">3.1. Throw and Catch</a></li>
+<li><a href="#org3728f20">3.2. Use <code>seq-some</code> or <code>seq-every-p</code></a></li>
+<li><a href="#orgf609e16">3.3. Use <code>error</code> or <code>user-error</code> to Signal Error and Exit Process</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org14142ee" class="outline-2">
-<h2 id="org14142ee"><span class="section-number-2">1.</span> Loops</h2>
+<div id="outline-container-orgafa935f" class="outline-2">
+<h2 id="orgafa935f"><span class="section-number-2">1.</span> Loops</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org0afc2ff" class="outline-3">
-<h3 id="org0afc2ff"><span class="section-number-3">1.1.</span> While Loop</h3>
+<div id="outline-container-orgcb89a8b" class="outline-3">
+<h3 id="orgcb89a8b"><span class="section-number-3">1.1.</span> While Loop</h3>
 <div class="outline-text-3" id="text-1-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><code>  <span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">while</span> test body<span class="org-rainbow-delimiters-depth-1">)</span>
@@ -255,8 +255,8 @@ where <code>body</code> is one or more lisp expressions. Usually, it&rsquo;s use
 </p>
 </div>
 </div>
-<div id="outline-container-orgab2ccc8" class="outline-3">
-<h3 id="orgab2ccc8"><span class="section-number-3">1.2.</span> Loop for a Fixed Number of Times</h3>
+<div id="outline-container-orgee267fb" class="outline-3">
+<h3 id="orgee267fb"><span class="section-number-3">1.2.</span> Loop for a Fixed Number of Times</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 We can use <code>dotimes</code> to loop for a fixed number of times. It has two formats.
@@ -285,8 +285,8 @@ Basically, it evaluate <code>BODY</code> with <code>VAR</code> bound to <i>succe
 </div>
 </div>
 </div>
-<div id="outline-container-orgb3fd458" class="outline-2">
-<h2 id="orgb3fd458"><span class="section-number-2">2.</span> Iteration over List</h2>
+<div id="outline-container-orgd107f04" class="outline-2">
+<h2 id="orgd107f04"><span class="section-number-2">2.</span> Iteration over List</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 We use <code>dolist</code> to iterate over list.
@@ -303,15 +303,15 @@ Each time evaluate <code>BODY</code>, with <code>VAR</code> having value of an e
 </p>
 </div>
 </div>
-<div id="outline-container-orgc6ebc97" class="outline-2">
-<h2 id="orgc6ebc97"><span class="section-number-2">3.</span> Exit Loops or Functions</h2>
+<div id="outline-container-orgacb6aad" class="outline-2">
+<h2 id="orgacb6aad"><span class="section-number-2">3.</span> Exit Loops or Functions</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 There&rsquo;s no <code>break</code>, <code>continue</code> or <code>return</code> keywords in Emacs Lisp. So we have other ways to achieve the same effect.
 </p>
 </div>
-<div id="outline-container-orgf1ca87f" class="outline-3">
-<h3 id="orgf1ca87f"><span class="section-number-3">3.1.</span> Throw and Catch</h3>
+<div id="outline-container-orgf16bbaa" class="outline-3">
+<h3 id="orgf16bbaa"><span class="section-number-3">3.1.</span> Throw and Catch</h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><code>  <span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">catch</span> <span class="org-constant">tag</span> body<span class="org-rainbow-delimiters-depth-1">)</span>
@@ -347,12 +347,12 @@ Evaluates <code>body</code> and returns <code>body</code>&rsquo;s last expressio
 </div>
 </div>
 </div>
-<div id="outline-container-org4a12f1e" class="outline-3">
-<h3 id="org4a12f1e"><span class="section-number-3">3.2.</span> Use <code>seq-some</code> or <code>seq-every-p</code></h3>
+<div id="outline-container-org3728f20" class="outline-3">
+<h3 id="org3728f20"><span class="section-number-3">3.2.</span> Use <code>seq-some</code> or <code>seq-every-p</code></h3>
 </div>
 
-<div id="outline-container-orgd43e31f" class="outline-3">
-<h3 id="orgd43e31f"><span class="section-number-3">3.3.</span> Use <code>error</code> or <code>user-error</code> to Signal Error and Exit Process</h3>
+<div id="outline-container-orgf609e16" class="outline-3">
+<h3 id="orgf609e16"><span class="section-number-3">3.3.</span> Use <code>error</code> or <code>user-error</code> to Signal Error and Exit Process</h3>
 </div>
 </div>
 </div>

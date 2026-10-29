@@ -225,45 +225,45 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgcf5fb10">1. Make Simpler (DDPM): Only Predict Noise</a>
+<li><a href="#org439083d">1. Make Simpler (DDPM): Only Predict Noise</a>
 <ul>
-<li><a href="#orgfdbb15d">1.1. Forward Process Simplification</a></li>
-<li><a href="#org05140b5">1.2. Backward Process Simplification</a></li>
-<li><a href="#org4d0bb52">1.3. DDPM Training</a>
+<li><a href="#org8e250f0">1.1. Forward Process Simplification</a></li>
+<li><a href="#org3a6ff00">1.2. Backward Process Simplification</a></li>
+<li><a href="#org54eca46">1.3. DDPM Training</a>
 <ul>
-<li><a href="#org355f648">1.3.1. Reparameterization of \( \mathbf{x}_{t} \)</a></li>
-<li><a href="#org88190ea">1.3.2. Derivation</a></li>
-<li><a href="#orga5543bb">1.3.3. Training Algorithm</a></li>
+<li><a href="#org604de15">1.3.1. Reparameterization of \( \mathbf{x}_{t} \)</a></li>
+<li><a href="#org4893ff7">1.3.2. Derivation</a></li>
+<li><a href="#org0045fc1">1.3.3. Training Algorithm</a></li>
 </ul>
 </li>
-<li><a href="#org0e22af7">1.4. DDPM Sampling</a>
+<li><a href="#org3275a4c">1.4. DDPM Sampling</a>
 <ul>
-<li><a href="#org553ccd9">1.4.1. Sampling Algorithm</a></li>
+<li><a href="#orgf5b41bd">1.4.1. Sampling Algorithm</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org30375ce">2. Noise Schedule and Signal-to-Noise Ratio</a></li>
-<li><a href="#org47e0386">3. Network Parameterization</a></li>
-<li><a href="#orga4b8786">4. Connection to Denoising Score Matching</a></li>
-<li><a href="#orgfa42dda">5. Practical Details and Limitations</a></li>
-<li><a href="#orgb28089f">6. Beyond the Original DDPM</a></li>
-<li><a href="#orgdfa31b8">7. References</a></li>
+<li><a href="#org4473b4b">2. Noise Schedule and Signal-to-Noise Ratio</a></li>
+<li><a href="#org1a4a0e0">3. Network Parameterization</a></li>
+<li><a href="#org445a371">4. Connection to Denoising Score Matching</a></li>
+<li><a href="#orgf638073">5. Practical Details and Limitations</a></li>
+<li><a href="#orga3d98bc">6. Beyond the Original DDPM</a></li>
+<li><a href="#org8b098bc">7. References</a></li>
 </ul>
 </div>
 </div>
 <p>
 The prerequisite for this article is <a href="General Diffusion Models.html#ID-83cdc6ea-c230-4e77-bc2a-e2ae34e5a50e">Diffusion Models</a>
 </p>
-<div id="outline-container-orgcf5fb10" class="outline-2">
-<h2 id="orgcf5fb10"><span class="section-number-2">1.</span> Make Simpler (DDPM): Only Predict Noise</h2>
+<div id="outline-container-org439083d" class="outline-2">
+<h2 id="org439083d"><span class="section-number-2">1.</span> Make Simpler (DDPM): Only Predict Noise</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 DDPM parameterizes the reverse-process mean through a network that predicts the noise added to \(\mathbf{x}_{0}\). Predicting noise is not the definition of a diffusion probabilistic model—one could instead predict \(\mathbf{x}_{0}\) or the reverse mean directly—but it gives the particularly simple and effective DDPM training objective.
 </p>
 </div>
-<div id="outline-container-orgfdbb15d" class="outline-3">
-<h3 id="orgfdbb15d"><span class="section-number-3">1.1.</span> Forward Process Simplification</h3>
+<div id="outline-container-org8e250f0" class="outline-3">
+<h3 id="org8e250f0"><span class="section-number-3">1.1.</span> Forward Process Simplification</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Let \(\alpha_{t}:=1-\beta_{t}\) and \( \bar{\alpha}_{t} := \prod_{s=1}^{t} \alpha_{s} \), then we can prove mathematically that the following holds
@@ -293,7 +293,7 @@ where <sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a><
 \]
 </p>
 
-<div class="note" id="orgd8e2e8a">
+<div class="note" id="orgd6d8137">
 <p>
 Let derive \( q(\mathbf{x}_{t}\mid \mathbf{x}_{0}) \). First, let&rsquo;s represent \( \mathbf{x}_{2} \) with \( \mathbf{x}_{0} \). By \( \mathbf{x}_{2} = \sqrt{\alpha_{2}} \mathbf{x}_{1} + \sqrt{1-\alpha_{2}}\epsilon_{2} \) and \( \mathbf{x}_{1} = \sqrt{\alpha_{1}} \mathbf{x}_{0} + \sqrt{1-\alpha_{1}}\epsilon_{1} \) 
 </p>
@@ -328,7 +328,7 @@ And since <span class="underline">the linear combination of Gaussians is also Ga
 
 </div>
 
-<div class="note" id="org3bd2570">
+<div class="note" id="org0ce5884">
 <p>
 Let&rsquo;s drive the posterior \( q(\mathbf{x}_{t-1}\mid \mathbf{x}_{t}, \mathbf{x}_{0}) \). By Bayes&rsquo; Rule,
 </p>
@@ -370,8 +370,8 @@ The prior is chosen as \(p(\mathbf{x}_{T})=\mathcal{N}(0,\mathbf{I})\). With a s
 </p>
 </div>
 </div>
-<div id="outline-container-org05140b5" class="outline-3">
-<h3 id="org05140b5"><span class="section-number-3">1.2.</span> Backward Process Simplification</h3>
+<div id="outline-container-org3a6ff00" class="outline-3">
+<h3 id="org3a6ff00"><span class="section-number-3">1.2.</span> Backward Process Simplification</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 In the original DDPM, the <b>reverse-process variance is fixed</b> rather than learned:
@@ -398,12 +398,12 @@ L_{t-1} = \mathbb{E}_{q}\left[ \frac{1}{2\sigma_{t}^{2}} \| \tilde{\boldsymbol{\
 </p>
 </div>
 </div>
-<div id="outline-container-org4d0bb52" class="outline-3">
-<h3 id="org4d0bb52"><span class="section-number-3">1.3.</span> DDPM Training</h3>
+<div id="outline-container-org54eca46" class="outline-3">
+<h3 id="org54eca46"><span class="section-number-3">1.3.</span> DDPM Training</h3>
 <div class="outline-text-3" id="text-1-3">
 </div>
-<div id="outline-container-org355f648" class="outline-4">
-<h4 id="org355f648"><span class="section-number-4">1.3.1.</span> Reparameterization of \( \mathbf{x}_{t} \)</h4>
+<div id="outline-container-org604de15" class="outline-4">
+<h4 id="org604de15"><span class="section-number-4">1.3.1.</span> Reparameterization of \( \mathbf{x}_{t} \)</h4>
 <div class="outline-text-4" id="text-1-3-1">
 <p>
 Since \( q(\mathbf{x}_{t}\mid\mathbf{x}_{0}) = \mathcal{N}(\mathbf{x}_{t}; \sqrt{\bar{\alpha}_{t}} \mathbf{x}_{0}, (1-\bar{\alpha}_{t})\mathbf{I}) \), we apply the reparameterization trick to sample \( \mathbf{x}_{t} \) within one step:
@@ -416,8 +416,8 @@ Since \( q(\mathbf{x}_{t}\mid\mathbf{x}_{0}) = \mathcal{N}(\mathbf{x}_{t}; \sqrt
 </p>
 </div>
 </div>
-<div id="outline-container-org88190ea" class="outline-4">
-<h4 id="org88190ea"><span class="section-number-4">1.3.2.</span> Derivation</h4>
+<div id="outline-container-org4893ff7" class="outline-4">
+<h4 id="org4893ff7"><span class="section-number-4">1.3.2.</span> Derivation</h4>
 <div class="outline-text-4" id="text-1-3-2">
 <p>
 We insert \( \mathbf{x}_{0} = \frac{\mathbf{x}_{t}-\sqrt{1-\bar{\alpha}_{t}}\boldsymbol{\epsilon}}{\sqrt{\bar{\alpha}_{t}}} \) into \(\tilde{\boldsymbol{\mu}}_{t}\):
@@ -470,7 +470,7 @@ L_{\text{simple}} = \mathbb{E}_{t,\mathbf{x}_{0}, \boldsymbol{\epsilon}}\left[ \
 </p>
 
 <p>
-Here \(t\sim\operatorname{Uniform}\{1,\ldots,T\}\), \(\mathbf{x}_{0}\sim q_{\mathrm{data}}\), \(\boldsymbol{\epsilon}\sim\mathcal{N}(0,\mathbf{I})\), and \(\mathbf{x}_{t}\) is obtained with the <a href="#org144d65e">reparameterization formula</a>. This is a reweighted version of the ELBO terms governing the mean, not the exact negative log-likelihood. In particular, it does not train a learned reverse variance.
+Here \(t\sim\operatorname{Uniform}\{1,\ldots,T\}\), \(\mathbf{x}_{0}\sim q_{\mathrm{data}}\), \(\boldsymbol{\epsilon}\sim\mathcal{N}(0,\mathbf{I})\), and \(\mathbf{x}_{t}\) is obtained with the <a href="#orgb88e9c8">reparameterization formula</a>. This is a reweighted version of the ELBO terms governing the mean, not the exact negative log-likelihood. In particular, it does not train a learned reverse variance.
 </p>
 
 <p>
@@ -478,8 +478,8 @@ The closed form for \(q(\mathbf{x}_{t}\mid\mathbf{x}_{0})\) is crucial: training
 </p>
 </div>
 </div>
-<div id="outline-container-orga5543bb" class="outline-4">
-<h4 id="orga5543bb"><span class="section-number-4">1.3.3.</span> Training Algorithm</h4>
+<div id="outline-container-org0045fc1" class="outline-4">
+<h4 id="org0045fc1"><span class="section-number-4">1.3.3.</span> Training Algorithm</h4>
 <div class="outline-text-4" id="text-1-3-3">
 <p>
 For each optimization step:
@@ -495,11 +495,11 @@ For each optimization step:
 </div>
 </div>
 </div>
-<div id="outline-container-org0e22af7" class="outline-3">
-<h3 id="org0e22af7"><span class="section-number-3">1.4.</span> DDPM Sampling</h3>
+<div id="outline-container-org3275a4c" class="outline-3">
+<h3 id="org3275a4c"><span class="section-number-3">1.4.</span> DDPM Sampling</h3>
 <div class="outline-text-3" id="text-1-4">
 <p>
-Start from \(\mathbf{x}_{T}\sim\mathcal{N}(0,\mathbf{I})\). At each reverse step, sample from <a href="#org5fcfa7c">the reverse transition</a>
+Start from \(\mathbf{x}_{T}\sim\mathcal{N}(0,\mathbf{I})\). At each reverse step, sample from <a href="#org6e382bb">the reverse transition</a>
 </p>
 
 <p>
@@ -522,8 +522,8 @@ and we plug in the definition of \( \boldsymbol{\mu}_{\theta} \):
 where \(\mathbf{z}\sim\mathcal{N}(0,\mathbf{I})\) for \(t>1\), and \(\mathbf{z}=0\) for \(t=1\) so that noise is not added to the final sample.
 </p>
 </div>
-<div id="outline-container-org553ccd9" class="outline-4">
-<h4 id="org553ccd9"><span class="section-number-4">1.4.1.</span> Sampling Algorithm</h4>
+<div id="outline-container-orgf5b41bd" class="outline-4">
+<h4 id="orgf5b41bd"><span class="section-number-4">1.4.1.</span> Sampling Algorithm</h4>
 <div class="outline-text-4" id="text-1-4-1">
 <ol class="org-ol">
 <li>Sample \(\mathbf{x}_{T}\sim\mathcal{N}(0,\mathbf{I})\).</li>
@@ -542,8 +542,8 @@ Unlike training, ancestral DDPM sampling is sequential and normally requires hun
 </div>
 </div>
 </div>
-<div id="outline-container-org30375ce" class="outline-2">
-<h2 id="org30375ce"><span class="section-number-2">2.</span> Noise Schedule and Signal-to-Noise Ratio</h2>
+<div id="outline-container-org4473b4b" class="outline-2">
+<h2 id="org4473b4b"><span class="section-number-2">2.</span> Noise Schedule and Signal-to-Noise Ratio</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The schedule \(\{\beta_t\}_{t=1}^{T}\) controls how quickly information is destroyed. It must satisfy \(0<\beta_t<1\), and is chosen so that \(\bar{\alpha}_{T}\) is close to zero. The original DDPM used a linear \(\beta_t\) schedule; Improved DDPM introduced a cosine schedule for \(\bar{\alpha}_t\).
@@ -564,8 +564,8 @@ Early timesteps have high SNR and mostly preserve the data; late timesteps have 
 </p>
 </div>
 </div>
-<div id="outline-container-org47e0386" class="outline-2">
-<h2 id="org47e0386"><span class="section-number-2">3.</span> Network Parameterization</h2>
+<div id="outline-container-org1a4a0e0" class="outline-2">
+<h2 id="org1a4a0e0"><span class="section-number-2">3.</span> Network Parameterization</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 One neural network is shared across all timesteps. It must therefore receive both the noisy sample \(\mathbf{x}_{t}\) and a representation of \(t\) (or equivalently the noise level). The original image DDPM uses a U-Net-like architecture with sinusoidal timestep embeddings injected into its residual blocks, along with attention at selected resolutions.
@@ -586,8 +586,8 @@ These parameterizations contain equivalent information in the idealized setting 
 </p>
 </div>
 </div>
-<div id="outline-container-orga4b8786" class="outline-2">
-<h2 id="orga4b8786"><span class="section-number-2">4.</span> Connection to Denoising Score Matching</h2>
+<div id="outline-container-org445a371" class="outline-2">
+<h2 id="org445a371"><span class="section-number-2">4.</span> Connection to Denoising Score Matching</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 The <i>score</i> of the noisy marginal is \(\nabla_{\mathbf{x}_{t}}\log q_t(\mathbf{x}_{t})\). For the conditional Gaussian corruption,
@@ -617,8 +617,8 @@ Minimizing the noise-prediction MSE is therefore equivalent, up to timestep-depe
 </p>
 </div>
 </div>
-<div id="outline-container-orgfa42dda" class="outline-2">
-<h2 id="orgfa42dda"><span class="section-number-2">5.</span> Practical Details and Limitations</h2>
+<div id="outline-container-orgf638073" class="outline-2">
+<h2 id="orgf638073"><span class="section-number-2">5.</span> Practical Details and Limitations</h2>
 <div class="outline-text-2" id="text-5">
 <ul class="org-ul">
 <li>Image values are usually scaled to a fixed range such as \([-1,1]\).</li>
@@ -629,8 +629,8 @@ Minimizing the noise-prediction MSE is therefore equivalent, up to timestep-depe
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb28089f" class="outline-2">
-<h2 id="orgb28089f"><span class="section-number-2">6.</span> Beyond the Original DDPM</h2>
+<div id="outline-container-orga3d98bc" class="outline-2">
+<h2 id="orga3d98bc"><span class="section-number-2">6.</span> Beyond the Original DDPM</h2>
 <div class="outline-text-2" id="text-6">
 <ul class="org-ul">
 <li><i>Improved DDPM</i> learns the reverse variance, introduces a cosine schedule, and improves likelihood and sampling efficiency.</li>
@@ -641,8 +641,8 @@ Minimizing the noise-prediction MSE is therefore equivalent, up to timestep-depe
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdfa31b8" class="outline-2">
-<h2 id="orgdfa31b8"><span class="section-number-2">7.</span> References</h2>
+<div id="outline-container-org8b098bc" class="outline-2">
+<h2 id="org8b098bc"><span class="section-number-2">7.</span> References</h2>
 <div class="outline-text-2" id="text-7">
 <ul class="org-ul">
 <li>Jonathan Ho, Ajay Jain, Pieter Abbeel. <i>Denoising Diffusion Probabilistic Models</i>. NeurIPS 2020. <a href="https://arxiv.org/abs/2006.11239">https://arxiv.org/abs/2006.11239</a></li>

@@ -24,7 +24,7 @@ body {
 }
 @media screen and (min-width: 600px) {
   body {
-    font-size: 18px;
+    font-size: 20px;
   }
 }
 @media screen and (min-width: 910px) {
@@ -429,4 +429,15 @@ body {
 
 #content > .article-desc a:hover {
   text-decoration: underline;
+}
+
+/* Math size. KaTeX's stylesheet sets `.katex { font-size: 1.21em }` and
+ * loads after ours, so these selectors need extra specificity to win:
+ * `body .katex` (inline) beats `.katex`, and `.katex-display > .katex`
+ * (display) beats both. Tune the sizes in variables.css. */
+body .katex {
+  font-size: var(--math-inline-size, 1.21em);
+}
+.katex-display > .katex {
+  font-size: var(--math-display-size, 1.21em);
 }

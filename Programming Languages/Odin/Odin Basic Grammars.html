@@ -221,43 +221,43 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb4592bc">1. Control Flows</a>
+<li><a href="#orged0dc75">1. Control Flows</a>
 <ul>
-<li><a href="#org5e8bd0d">1.1. <code>if</code> statement and <code>when</code> statement</a></li>
-<li><a href="#orga0e4593">1.2. Switch Statement</a></li>
+<li><a href="#org33c77f5">1.1. <code>if</code> statement and <code>when</code> statement</a></li>
+<li><a href="#orgd2944c3">1.2. Switch Statement</a></li>
 </ul>
 </li>
-<li><a href="#orgf60d4e4">2. Resource clean up with <code>defer</code></a></li>
-<li><a href="#org01ed05d">3. Parameters</a>
+<li><a href="#org1955747">2. Resource clean up with <code>defer</code></a></li>
+<li><a href="#org3a9afe4">3. Parameters</a>
 <ul>
-<li><a href="#org2949390">3.1. Variadic Parameters</a></li>
-<li><a href="#orgc9da7f6">3.2. Multiple Results</a></li>
-<li><a href="#org3546aa0">3.3. Named Results</a></li>
-<li><a href="#org0ad5ff8">3.4. Named Arguments</a></li>
+<li><a href="#org32f98d2">3.1. Variadic Parameters</a></li>
+<li><a href="#org9debdbc">3.2. Multiple Results</a></li>
+<li><a href="#org457f951">3.3. Named Results</a></li>
+<li><a href="#org1edd2b7">3.4. Named Arguments</a></li>
 </ul>
 </li>
-<li><a href="#org026fa8a">4. Type Conversion</a>
+<li><a href="#orgbe9a0f6">4. Type Conversion</a>
 <ul>
-<li><a href="#org58e4e5a">4.1. Addresses</a></li>
+<li><a href="#orga7833b7">4.1. Addresses</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb4592bc" class="outline-2">
-<h2 id="orgb4592bc"><span class="section-number-2">1.</span> Control Flows</h2>
+<div id="outline-container-orged0dc75" class="outline-2">
+<h2 id="orged0dc75"><span class="section-number-2">1.</span> Control Flows</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org5e8bd0d" class="outline-3">
-<h3 id="org5e8bd0d"><span class="section-number-3">1.1.</span> <code>if</code> statement and <code>when</code> statement</h3>
+<div id="outline-container-org33c77f5" class="outline-3">
+<h3 id="org33c77f5"><span class="section-number-3">1.1.</span> <code>if</code> statement and <code>when</code> statement</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 <code>when</code> statement is <b>compile-time</b> <code>if</code> statement. Similar to <code>if constexpr</code> in C++.
 </p>
 </div>
 </div>
-<div id="outline-container-orga0e4593" class="outline-3">
-<h3 id="orga0e4593"><span class="section-number-3">1.2.</span> Switch Statement</h3>
+<div id="outline-container-orgd2944c3" class="outline-3">
+<h3 id="orgd2944c3"><span class="section-number-3">1.2.</span> Switch Statement</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 Unlike C++, Odin&rsquo;s <code>switch</code> only executes 1 branch, the selected branch.
@@ -265,8 +265,8 @@ Unlike C++, Odin&rsquo;s <code>switch</code> only executes 1 branch, the selecte
 </div>
 </div>
 </div>
-<div id="outline-container-orgf60d4e4" class="outline-2">
-<h2 id="orgf60d4e4"><span class="section-number-2">2.</span> Resource clean up with <code>defer</code></h2>
+<div id="outline-container-org1955747" class="outline-2">
+<h2 id="org1955747"><span class="section-number-2">2.</span> Resource clean up with <code>defer</code></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The <code>defer</code> statement defers the execution of a statement until the end of the scope it is in. <code>defer</code> statement are executed in the reverse order that they were declared. In addition, we can also defer entire block or <code>if</code> statement.
@@ -289,8 +289,8 @@ The <code>defer</code> statement defers the execution of a statement until the e
 </div>
 </div>
 </div>
-<div id="outline-container-org01ed05d" class="outline-2">
-<h2 id="org01ed05d"><span class="section-number-2">3.</span> Parameters</h2>
+<div id="outline-container-org3a9afe4" class="outline-2">
+<h2 id="org3a9afe4"><span class="section-number-2">3.</span> Parameters</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 The calling convention is the same as C, but
@@ -305,8 +305,8 @@ The calling convention is the same as C, but
 All parameters are <i>immutable</i>.
 </p>
 </div>
-<div id="outline-container-org2949390" class="outline-3">
-<h3 id="org2949390"><span class="section-number-3">3.1.</span> Variadic Parameters</h3>
+<div id="outline-container-org32f98d2" class="outline-3">
+<h3 id="org32f98d2"><span class="section-number-3">3.1.</span> Variadic Parameters</h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="org-src-container">
 <pre class="src src-odin"><code><span class="org-function-name">sum</span> <span class="org-punctuation">::</span> <span class="org-keyword">proc</span><span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">(</span></span><span class="org-variable-use">nums</span><span class="org-punctuation">:</span> <span class="org-punctuation">..</span><span class="org-type">int</span><span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">)</span></span> <span class="org-punctuation">-&gt;</span> <span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">(</span></span><span class="org-variable-use">result</span><span class="org-punctuation">:</span> <span class="org-type">int</span><span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">)</span></span> <span class="org-punctuation"><span class="org-rainbow-delimiters-depth-1">{</span></span>
@@ -323,24 +323,24 @@ All parameters are <i>immutable</i>.
 </div>
 </div>
 </div>
-<div id="outline-container-orgc9da7f6" class="outline-3">
-<h3 id="orgc9da7f6"><span class="section-number-3">3.2.</span> Multiple Results</h3>
+<div id="outline-container-org9debdbc" class="outline-3">
+<h3 id="org9debdbc"><span class="section-number-3">3.2.</span> Multiple Results</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 Results are returned in tuple-like syntax (<code>swap :: proc(x, y: int) -&gt; (int, int)</code>) and can be unpacked with <code>a,b := swap(1,2)</code>
 </p>
 </div>
 </div>
-<div id="outline-container-org3546aa0" class="outline-3">
-<h3 id="org3546aa0"><span class="section-number-3">3.3.</span> Named Results</h3>
+<div id="outline-container-org457f951" class="outline-3">
+<h3 id="org457f951"><span class="section-number-3">3.3.</span> Named Results</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Define the variable to return in declaration, not with <code>return</code> statement. Like in Solidity. It&rsquo;s also possible to give default value for returned value.
 </p>
 </div>
 </div>
-<div id="outline-container-org0ad5ff8" class="outline-3">
-<h3 id="org0ad5ff8"><span class="section-number-3">3.4.</span> Named Arguments</h3>
+<div id="outline-container-org1edd2b7" class="outline-3">
+<h3 id="org1edd2b7"><span class="section-number-3">3.4.</span> Named Arguments</h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 As in Python, call the procedure with explicit argument <code>arg=value</code>.
@@ -348,8 +348,8 @@ As in Python, call the procedure with explicit argument <code>arg=value</code>.
 </div>
 </div>
 </div>
-<div id="outline-container-org026fa8a" class="outline-2">
-<h2 id="org026fa8a"><span class="section-number-2">4.</span> Type Conversion</h2>
+<div id="outline-container-orgbe9a0f6" class="outline-2">
+<h2 id="orgbe9a0f6"><span class="section-number-2">4.</span> Type Conversion</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 We can use <code>T(var)</code> or <code>cast(T) var</code> to convert <code>var</code> into type <code>T</code>, which can also be done with <code>auto_cast var</code> operator.
@@ -359,8 +359,8 @@ We can use <code>T(var)</code> or <code>cast(T) var</code> to convert <code>var<
 <code>transmute(T) var</code> is a bit cast conversion, similar to <code>reinterpret_cast&lt;T&gt;(var)</code>.
 </p>
 </div>
-<div id="outline-container-org58e4e5a" class="outline-3">
-<h3 id="org58e4e5a"><span class="section-number-3">4.1.</span> Addresses</h3>
+<div id="outline-container-orga7833b7" class="outline-3">
+<h3 id="orga7833b7"><span class="section-number-3">4.1.</span> Addresses</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 <code>^T</code> denotes pointer type that points to a value of type <code>T</code>. <code>&amp;x</code> generates a pointer of <code>^T</code> to <code>x</code>. <code>x^</code> is dereferencing.

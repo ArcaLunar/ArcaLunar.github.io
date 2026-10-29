@@ -225,14 +225,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge2a1477">1. Basic Strategies</a>
+<li><a href="#orgf3dd263">1. Basic Strategies</a>
 <ul>
-<li><a href="#orgb3a2c07">1.1. Best Fit</a></li>
-<li><a href="#orgd840c57">1.2. Worst Fit</a></li>
-<li><a href="#orgbd6e8bf">1.3. First Fit</a></li>
-<li><a href="#orga5aef39">1.4. Next Fit</a></li>
-<li><a href="#org2fdee33">1.5. Segregated Lists</a></li>
-<li><a href="#org345783f">1.6. Buddy Allocation</a></li>
+<li><a href="#org01e532d">1.1. Best Fit</a></li>
+<li><a href="#org7de954d">1.2. Worst Fit</a></li>
+<li><a href="#orgba7b322">1.3. First Fit</a></li>
+<li><a href="#org084f25e">1.4. Next Fit</a></li>
+<li><a href="#orgfee877c">1.5. Segregated Lists</a></li>
+<li><a href="#org384f285">1.6. Buddy Allocation</a></li>
 </ul>
 </li>
 </ul>
@@ -242,7 +242,7 @@
 In <a href="Address Translation.html#ID-4b6a3661-4299-444a-9acd-f8e2a219c7c8">Address Translation: Segmentation</a>, we mentioned that segmentation introduces external fragmentation.
 </p>
 
-<div class="definition" id="orgdbd17b8">
+<div class="definition" id="orge119b28">
 <dl class="org-dl">
 <dt>Splitting and Coalescing</dt><dd>A common technique used in allocators. Splitting is that, For example, to allocate for \(A\) bytes within a \(B\) bytes block, we will split this block into 2 parts \(A,B-A\). While coalescing is the contrast that it merges adjacent continuous blocks.</dd>
 
@@ -250,32 +250,32 @@ In <a href="Address Translation.html#ID-4b6a3661-4299-444a-9acd-f8e2a219c7c8">Ad
 </dl>
 
 </div>
-<div id="outline-container-orge2a1477" class="outline-2">
-<h2 id="orge2a1477"><span class="section-number-2">1.</span> Basic Strategies</h2>
+<div id="outline-container-orgf3dd263" class="outline-2">
+<h2 id="orgf3dd263"><span class="section-number-2">1.</span> Basic Strategies</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orgb3a2c07" class="outline-3">
-<h3 id="orgb3a2c07"><span class="section-number-3">1.1.</span> Best Fit</h3>
+<div id="outline-container-org01e532d" class="outline-3">
+<h3 id="org01e532d"><span class="section-number-3">1.1.</span> Best Fit</h3>
 </div>
 
-<div id="outline-container-orgd840c57" class="outline-3">
-<h3 id="orgd840c57"><span class="section-number-3">1.2.</span> Worst Fit</h3>
+<div id="outline-container-org7de954d" class="outline-3">
+<h3 id="org7de954d"><span class="section-number-3">1.2.</span> Worst Fit</h3>
 </div>
 
-<div id="outline-container-orgbd6e8bf" class="outline-3">
-<h3 id="orgbd6e8bf"><span class="section-number-3">1.3.</span> First Fit</h3>
+<div id="outline-container-orgba7b322" class="outline-3">
+<h3 id="orgba7b322"><span class="section-number-3">1.3.</span> First Fit</h3>
 </div>
 
-<div id="outline-container-orga5aef39" class="outline-3">
-<h3 id="orga5aef39"><span class="section-number-3">1.4.</span> Next Fit</h3>
+<div id="outline-container-org084f25e" class="outline-3">
+<h3 id="org084f25e"><span class="section-number-3">1.4.</span> Next Fit</h3>
 </div>
 
-<div id="outline-container-org2fdee33" class="outline-3">
-<h3 id="org2fdee33"><span class="section-number-3">1.5.</span> Segregated Lists</h3>
+<div id="outline-container-orgfee877c" class="outline-3">
+<h3 id="orgfee877c"><span class="section-number-3">1.5.</span> Segregated Lists</h3>
 </div>
 
-<div id="outline-container-org345783f" class="outline-3">
-<h3 id="org345783f"><span class="section-number-3">1.6.</span> Buddy Allocation</h3>
+<div id="outline-container-org384f285" class="outline-3">
+<h3 id="org384f285"><span class="section-number-3">1.6.</span> Buddy Allocation</h3>
 </div>
 </div>
 </div>

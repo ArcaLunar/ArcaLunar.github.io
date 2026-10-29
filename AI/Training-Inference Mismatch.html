@@ -224,14 +224,114 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8d0e129">1. Why Industrial RL Frameworks Adopt Different Engines for Inference and Training</a></li>
+<li><a href="#orga1c8a22">1. Why Industrial RL Frameworks Adopt Different Engines for Inference and Training</a></li>
+<li><a href="#org3f4d7e9">2. What is Training-Inference Mismatch</a>
+<ul>
+<li><a href="#org853267f">2.1. Training-Inference Mismatch in MoE Models</a></li>
+</ul>
+</li>
+<li><a href="#org5ba4163">3. Solutions</a>
+<ul>
+<li><a href="#orgcbd7430">3.1. Algorithmic Solution</a>
+<ul>
+<li><a href="#org39a6997">3.1.1. GSPO</a></li>
+<li><a href="#org0ceea53">3.1.2. Routing Replay</a></li>
+</ul>
+</li>
+<li><a href="#orgcc00124">3.2. Engineering Solution</a>
+<ul>
+<li><a href="#org30c457a">3.2.1. Use Higher Precision</a></li>
+<li><a href="#org136040b">3.2.2. Masked Importance Sampling</a></li>
+<li><a href="#orgab01438">3.2.3. Truncated Importance Sampling</a></li>
+<li><a href="#orgefc7876">3.2.4. Veto Mechanism</a></li>
+<li><a href="#org4e57ab8">3.2.5. Batch Normalization</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org8d0e129" class="outline-2">
-<h2 id="org8d0e129"><span class="section-number-2">1.</span> Why Industrial RL Frameworks Adopt Different Engines for Inference and Training</h2>
+<div id="outline-container-orga1c8a22" class="outline-2">
+<h2 id="orga1c8a22"><span class="section-number-2">1.</span> Why Industrial RL Frameworks Adopt Different Engines for Inference and Training<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup></h2>
+<div class="outline-text-2" id="text-1">
+<p>
+A preliminary knowledge, currently in all industrial frameworks adopts different engines for inference and training, for example, SGLang for inference and Megatron for training in Slime, vLLM for inference and FSDP2 for training in VeRL.
+</p>
+
+<p>
+Why this design? This is because the requirements of inference and training are different. Training requires <i>backprop</i>, <i>large HBM</i>, <i>gradient computation</i>, and <i>parameter synchronization</i> (if parallelized), while inference requires <i>high throughput</i>, <i>low latency</i>, <i>KV cache management</i>, and <i>dynamic batching</i>, as in vLLM and SGLang. They have different optimal objective. Therefore, currently there&rsquo;s no single framework can handle these 2 as the same time.
+</p>
 </div>
 </div>
+<div id="outline-container-org3f4d7e9" class="outline-2">
+<h2 id="org3f4d7e9"><span class="section-number-2">2.</span> What is Training-Inference Mismatch</h2>
+<div class="outline-text-2" id="text-2">
+<dl class="org-dl">
+<dt>Training-Inference Mismatch</dt><dd>This is a class of issues caused by the <b>numerical difference</b> during LLM RL post-training between the inference engine (e.g., vLLM, SGLang) and the training engine (e.g., FSDP, Megatron).</dd>
+</dl>
+</div>
+<div id="outline-container-org853267f" class="outline-3">
+<h3 id="org853267f"><span class="section-number-3">2.1.</span> Training-Inference Mismatch in MoE Models</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+The TIM problems get more severe when it comes to MoE models, for a couple of reasons.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-org5ba4163" class="outline-2">
+<h2 id="org5ba4163"><span class="section-number-2">3.</span> Solutions</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-orgcbd7430" class="outline-3">
+<h3 id="orgcbd7430"><span class="section-number-3">3.1.</span> Algorithmic Solution</h3>
+<div class="outline-text-3" id="text-3-1">
+</div>
+<div id="outline-container-org39a6997" class="outline-4">
+<h4 id="org39a6997"><span class="section-number-4">3.1.1.</span> GSPO</h4>
+</div>
+
+<div id="outline-container-org0ceea53" class="outline-4">
+<h4 id="org0ceea53"><span class="section-number-4">3.1.2.</span> Routing Replay</h4>
+</div>
+</div>
+<div id="outline-container-orgcc00124" class="outline-3">
+<h3 id="orgcc00124"><span class="section-number-3">3.2.</span> Engineering Solution</h3>
+<div class="outline-text-3" id="text-3-2">
+</div>
+<div id="outline-container-org30c457a" class="outline-4">
+<h4 id="org30c457a"><span class="section-number-4">3.2.1.</span> Use Higher Precision</h4>
+</div>
+
+<div id="outline-container-org136040b" class="outline-4">
+<h4 id="org136040b"><span class="section-number-4">3.2.2.</span> Masked Importance Sampling</h4>
+</div>
+
+<div id="outline-container-orgab01438" class="outline-4">
+<h4 id="orgab01438"><span class="section-number-4">3.2.3.</span> Truncated Importance Sampling</h4>
+</div>
+
+<div id="outline-container-orgefc7876" class="outline-4">
+<h4 id="orgefc7876"><span class="section-number-4">3.2.4.</span> Veto Mechanism</h4>
+</div>
+
+<div id="outline-container-org4e57ab8" class="outline-4">
+<h4 id="org4e57ab8"><span class="section-number-4">3.2.5.</span> Batch Normalization</h4>
+</div>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">Based on <a href="https://zhuanlan.zhihu.com/p/2024520001596454677">this blog</a>.</p></div></div>
+
+
+</div>
+</div></div>
 <div id="postamble" class="status">
 <p class="date">Date: 2026-09-30 Wed</p>
 <p class="author">Author: ArcaLunar</p>

@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RL Training-Inference Inconsistency, Diagnostics, and Solution</title>
+<meta name="author" content="ArcaLunar" />
+<meta name="description" content="Training-Inference Inconsistency refers to a class of issues that the logprob of tokens mismatch between inference stage and training stage, causing training problems like reward dropping, etc. Results could be amplified in case of MoE training. This post briefly discusses related problems, diagnostics, and possible causes." />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/base.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/toc.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
+<script src="../.assets/foldable-lists.js"></script>
+<script src="../.assets/home.js"></script>
+<script src="../.assets/article.js"></script>
+</head>
+<body>
+<div id="preamble" class="status">
+<p class="site-nav"><a href="/">Blog</a> · <a href="/academic/">Academic</a></p>
+</div>
+<div id="content" class="content">
+<h1 class="title">RL Training-Inference Inconsistency, Diagnostics, and Solution</h1>
+<p class="article-desc">Training-Inference Inconsistency refers to a class of issues that the logprob of tokens mismatch between inference stage and training stage, causing training problems like reward dropping, etc. Results could be amplified in case of MoE training. This post briefly discusses related problems, diagnostics, and possible causes.</p>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org3251573">1. Why Industrial RL Frameworks Adopt Different Engines for Inference and Training</a></li>
+<li><a href="#org31daae2">2. What is Training-Inference Mismatch</a>
+<ul>
+<li><a href="#orgf423a60">2.1. Training-Inference Mismatch in MoE Models</a></li>
+</ul>
+</li>
+<li><a href="#orga02f44a">3. Solutions</a>
+<ul>
+<li><a href="#org25e5dc1">3.1. Algorithmic Solution</a>
+<ul>
+<li><a href="#org47c0056">3.1.1. GSPO</a></li>
+<li><a href="#org16da82d">3.1.2. Routing Replay</a></li>
+</ul>
+</li>
+<li><a href="#orgbf1c401">3.2. Engineering Solution</a>
+<ul>
+<li><a href="#org90b022f">3.2.1. Use Higher Precision</a></li>
+<li><a href="#org629e191">3.2.2. Masked Importance Sampling</a></li>
+<li><a href="#org8b7c67b">3.2.3. Truncated Importance Sampling</a></li>
+<li><a href="#org524dc19">3.2.4. Veto Mechanism</a></li>
+<li><a href="#org155123b">3.2.5. Batch Normalization</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org3251573" class="outline-2">
+<h2 id="org3251573"><span class="section-number-2">1.</span> Why Industrial RL Frameworks Adopt Different Engines for Inference and Training<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup></h2>
+<div class="outline-text-2" id="text-1">
+<p>
+A preliminary knowledge, currently in all industrial frameworks adopts different engines for inference and training, for example, SGLang for inference and Megatron for training in Slime, vLLM for inference and FSDP2 for training in VeRL.
+</p>
+
+<p>
+Why this design? This is because the requirements of inference and training are different. Training requires <i>backprop</i>, <i>large HBM</i>, <i>gradient computation</i>, and <i>parameter synchronization</i> (if parallelized), while inference requires <i>high throughput</i>, <i>low latency</i>, <i>KV cache management</i>, and <i>dynamic batching</i>, as in vLLM and SGLang. They have different optimal objective. Therefore, currently there&rsquo;s no single framework can handle these 2 as the same time.
+</p>
+</div>
+</div>
+<div id="outline-container-org31daae2" class="outline-2">
+<h2 id="org31daae2"><span class="section-number-2">2.</span> What is Training-Inference Mismatch</h2>
+<div class="outline-text-2" id="text-2">
+<dl class="org-dl">
+<dt>Training-Inference Mismatch</dt><dd>This is a class of issues caused by the <b>numerical difference</b> during LLM RL post-training between the inference engine (e.g., vLLM, SGLang) and the training engine (e.g., FSDP, Megatron).</dd>
+</dl>
+</div>
+<div id="outline-container-orgf423a60" class="outline-3">
+<h3 id="orgf423a60"><span class="section-number-3">2.1.</span> Training-Inference Mismatch in MoE Models</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+The TIM problems get more severe when it comes to MoE models, for a couple of reasons.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-orga02f44a" class="outline-2">
+<h2 id="orga02f44a"><span class="section-number-2">3.</span> Solutions</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org25e5dc1" class="outline-3">
+<h3 id="org25e5dc1"><span class="section-number-3">3.1.</span> Algorithmic Solution</h3>
+<div class="outline-text-3" id="text-3-1">
+</div>
+<div id="outline-container-org47c0056" class="outline-4">
+<h4 id="org47c0056"><span class="section-number-4">3.1.1.</span> GSPO</h4>
+</div>
+
+<div id="outline-container-org16da82d" class="outline-4">
+<h4 id="org16da82d"><span class="section-number-4">3.1.2.</span> Routing Replay</h4>
+</div>
+</div>
+<div id="outline-container-orgbf1c401" class="outline-3">
+<h3 id="orgbf1c401"><span class="section-number-3">3.2.</span> Engineering Solution</h3>
+<div class="outline-text-3" id="text-3-2">
+</div>
+<div id="outline-container-org90b022f" class="outline-4">
+<h4 id="org90b022f"><span class="section-number-4">3.2.1.</span> Use Higher Precision</h4>
+</div>
+
+<div id="outline-container-org629e191" class="outline-4">
+<h4 id="org629e191"><span class="section-number-4">3.2.2.</span> Masked Importance Sampling</h4>
+</div>
+
+<div id="outline-container-org8b7c67b" class="outline-4">
+<h4 id="org8b7c67b"><span class="section-number-4">3.2.3.</span> Truncated Importance Sampling</h4>
+</div>
+
+<div id="outline-container-org524dc19" class="outline-4">
+<h4 id="org524dc19"><span class="section-number-4">3.2.4.</span> Veto Mechanism</h4>
+</div>
+
+<div id="outline-container-org155123b" class="outline-4">
+<h4 id="org155123b"><span class="section-number-4">3.2.5.</span> Batch Normalization</h4>
+</div>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">Based on <a href="https://zhuanlan.zhihu.com/p/2024520001596454677">this blog</a>.</p></div></div>
+
+
+</div>
+</div></div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026-09-30 Wed</p>
+<p class="author">Author: ArcaLunar</p>
+</div>
+</body>
+</html>

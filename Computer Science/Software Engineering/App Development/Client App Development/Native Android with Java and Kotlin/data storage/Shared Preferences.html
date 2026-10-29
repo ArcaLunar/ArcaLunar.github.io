@@ -221,27 +221,27 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org150e4dd"><code>SharedPreferences</code></a>
+<li><a href="#orga629d89"><code>SharedPreferences</code></a>
 <ul>
-<li><a href="#org2f51bfd">How to Use?</a>
+<li><a href="#org0cd47f8">How to Use?</a>
 <ul>
-<li><a href="#org07b1077">Retrieval</a></li>
-<li><a href="#org63b0ca7">Writing Data</a></li>
-<li><a href="#org3778a79">Reading Data</a></li>
+<li><a href="#orgce86c72">Retrieval</a></li>
+<li><a href="#org4b347c2">Writing Data</a></li>
+<li><a href="#org0b87f17">Reading Data</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org679cacb"><code>EncryptedSharedPreferences</code></a></li>
+<li><a href="#orgfe117fc"><code>EncryptedSharedPreferences</code></a></li>
 </ul>
 </div>
 </div>
 <p>
 We have several data storage solutions for Android app development.
 </p>
-<div id="outline-container-org150e4dd" class="outline-2">
-<h2 id="org150e4dd"><code>SharedPreferences</code></h2>
-<div class="outline-text-2" id="text-org150e4dd">
+<div id="outline-container-orga629d89" class="outline-2">
+<h2 id="orga629d89"><code>SharedPreferences</code></h2>
+<div class="outline-text-2" id="text-orga629d89">
 <p>
 <code>SharedPreferences</code> is a light-weight storage for Android to read and store key-value pairs, which is suitable for simple data like <i>app configs</i>, <i>user preferences</i>, <i>login state</i>.
 </p>
@@ -250,13 +250,13 @@ We have several data storage solutions for Android app development.
 <code>SharedPreferences</code> is, in essence, an <code>.xml</code> file under app-private folder <code>/data/data/&lt;package_name&gt;/shared_prefs</code>.
 </p>
 </div>
-<div id="outline-container-org2f51bfd" class="outline-3">
-<h3 id="org2f51bfd">How to Use?</h3>
-<div class="outline-text-3" id="text-org2f51bfd">
+<div id="outline-container-org0cd47f8" class="outline-3">
+<h3 id="org0cd47f8">How to Use?</h3>
+<div class="outline-text-3" id="text-org0cd47f8">
 </div>
-<div id="outline-container-org07b1077" class="outline-4">
-<h4 id="org07b1077">Retrieval</h4>
-<div class="outline-text-4" id="text-org07b1077">
+<div id="outline-container-orgce86c72" class="outline-4">
+<h4 id="orgce86c72">Retrieval</h4>
+<div class="outline-text-4" id="text-orgce86c72">
 <p>
 We mainly have 2 ways to retrieve the <code>SharedPreferences</code> object.
 </p>
@@ -298,9 +298,9 @@ This method is only suitable for preference configs <i>within same activity</i>.
 </ol>
 </div>
 </div>
-<div id="outline-container-org63b0ca7" class="outline-4">
-<h4 id="org63b0ca7">Writing Data</h4>
-<div class="outline-text-4" id="text-org63b0ca7">
+<div id="outline-container-org4b347c2" class="outline-4">
+<h4 id="org4b347c2">Writing Data</h4>
+<div class="outline-text-4" id="text-org4b347c2">
 <p>
 Writing data is proxied by <code>SharedPreferences.Editor</code> object and follows 3 steps.
 </p>
@@ -383,9 +383,9 @@ In most cases, we should use <code>apply()</code>
 </p>
 </div>
 </div>
-<div id="outline-container-org3778a79" class="outline-4">
-<h4 id="org3778a79">Reading Data</h4>
-<div class="outline-text-4" id="text-org3778a79">
+<div id="outline-container-org0b87f17" class="outline-4">
+<h4 id="org0b87f17">Reading Data</h4>
+<div class="outline-text-4" id="text-org0b87f17">
 <p>
 We just simply invoke <code>getXXX()</code> of <code>SharedPreferences</code> objects.
 </p>
@@ -393,9 +393,9 @@ We just simply invoke <code>getXXX()</code> of <code>SharedPreferences</code> ob
 </div>
 </div>
 </div>
-<div id="outline-container-org679cacb" class="outline-2">
-<h2 id="org679cacb"><code>EncryptedSharedPreferences</code></h2>
-<div class="outline-text-2" id="text-org679cacb">
+<div id="outline-container-orgfe117fc" class="outline-2">
+<h2 id="orgfe117fc"><code>EncryptedSharedPreferences</code></h2>
+<div class="outline-text-2" id="text-orgfe117fc">
 <p>
 Standard <code>SharedPreferences</code> stores data in bear xml files. If we want to store passwords, tokens, we should use <code>EncryptedSharedPreferences</code>, which automatically encrypts keys and values.
 </p>

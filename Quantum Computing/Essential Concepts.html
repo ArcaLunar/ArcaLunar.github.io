@@ -227,25 +227,25 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org2215dba">1. Qubits</a></li>
-<li><a href="#orgebe9a6e">2. Measurement of Qubits</a>
+<li><a href="#orgd4831ad">1. Qubits</a></li>
+<li><a href="#orgdddb631">2. Measurement of Qubits</a>
 <ul>
-<li><a href="#orgfd03ced">2.1. Bloch Sphere, Global Phase, and Relative Phase</a></li>
-<li><a href="#org960aca7">2.2. Measurement in Any Arbitrary Basis</a></li>
-<li><a href="#orgd87872c">2.3. Measurement of an Observable</a></li>
+<li><a href="#org58862f0">2.1. Bloch Sphere, Global Phase, and Relative Phase</a></li>
+<li><a href="#org366926c">2.2. Measurement in Any Arbitrary Basis</a></li>
+<li><a href="#org1a2601f">2.3. Measurement of an Observable</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org2215dba" class="outline-2">
-<h2 id="org2215dba"><span class="section-number-2">1.</span> Qubits</h2>
+<div id="outline-container-orgd4831ad" class="outline-2">
+<h2 id="orgd4831ad"><span class="section-number-2">1.</span> Qubits</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The unit of computation is <b>qubit</b> (short for quantum bits). A qubit in a quantum computer consists of <span class="underline">two perfectly distinguishable statuses</span> of a (usually microscopic) quantum system. We usually use a unit vector to refer to the quantum state.
 </p>
 
-<div class="note" id="org03a3607">
+<div class="note" id="org7a051fe">
 <p>
 <b>Notations in Quantum Computing</b>
 </p>
@@ -281,7 +281,7 @@ A qubit can be in other states than \( \ket{0} \) and \( \ket{1} \). In general,
 The coefficients \(\alpha,\beta\) are called <b>amplitudes</b> of \( \ket{\psi} \).
 </p>
 
-<div class="note" id="org4f8d96d">
+<div class="note" id="orgdb2ea05">
 <p>
 <b>Some Important Conclusions</b>
 </p>
@@ -293,8 +293,8 @@ The coefficients \(\alpha,\beta\) are called <b>amplitudes</b> of \( \ket{\psi} 
 </div>
 </div>
 </div>
-<div id="outline-container-orgebe9a6e" class="outline-2">
-<h2 id="orgebe9a6e"><span class="section-number-2">2.</span> Measurement of Qubits</h2>
+<div id="outline-container-orgdddb631" class="outline-2">
+<h2 id="orgdddb631"><span class="section-number-2">2.</span> Measurement of Qubits</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The outcome of a qubit cannot be read directly. We must perform a measurement.
@@ -319,14 +319,14 @@ The probability of getting the outcome \(x\) when measuring any quantum state \(
 \(\ket{0}\) means that we can only get \(0\) when we measure it; while \(\ket{1}\) means we can only get \(1\) when measuring it.
 </p>
 </div>
-<div id="outline-container-orgfd03ced" class="outline-3">
-<h3 id="orgfd03ced"><span class="section-number-3">2.1.</span> Bloch Sphere, Global Phase, and Relative Phase</h3>
+<div id="outline-container-org58862f0" class="outline-3">
+<h3 id="org58862f0"><span class="section-number-3">2.1.</span> Bloch Sphere, Global Phase, and Relative Phase</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Any qubit can be visualized as a point \( (\theta, \phi) \) on a 2D sphere (named <i>Bloch sphere</i>).
 </p>
 
-<div class="note" id="org574a151">
+<div class="note" id="org5dc5f60">
 <p>
 <b>Induction of Bloch Sphere</b>
 </p>
@@ -334,8 +334,8 @@ Any qubit can be visualized as a point \( (\theta, \phi) \) on a 2D sphere (name
 </div>
 </div>
 </div>
-<div id="outline-container-org960aca7" class="outline-3">
-<h3 id="org960aca7"><span class="section-number-3">2.2.</span> Measurement in Any Arbitrary Basis</h3>
+<div id="outline-container-org366926c" class="outline-3">
+<h3 id="org366926c"><span class="section-number-3">2.2.</span> Measurement in Any Arbitrary Basis</h3>
 <div class="outline-text-3" id="text-2-2">
 <dl class="org-dl">
 <dt>Orthonormal qubit basis</dt><dd>Is a collection \( \{ \ket{\phi_{0}}, \ket{\phi_{1}} \} \) of 2 orthogonal states</dd>
@@ -376,8 +376,8 @@ for \(x=0,1\)
 </div>
 </div>
 </div>
-<div id="outline-container-orgd87872c" class="outline-3">
-<h3 id="orgd87872c"><span class="section-number-3">2.3.</span> Measurement of an Observable</h3>
+<div id="outline-container-org1a2601f" class="outline-3">
+<h3 id="org1a2601f"><span class="section-number-3">2.3.</span> Measurement of an Observable</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Suppose we have already know all the possible states of a qubit it can collapse into, say \(\{ \ket{\phi_{i}} \}\). If we measure the qubit, the qubit must collapse into one of these states and returns a real value (readout outcomes) \(h_{i}\).
@@ -403,7 +403,7 @@ Moreover, given a certain initial state \(\psi\), we can compute the expectation
 \]
 </p>
 
-<div class="eg" id="orge29ff18">
+<div class="eg" id="org897da69">
 <p>
 Take Schodinger&rsquo;s Cat as an example, all possible states are \(\ket{\text{alive}}, \ket{\text{dead}}\).
 </p>

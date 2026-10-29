@@ -227,24 +227,24 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd87e02b">1. Tensor Product</a></li>
-<li><a href="#org593e53a">2. Two-Qubit Gates</a>
+<li><a href="#org1f0115c">1. Tensor Product</a></li>
+<li><a href="#orga4764d0">2. Two-Qubit Gates</a>
 <ul>
-<li><a href="#orge3dfd76">2.1. Controlled-NOT (CNOT) Gate</a></li>
-<li><a href="#org44890a0">2.2. Controlled Gates</a></li>
+<li><a href="#org22ca341">2.1. Controlled-NOT (CNOT) Gate</a></li>
+<li><a href="#org0b3a6de">2.2. Controlled Gates</a></li>
 </ul>
 </li>
-<li><a href="#orgb478fb3">3. Entangled States</a></li>
-<li><a href="#orgd3d0ed3">4. Two-Qubit Measurement</a>
+<li><a href="#org44598b9">3. Entangled States</a></li>
+<li><a href="#orgcf2801b">4. Two-Qubit Measurement</a>
 <ul>
-<li><a href="#orge42f7e9">4.1. Measuring Entangled States, Partial Measurement</a></li>
+<li><a href="#orgd4e9ac1">4.1. Measuring Entangled States, Partial Measurement</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd87e02b" class="outline-2">
-<h2 id="orgd87e02b"><span class="section-number-2">1.</span> Tensor Product</h2>
+<div id="outline-container-org1f0115c" class="outline-2">
+<h2 id="org1f0115c"><span class="section-number-2">1.</span> Tensor Product</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 First, some preliminaries about tensor product.
@@ -282,7 +282,7 @@ Tensor product operation satisfies the following properties. For any \(c\in\math
 For matrices \(A,B\), we have \( (A \otimes B)(\ket{\psi}\otimes\ket{\phi})=A\ket{\psi}\otimes B\ket{\phi} \)
 </p>
 
-<div class="definition" id="org11a2361">
+<div class="definition" id="org0f72001">
 <p>
 The bra-ket notation for two-qubit state is a 4D vector. Here \(\ket{xy}\) is short for \(\ket{x}\otimes\ket{y}\). \( \{\ket{00},\ket{01},\ket{10},\ket{11}\} \) forms the computational basis for 2 qubits.
 </p>
@@ -302,8 +302,8 @@ A two-qubit state \(\ket{\psi}\) is called a <b>product</b> state, if there exis
 </div>
 </div>
 </div>
-<div id="outline-container-org593e53a" class="outline-2">
-<h2 id="org593e53a"><span class="section-number-2">2.</span> Two-Qubit Gates</h2>
+<div id="outline-container-orga4764d0" class="outline-2">
+<h2 id="orga4764d0"><span class="section-number-2">2.</span> Two-Qubit Gates</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Tensor product gates \(U \otimes V\) with \(U,V\) being single-qubit gates forms a two-qubit gate. It does in parallel \(U\) on qubit 1 and \(V\) on qubit 2.
@@ -313,8 +313,8 @@ Tensor product gates \(U \otimes V\) with \(U,V\) being single-qubit gates forms
 Sometimes we write \(X_{1}Y_{2}=X \otimes Y\) using the convention \(X_{2}=I \otimes X\) and \(X_{1} = X \otimes I\)
 </p>
 </div>
-<div id="outline-container-orge3dfd76" class="outline-3">
-<h3 id="orge3dfd76"><span class="section-number-3">2.1.</span> Controlled-NOT (CNOT) Gate</h3>
+<div id="outline-container-org22ca341" class="outline-3">
+<h3 id="org22ca341"><span class="section-number-3">2.1.</span> Controlled-NOT (CNOT) Gate</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 By definition, CNOT Gate is
@@ -342,8 +342,8 @@ CNOT Gate represents &ldquo;do \(X\) on qubit 2 <b>conditioning</b> on qubit 1 b
 </p>
 </div>
 </div>
-<div id="outline-container-org44890a0" class="outline-3">
-<h3 id="org44890a0"><span class="section-number-3">2.2.</span> Controlled Gates</h3>
+<div id="outline-container-org0b3a6de" class="outline-3">
+<h3 id="org0b3a6de"><span class="section-number-3">2.2.</span> Controlled Gates</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 In general, a controlled gate &ldquo;if control bit = 1, do \(U\) on target bit&rdquo; can be represented as
@@ -355,7 +355,7 @@ C(U) = \ket{0}\bra{0} \otimes I + \ket{1}\bra{1}\otimes U
 \]
 </p>
 
-<div class="note" id="org4f6af20">
+<div class="note" id="orgaa5fa44">
 <p>
 Since we have identities \(HXH=Z, HZH=X\) and CNOT gate is \(C(X)\), we can implement other gates with only CNOT and single-qubit gates.
 </p>
@@ -371,14 +371,14 @@ Any 2-qubit controlled-gate can be decomposed into a circuit that uses at most 2
 </div>
 </div>
 </div>
-<div id="outline-container-orgb478fb3" class="outline-2">
-<h2 id="orgb478fb3"><span class="section-number-2">3.</span> Entangled States</h2>
+<div id="outline-container-org44598b9" class="outline-2">
+<h2 id="org44598b9"><span class="section-number-2">3.</span> Entangled States</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 A quantum state \(\ket{\psi}\) is <b>entangled</b>, if it&rsquo;s not product.
 </p>
 
-<div class="eg" id="orge880c09">
+<div class="eg" id="orgd8825a8">
 <p>
 <b>Bell Basis</b>. The most important entangled states.
 </p>
@@ -407,15 +407,15 @@ A gate may not be either product or entangled, e.g., SWAP gate.
 </p>
 </div>
 </div>
-<div id="outline-container-orgd3d0ed3" class="outline-2">
-<h2 id="orgd3d0ed3"><span class="section-number-2">4.</span> Two-Qubit Measurement</h2>
+<div id="outline-container-orgcf2801b" class="outline-2">
+<h2 id="orgcf2801b"><span class="section-number-2">4.</span> Two-Qubit Measurement</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Two-qubit measurement works in a very similar way as the single-qubit case. For an arbitrary basis \(\{\ket{\phi_{1}},\ket{\phi_{2}},\ket{\phi_{3}},\ket{\phi_{4}}\}\), the Born&rsquo;s rule still holds.
 </p>
 </div>
-<div id="outline-container-orge42f7e9" class="outline-3">
-<h3 id="orge42f7e9"><span class="section-number-3">4.1.</span> Measuring Entangled States, Partial Measurement</h3>
+<div id="outline-container-orgd4e9ac1" class="outline-3">
+<h3 id="orgd4e9ac1"><span class="section-number-3">4.1.</span> Measuring Entangled States, Partial Measurement</h3>
 <div class="outline-text-3" id="text-4-1">
 <div class="theorem">
 <p>

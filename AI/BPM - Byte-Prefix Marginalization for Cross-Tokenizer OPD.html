@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BPM: Byte-Prefix Marginalization for Cross-Tokenizer OPD</title>
+<meta name="author" content="ArcaLunar" />
+<meta name="description" content="An engineering solution for cross-tokenizer on-policy distillation. The official implementation is very complicated in detail, as it needs to handle many special and edge cases." />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../.assets/font-configs.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/variables.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/reset.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/fonts.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/base.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/toc.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/callouts.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/footnotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/two-column.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/foldable-lists.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/home.css"/>
+<link rel="stylesheet" type="text/css" href="../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../.assets/favicon.png"/>
+<script src="../.assets/foldable-lists.js"></script>
+<script src="../.assets/home.js"></script>
+<script src="../.assets/article.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous"/>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+<div id="preamble" class="status">
+<p class="site-nav"><a href="/">Blog</a> · <a href="/academic/">Academic</a></p>
+</div>
+<div id="content" class="content">
+<h1 class="title">BPM: Byte-Prefix Marginalization for Cross-Tokenizer OPD</h1>
+<p class="article-desc">An engineering solution for cross-tokenizer on-policy distillation. The official implementation is very complicated in detail, as it needs to handle many special and edge cases.</p>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org3e2489d">1. Three Targets</a></li>
+<li><a href="#orgb59eee4">2. Solution</a>
+<ul>
+<li><a href="#org63bbc7b">2.1. Notations</a>
+<ul>
+<li><a href="#orgd12f5c8">2.1.1. Token Mapping</a></li>
+<li><a href="#orgb7b9d2b">2.1.2. Probabililty Notation</a></li>
+</ul>
+</li>
+<li><a href="#org3150a17">2.2. Cases</a>
+<ul>
+<li><a href="#org0312f82">2.2.1. Base Case: Student and Teacher Token Starts at Same Position</a></li>
+<li><a href="#org27a440b">2.2.2. Special Case 1: Student Token Starts in the Middle of a Teacher Token</a></li>
+<li><a href="#org307e193">2.2.3. Special Case 2: Student Tokens Spans Multiple Teacher Tokens</a></li>
+<li><a href="#orgfd86429">2.2.4. Special Case 3: Whitespace &amp; Tabs Only</a></li>
+<li><a href="#org3651473">2.2.5. Special Case 4: Stop Tokens and Bridging</a></li>
+</ul>
+</li>
+<li><a href="#orgbb74669">2.3. Training Objective</a></li>
+</ul>
+</li>
+<li><a href="#org4b65912">3. Findings</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org3e2489d" class="outline-2">
+<h2 id="org3e2489d"><span class="section-number-2">1.</span> Three Targets</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+A well-designed tokenizer should have these 3 properties.
+</p>
+
+<dl class="org-dl">
+<dt>Vocabulary Completeness</dt><dd>Each token in student&rsquo;s vocabulary must be assigned a probability score by the teacher.</dd>
+<dt>Byte-level Alignment</dt><dd>The probability of a teacher&rsquo;s token must be assigned to a student&rsquo;s token that <b>matches</b> the teacher&rsquo;s.</dd>
+<dt>Mass Preservation</dt><dd>The sum of probability scores of all tokens in student&rsquo;s vocabulary must be \(100\%\).</dd>
+</dl>
+
+<hr />
+</div>
+</div>
+<div id="outline-container-orgb59eee4" class="outline-2">
+<h2 id="orgb59eee4"><span class="section-number-2">2.</span> Solution</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+Consider that in OPD, the student emits a trajectory. The key observation is that, <span class="underline">no matter what the tokenizer is, the underlying bytes sequence is always the same</span>. Suppose we tokenize the string using teacher&rsquo;s tokenizer and student&rsquo;s tokenizer, we define
+</p>
+
+<dl class="org-dl">
+<dt>Sync Point</dt><dd>Sync points refer to a position at which both teacher&rsquo;s and student&rsquo;s tokenizers split. This indicates that, the substrings and the byte sequences before this <i>sync point</i> are the same, regardless of whether the original string is tokenized by teacher&rsquo;s or student&rsquo;s tokenizer. This also indicates that, teacher and student have the same <i>context</i> at the sync point.</dd>
+<dt>Chunk</dt><dd>The substring between 2 sync points.</dd>
+</dl>
+
+<p>
+We just need to handle <i>chunks</i> properly to provide dense rewards.
+</p>
+</div>
+<div id="outline-container-org63bbc7b" class="outline-3">
+<h3 id="org63bbc7b"><span class="section-number-3">2.1.</span> Notations</h3>
+<div class="outline-text-3" id="text-2-1">
+</div>
+<div id="outline-container-orgd12f5c8" class="outline-4">
+<h4 id="orgd12f5c8"><span class="section-number-4">2.1.1.</span> Token Mapping</h4>
+<div class="outline-text-4" id="text-2-1-1">
+<p>
+First, we need to prebuild a mapping \(\phi:\mathcal{V}^{T}\mapsto \mathcal{V}^{S}\) <sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup> that maps a teacher token \(v^{T} \in \mathcal{V}^{T}\) to some student token \(v^{S} \in \mathcal{V}^{S}\) such that
+</p>
+
+<ul class="org-ul">
+<li>\(v^{S}\) has the longest byte string and;</li>
+<li>the byte sequence of \(v^{S}\) is a prefix of the byte sequence of \(v^{T}\).</li>
+</ul>
+
+<p>
+If we cannot find such student token, we write \(\phi(v^{T})=\varnothing\). In general,
+</p>
+
+<p>
+\[ \phi(v^{T}) = \argmax_{\begin{subarray}{c}v^{S} \in \mathcal{V}^{S}\\\texttt{bytes}(v^{S}) \text{ prefixes } \texttt{bytes}(v^{T}) \end{subarray}} |\texttt{bytes}(v^{S})| \]
+</p>
+</div>
+</div>
+<div id="outline-container-orgb7b9d2b" class="outline-4">
+<h4 id="orgb7b9d2b"><span class="section-number-4">2.1.2.</span> Probabililty Notation</h4>
+<div class="outline-text-4" id="text-2-1-2">
+<p>
+At position \(i\), given all history token \(v_{\lt i}^{T}\), the probability of a token \(v^{T}\) that is assigned by the teacher is given by
+</p>
+
+<p>
+\[ q_{i}^{T}(v^{T}) \]
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-org3150a17" class="outline-3">
+<h3 id="org3150a17"><span class="section-number-3">2.2.</span> Cases</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+The core solution of BPM is based on branching on different cases, including general cases, and various edge cases. We&rsquo;ll go through them, explain what each case means, and corresponding solution.
+</p>
+</div>
+<div id="outline-container-org0312f82" class="outline-4">
+<h4 id="org0312f82"><span class="section-number-4">2.2.1.</span> Base Case: Student and Teacher Token Starts at Same Position</h4>
+<div class="outline-text-4" id="text-2-2-1">
+<p>
+Suppose we are now at a <i>sync point</i> at position \(i\) for student and position \(T(i)\) for teacher. At this position, teacher assigns a probability \(q_{T(i)}(v^{T})\) to every token \(v^{T}\) that belongs to its vocabulary.
+</p>
+
+<p>
+To assign a probability (produced by the teacher) over student&rsquo;s vocabulary, for a student token \(v^{S}\), we accumulate the probability of all teacher tokens \(v^{T}\) who are prefixed by this student token (in terms of byte string). We denote this probability by \(p_{i}(v^{S})\). In case that some teacher tokens cannot be mapped to any student tokens, we accumulate their probabilities to a <i>residual term</i> \(p_{i}(\varnothing)\).
+</p>
+
+<p>
+\[ p_{i}(v^{S}) = \sum_{\phi(v^{T})=v^{S}} q_{T(i)}(v^{T}), \qquad p_{i}(\varnothing) = \sum_{\phi(v^{T})=\varnothing} q_{T(i)}(v^{T}) \]
+</p>
+
+<p>
+This <i>residual term</i> ensures that the mass sums to one
+</p>
+</div>
+</div>
+<div id="outline-container-org27a440b" class="outline-4">
+<h4 id="org27a440b"><span class="section-number-4">2.2.2.</span> Special Case 1: Student Token Starts in the Middle of a Teacher Token</h4>
+<div class="outline-text-4" id="text-2-2-2">
+<p>
+When a student token starts in the middle of a teacher token, it implies that <span class="underline">the student has already generated a token that is the prefix of the teacher token (in terms of byte string)</span>. Let&rsquo;s denote this student token by \(v^{S}_{pre}\).
+</p>
+
+<p>
+The idea here is to use <i>conditional probability</i> and <i>normalization</i> to remove the effect of this generated prefix. We define \(\pi^{T}(c)\) as <span class="underline">the sum of probabilities of teacher tokens who start with \(c\) in terms of byte string</span>.
+</p>
+
+<p>
+\[ \pi^{T}(c) = \sum_{\texttt{bytes}(c)\text{ prefixes }\texttt{bytes}(v^{T})} q_{T(i)}(v^{T}) \]
+</p>
+
+<p>
+We further explain \(\phi(v^{T} | v^{S}_{pre})=v^{S}\)<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup>: the subscript means teacher token \(v^{T}\) should <b>first begin with \(v^{S}_{pre}\), and then followed by \(v^{S}\)</b>, therefore, equivalently, it&rsquo;s equal to teacher token \(v^{T}\) is prefixed by \(v^{S}_{pre}\) concatenated by \(v^{S}\).
+</p>
+
+<p>
+Then, we can define the distribution in this case, the condition notation in \(p_{i}(\cdot | v^{S}_{pre})\) suggests the student has already generated a student token \(v^{S}_{pre}\)
+</p>
+
+<p>
+\[ p_{i}(v^{S} | v^{S}_{pre}) = \frac{\sum\limits_{\phi(v^{T} | v^{S}_{pre}) = v^{S}} q_{T(i)}(v^{T})}{\pi(v^{S}_{pre})} \]
+</p>
+</div>
+</div>
+<div id="outline-container-org307e193" class="outline-4">
+<h4 id="org307e193"><span class="section-number-4">2.2.3.</span> Special Case 2: Student Tokens Spans Multiple Teacher Tokens</h4>
+<div class="outline-text-4" id="text-2-2-3">
+<p>
+Suppose a student token \(v^{S}\) spans multiple teacher tokens \(v^{T}_{j}, v^{T}_{j+1}, \dots, v^{T}_{j+m-1}\) plus a trailing suffix string starting from teacher&rsquo;s position \(j+m\): \(v^{S}_{suf}\). In this case, we use <i>chain rule</i> to handle this. In particular, we directly multiply their probabilities and \(\pi_{j+m}(v^{S}_{suf})\).
+</p>
+
+<p>
+\[ p_{i}(v^{S}) = \left( \prod_{k=j}^{j+m-1} q_{k}(v^{T}_{k}) \right) \cdot \pi_{j+m}(v^{S}_{suf}) \]
+</p>
+</div>
+</div>
+<div id="outline-container-orgfd86429" class="outline-4">
+<h4 id="orgfd86429"><span class="section-number-4">2.2.4.</span> Special Case 3: Whitespace &amp; Tabs Only</h4>
+<div class="outline-text-4" id="text-2-2-4">
+<p>
+When a student&rsquo;s token contains only <i>whitespaces</i> or <i>tabs</i>, BPM doesn&rsquo;t provide a teacher&rsquo;s reference probability. We simply ignore such tokens, to prevent code indentation errors.
+</p>
+</div>
+</div>
+<div id="outline-container-org3651473" class="outline-4">
+<h4 id="org3651473"><span class="section-number-4">2.2.5.</span> Special Case 4: Stop Tokens and Bridging</h4>
+<div class="outline-text-4" id="text-2-2-5">
+<p>
+The issue related to stop tokens is that the student&rsquo;s EOS<sup><a id="fnr.3" class="footref" href="#fn.3" role="doc-backlink">3</a></sup> may not equal to the teacher&rsquo;s EOS token. To make students correctly learn the signal to stop, we need a <b>bridging target</b> to describe the probability to stop.
+</p>
+
+<div class="note" id="orgce6765d">
+<p>
+In practice, we collect EOS tokens claimed in <i>configuration</i>, <i>chat template</i>, and <i>generation config</i> from the student and the teacher, and then remove them from the byte stream.
+</p>
+
+<p>
+In addition, we extend the token mapping function \(\phi(\cdot)\) such that it maps the teacher&rsquo;s stop token to the student&rsquo;s stop token. So the stop tokens can join the training loss.
+</p>
+
+</div>
+
+<p>
+The bridging target is defined as:
+</p>
+
+<p>
+\[ \mathrm{stop}^{T}_{i}(v^{S}_{stop}) = \sum_{v^{T}_{stop} \in \mathcal{V}^{T}_{stop}} q_{T(i)}(v^{T}_{stop}), \qquad \mathrm{stop}^{T}_{i}(\varnothing) = 1 - \mathrm{stop}^{T}_{i}(v^{S}_{stop}) \]
+</p>
+
+<p>
+It&rsquo;s a binary classification, corresponding to <i>stop or not</i>.
+</p>
+
+<p>
+<b>Student Projection</b>. In order to distill to let student learn whether to stop, we also need to binary-classify on student&rsquo;s stop-or-not distribution. It&rsquo;s simply defined as
+</p>
+
+<p>
+\[ \bar{\mathrm{stop}}^{S}_{i}(v^{S}_{stop}) = p_{i}(v^{S}_{stop}), \bar{\mathrm{stop}}^{S}_{i} = 1-\bar{\mathrm{stop}}^{S}_{stop} \]
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgbb74669" class="outline-3">
+<h3 id="orgbb74669"><span class="section-number-3">2.3.</span> Training Objective</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+The paper uses a generalized Jensen-Shannon divergence. Suppose the teacher&rsquo;s (predicted) vocabulary distribution is \(D^{T}\) and the student&rsquo;s \(D^{S}\), then for \(0 \lt \beta \lt 1\), it&rsquo;s defined as
+</p>
+
+<p>
+\[ D_{\beta}(D^{T} \parallel D^{S}) = \beta \mathrm{KL}(D^{T} \parallel m_{\beta}) + (1-\beta)\mathrm{KL}(D^{S} \parallel m_{beta}) \]
+</p>
+
+<p>
+where \(m_{\beta}\) is the mixture of teacher&rsquo;s and student&rsquo;s distribution:
+</p>
+
+<p>
+\[ m_{\beta} = \beta D^{T} + (1-\beta) D^{S} \]
+</p>
+
+<p>
+When \(\beta=0\), \(D_{0} = \mathrm{KL}(D^{T} \parallel D^{S})\) is pure forward KL; when \(\beta=1\), we define \(D_{1}(D^{T}\parallel D^{S}) = \mathrm{KL}(D^{S} \parallel (1-\lambda)D^{T} + \lambda D^{S})\), here \(\lambda=0.1\).
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-org4b65912" class="outline-2">
+<h2 id="org4b65912"><span class="section-number-2">3.</span> Findings</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+Indeed, base case plus special case 1 have already accounted for \(\gt 99\%\) of the cases.
+</p>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">The \(\mathcal{V}\) means vocabulary set, \(t, T\) denotes teacher, \(s, S\) denotes student.</p></div></div>
+
+<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">called <i>student-token continuation</i> in the paper.</p></div></div>
+
+<div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3" role="doc-backlink">3</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">end of sentence</p></div></div>
+
+
+</div>
+</div></div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026-10-14 Wed</p>
+<p class="author">Author: ArcaLunar</p>
+</div>
+</body>
+</html>

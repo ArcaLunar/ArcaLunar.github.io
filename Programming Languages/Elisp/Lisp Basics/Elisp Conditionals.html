@@ -221,19 +221,19 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8069784">1. <code>progn</code> Function</a></li>
-<li><a href="#org9e88d28">2. Common Conditional Flows</a>
+<li><a href="#orgfbf1b7c">1. <code>progn</code> Function</a></li>
+<li><a href="#org83c27e3">2. Common Conditional Flows</a>
 <ul>
-<li><a href="#org2b1f0db">2.1. If, Then, Else</a></li>
-<li><a href="#org8564fca">2.2. When</a></li>
-<li><a href="#org290fb3c">2.3. <code>cond</code> as Switch</a></li>
+<li><a href="#orga4225a2">2.1. If, Then, Else</a></li>
+<li><a href="#orgec5cb3f">2.2. When</a></li>
+<li><a href="#org58ea5c4">2.3. <code>cond</code> as Switch</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org8069784" class="outline-2">
-<h2 id="org8069784"><span class="section-number-2">1.</span> <code>progn</code> Function</h2>
+<div id="outline-container-orgfbf1b7c" class="outline-2">
+<h2 id="orgfbf1b7c"><span class="section-number-2">1.</span> <code>progn</code> Function</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Sometimes, we need to group multiple expressions together as one single expression. We can use <code>progn</code>. It returns the last expression.
@@ -263,12 +263,12 @@ Similarly, <code>prog1</code>, <code>prog2</code> do the same job, but they retu
 </div>
 </div>
 </div>
-<div id="outline-container-org9e88d28" class="outline-2">
-<h2 id="org9e88d28"><span class="section-number-2">2.</span> Common Conditional Flows</h2>
+<div id="outline-container-org83c27e3" class="outline-2">
+<h2 id="org83c27e3"><span class="section-number-2">2.</span> Common Conditional Flows</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org2b1f0db" class="outline-3">
-<h3 id="org2b1f0db"><span class="section-number-3">2.1.</span> If, Then, Else</h3>
+<div id="outline-container-orga4225a2" class="outline-3">
+<h3 id="orga4225a2"><span class="section-number-3">2.1.</span> If, Then, Else</h3>
 <div class="outline-text-3" id="text-2-1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><code>  <span class="org-rainbow-delimiters-depth-1">(</span><span class="org-keyword">if</span> test body<span class="org-rainbow-delimiters-depth-1">)</span>
@@ -282,8 +282,8 @@ Note that, we should use <code>progn</code> if we want to have multiple statemen
 </p>
 </div>
 </div>
-<div id="outline-container-org8564fca" class="outline-3">
-<h3 id="org8564fca"><span class="section-number-3">2.2.</span> When</h3>
+<div id="outline-container-orgec5cb3f" class="outline-3">
+<h3 id="orgec5cb3f"><span class="section-number-3">2.2.</span> When</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 If we don&rsquo;t need else part, we can use <code>when</code>:
@@ -302,8 +302,8 @@ When using <code>when</code>, we don&rsquo;t need <code>progn</code>.
 </p>
 </div>
 </div>
-<div id="outline-container-org290fb3c" class="outline-3">
-<h3 id="org290fb3c"><span class="section-number-3">2.3.</span> <code>cond</code> as Switch</h3>
+<div id="outline-container-org58ea5c4" class="outline-3">
+<h3 id="org58ea5c4"><span class="section-number-3">2.3.</span> <code>cond</code> as Switch</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 The <code>cond</code> function tests each clause. If true, it runs that branch and exits.

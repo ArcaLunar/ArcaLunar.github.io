@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Notes on How to Assemble Science</title>
+<meta name="author" content="ArcaLunar" />
+<meta name="description" content="Source: [[https://aeon.co/essays/the-life-saving-scientific-knowledge-hiding-in-plain-sight][How to assemble science]]." />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link rel="stylesheet" type="text/css" href="../../.assets/font-configs.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/variables.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/reset.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/fonts.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/base.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/toc.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/callouts.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/footnotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/code.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/linenotes.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/two-column.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/foldable-lists.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/home.css"/>
+<link rel="stylesheet" type="text/css" href="../../.assets/legacy-emacs-faces.css"/>
+<link rel="icon" type="image/png" href="../../.assets/favicon.png"/>
+<script src="../../.assets/foldable-lists.js"></script>
+<script src="../../.assets/home.js"></script>
+<script src="../../.assets/article.js"></script>
+</head>
+<body>
+<div id="preamble" class="status">
+<p class="site-nav"><a href="/">Blog</a> · <a href="/academic/">Academic</a></p>
+</div>
+<div id="content" class="content">
+<h1 class="title">Notes on How to Assemble Science</h1>
+<p class="article-desc">Source: <a href="https://aeon.co/essays/the-life-saving-scientific-knowledge-hiding-in-plain-sight">How to assemble science</a>.</p>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org9bffc0e">1. Vocabulary</a>
+<ul>
+<li><a href="#orgdcb8ac4">1.1. Good Sentences</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org9bffc0e" class="outline-2">
+<h2 id="org9bffc0e"><span class="section-number-2">1.</span> Vocabulary</h2>
+<div class="outline-text-2" id="text-1">
+<dl class="org-dl">
+<dt>staggering<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup></dt><dd>Humanity produces a <i>staggering</i> amount of new knowledge every day.</dd>
+
+<dt>bemuse<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup>, flip-flopping<sup><a id="fnr.3" class="footref" href="#fn.3" role="doc-backlink">3</a></sup></dt><dd>When reading the news, you may occationally be <i>bemused</i> by the <i>flip-flopping</i> science and health stories.</dd>
+
+<dt>cherrypick<sup><a id="fnr.4" class="footref" href="#fn.4" role="doc-backlink">4</a></sup>, downplay<sup><a id="fnr.5" class="footref" href="#fn.5" role="doc-backlink">5</a></sup></dt><dd>Yet looking closer at the science, it was clear that the FDA and its parent health department had <i>cherrypicked</i> a few studies, and <i>downplayed</i> other more robust findings.</dd>
+
+<dt>maternal<sup><a id="fnr.6" class="footref" href="#fn.6" role="doc-backlink">6</a></sup></dt><dd>Existing evidence does not clearly link <i>maternal</i> paracetamol use during pregnancy with autism or ADHD in offspring. 现有证据并未明确表明，母亲在孕期使用扑热息痛与后代患自闭症或多动症之间存在关联.</dd>
+
+<dt>on the surface</dt><dd><i>On the surface</i>, that might seem like a number to celebrate, but it also poses a problem.</dd>
+
+<dt>balloon<sup><a id="fnr.7" class="footref" href="#fn.7" role="doc-backlink">7</a></sup>, discern<sup><a id="fnr.8" class="footref" href="#fn.8" role="doc-backlink">8</a></sup></dt><dd>As the volume of research <i>balloons</i>, it can be hard to <i>discern</i> what these millions of papers actually tell us.</dd>
+
+<dt>firehose<sup><a id="fnr.9" class="footref" href="#fn.9" role="doc-backlink">9</a></sup>, rigorous<sup><a id="fnr.10" class="footref" href="#fn.10" role="doc-backlink">10</a></sup>, baffle<sup><a id="fnr.11" class="footref" href="#fn.11" role="doc-backlink">11</a></sup>, sloppy<sup><a id="fnr.12" class="footref" href="#fn.12" role="doc-backlink">12</a></sup>, indigenous insights<sup><a id="fnr.13" class="footref" href="#fn.13" role="doc-backlink">13</a></sup>, lived experience<sup><a id="fnr.14" class="footref" href="#fn.14" role="doc-backlink">14</a></sup></dt><dd>Within the <i>firehose</i>, there are <i>rigorous</i> methodologies and important findings, but also <i>baffling</i> contradictions, unconfirmed results and <i>sloppy</i> science. And some diverse forms of knowledge, such as <i>lived experience</i> and <i>Indigenous insights</i>, are rarely captured in scholarly articles and databases at all.</dd>
+
+<dt>breathlessly, flashy</dt><dd>Journalists <i>breathlessly</i> chase the latest, <i>flashiest</i> studies so their headlines get clicks online.</dd>
+
+<dt>take stock of<sup><a id="fnr.15" class="footref" href="#fn.15" role="doc-backlink">15</a></sup></dt><dd>Meanwhile, hardly any of us spend time trying to make sense of what the world already knows by carefully synthesising and <i>taking stock of</i> existing knowledge.</dd>
+
+<dt>scandalous<sup><a id="fnr.16" class="footref" href="#fn.16" role="doc-backlink">16</a></sup></dt><dd><i>scandalous</i> failure of science to cumulate evidence scientifically</dd>
+
+<dt>unglamorous<sup><a id="fnr.17" class="footref" href="#fn.17" role="doc-backlink">17</a></sup></dt><dd>This <i>unglamorous</i> labour already shapes our lives far more than any individual study or news headline will.</dd>
+
+<dt>wicked problem[A scientific/social/cultural problem that is extermely complex, interconnected, and difficult], possess<sup><a id="fnr.18" class="footref" href="#fn.18" role="doc-backlink">18</a></sup></dt><dd>We might also realise that, for many of the <i>wicked problems</i> we face, humans already <i>possess</i> much of the knowledge needed to solve them.</dd>
+
+<dt>ingenious<sup><a id="fnr.19" class="footref" href="#fn.19" role="doc-backlink">19</a></sup></dt><dd>the statistician Gene Glass revealed an <i>ingenious</i> technique that showed how to integrate findings from a large volume of individual studies.</dd>
+
+<dt>run counter to<sup><a id="fnr.20" class="footref" href="#fn.20" role="doc-backlink">20</a></sup>, stem in<sup><a id="fnr.21" class="footref" href="#fn.21" role="doc-backlink">21</a></sup>, placebo effect<sup><a id="fnr.22" class="footref" href="#fn.22" role="doc-backlink">22</a></sup></dt><dd>But his positive experience <i>ran counter to</i> the weight of academic opinion, &hellip; This <i>stemmed in</i> large part from the work &hellip;, or had a <i>placebo effect</i> at best.</dd>
+
+<dt>irritated<sup><a id="fnr.23" class="footref" href="#fn.23" role="doc-backlink">23</a></sup>, flush away<sup><a id="fnr.24" class="footref" href="#fn.24" role="doc-backlink">24</a></sup></dt><dd>Glass was <i>irritated</i>. Not only did this suggest that he’d <i>flushed away</i> money on ineffective therapy, but he felt Eysenck’s reviewing methods were flawed.</dd>
+
+<dt>set out<sup><a id="fnr.25" class="footref" href="#fn.25" role="doc-backlink">25</a></sup>, hunt down, scrap</dt><dd></dd>
+
+
+<dt>devise<sup><a id="fnr.26" class="footref" href="#fn.26" role="doc-backlink">26</a></sup></dt><dd></dd>
+
+
+<dt>toil<sup><a id="fnr.27" class="footref" href="#fn.27" role="doc-backlink">27</a></sup></dt><dd></dd>
+
+
+<dt>scour<sup><a id="fnr.28" class="footref" href="#fn.28" role="doc-backlink">28</a></sup>, whittle down<sup><a id="fnr.29" class="footref" href="#fn.29" role="doc-backlink">29</a></sup>, intervention<sup><a id="fnr.30" class="footref" href="#fn.30" role="doc-backlink">30</a></sup></dt><dd></dd>
+
+
+<dt>fanfare, morning stroll</dt><dd></dd>
+
+
+<dt>unsubstantiated</dt><dd></dd>
+
+
+<dt>criticism, subspeciality</dt><dd></dd>
+
+
+<dt>gargantuan</dt><dd></dd>
+
+
+<dt>reproach<sup><a id="fnr.31" class="footref" href="#fn.31" role="doc-backlink">31</a></sup></dt><dd></dd>
+
+
+<dt>allure, glamour</dt><dd></dd>
+
+
+<dt>collate</dt><dd></dd>
+</dl>
+</div>
+<div id="outline-container-orgdcb8ac4" class="outline-3">
+<h3 id="orgdcb8ac4"><span class="section-number-3">1.1.</span> Good Sentences</h3>
+<div class="outline-text-3" id="text-1-1">
+<ul class="org-ul">
+<li>This was confirmed a couple of months later when researchers published a major review that better represented <span class="underline">the full body of knowledge</span>. 几个月后，这一结论得到了证实：研究人员发表了一篇重要的综述文章，更全面地反映了当时已有的科学认识。</li>
+<li>These tools <span class="underline">to make sense of a body of evidence</span> are one of the most important developments in science over the past few decades. &hellip; It’s the scientific equivalent of <span class="underline">seeing the forest, not just the trees</span>.</li>
+<li>It is surely a great criticism of our profession that we have not organised a critical summary, by speciality or subspecialty, adapted periodically, of all relevant randomised controlled trials.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">So astonishing, surprising as to cause someone to reel or lose their balance.</p></div></div>
+
+<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to confuse, puzzle, or bewilder someone</p></div></div>
+
+<div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3" role="doc-backlink">3</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">making a sudden, coplete change from one opinion, plan, or policy to a different one</p></div></div>
+
+<div class="footdef"><sup><a id="fn.4" class="footnum" href="#fnr.4" role="doc-backlink">4</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to select only the best, most desirable, or most favourable people, items, data, or ideas from a group while leaving the rest behine.</p></div></div>
+
+<div class="footdef"><sup><a id="fn.5" class="footnum" href="#fnr.5" role="doc-backlink">5</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to make sth. seem less important, serious, or severe than it actually is.</p></div></div>
+
+<div class="footdef"><sup><a id="fn.6" class="footnum" href="#fnr.6" role="doc-backlink">6</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">related to, or having the qualities of, a mother</p></div></div>
+
+<div class="footdef"><sup><a id="fn.7" class="footnum" href="#fnr.7" role="doc-backlink">7</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">(neg.) grow quickly</p></div></div>
+
+<div class="footdef"><sup><a id="fn.8" class="footnum" href="#fnr.8" role="doc-backlink">8</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to see, recognize sth. that is not immediately obvious or clear</p></div></div>
+
+<div class="footdef"><sup><a id="fn.9" class="footnum" href="#fnr.9" role="doc-backlink">9</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">overwhelming information overhead</p></div></div>
+
+<div class="footdef"><sup><a id="fn.10" class="footnum" href="#fnr.10" role="doc-backlink">10</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">extremely thorough, exact, strict, and careful</p></div></div>
+
+<div class="footdef"><sup><a id="fn.11" class="footnum" href="#fnr.11" role="doc-backlink">11</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to totally confuse; to be unable to understand or explain</p></div></div>
+
+<div class="footdef"><sup><a id="fn.12" class="footnum" href="#fnr.12" role="doc-backlink">12</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">careless, messy, and poorly done</p></div></div>
+
+<div class="footdef"><sup><a id="fn.13" class="footnum" href="#fnr.13" role="doc-backlink">13</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">traditional knowledge developed by native people over generations</p></div></div>
+
+<div class="footdef"><sup><a id="fn.14" class="footnum" href="#fnr.14" role="doc-backlink">14</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">personal knowledge gained through interaction</p></div></div>
+
+<div class="footdef"><sup><a id="fn.15" class="footnum" href="#fnr.15" role="doc-backlink">15</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to pause and carefully assess, examine, review</p></div></div>
+
+<div class="footdef"><sup><a id="fn.16" class="footnum" href="#fnr.16" role="doc-backlink">16</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">(a behaviour or stories) shocking, morally wrong, disgraceful</p></div></div>
+
+<div class="footdef"><sup><a id="fn.17" class="footnum" href="#fnr.17" role="doc-backlink">17</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">lacking excitement, charm</p></div></div>
+
+<div class="footdef"><sup><a id="fn.18" class="footnum" href="#fnr.18" role="doc-backlink">18</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">obtain, have, own, hold</p></div></div>
+
+<div class="footdef"><sup><a id="fn.19" class="footnum" href="#fnr.19" role="doc-backlink">19</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">clever, original, inventive in conception or execution</p></div></div>
+
+<div class="footdef"><sup><a id="fn.20" class="footnum" href="#fnr.20" role="doc-backlink">20</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to go against, oppose, conflict with</p></div></div>
+
+<div class="footdef"><sup><a id="fn.21" class="footnum" href="#fnr.21" role="doc-backlink">21</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">originate from</p></div></div>
+
+<div class="footdef"><sup><a id="fn.22" class="footnum" href="#fnr.22" role="doc-backlink">22</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">安慰剂效应</p></div></div>
+
+<div class="footdef"><sup><a id="fn.23" class="footnum" href="#fnr.23" role="doc-backlink">23</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">slightly annoyed, angry, impatient due to a specific event, person</p></div></div>
+
+<div class="footdef"><sup><a id="fn.24" class="footnum" href="#fnr.24" role="doc-backlink">24</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to waste or lose sth. valuable</p></div></div>
+
+<div class="footdef"><sup><a id="fn.25" class="footnum" href="#fnr.25" role="doc-backlink">25</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to start a journey, to begin</p></div></div>
+
+<div class="footdef"><sup><a id="fn.26" class="footnum" href="#fnr.26" role="doc-backlink">26</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to invent or create a system or method</p></div></div>
+
+<div class="footdef"><sup><a id="fn.27" class="footnum" href="#fnr.27" role="doc-backlink">27</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to engage in hard, continuous and exhausting labor; to move slowly with great physical effort</p></div></div>
+
+<div class="footdef"><sup><a id="fn.28" class="footnum" href="#fnr.28" role="doc-backlink">28</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to clean; to search</p></div></div>
+
+<div class="footdef"><sup><a id="fn.29" class="footnum" href="#fnr.29" role="doc-backlink">29</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to gradually reduce size, number of amount of sth. bit by bit</p></div></div>
+
+<div class="footdef"><sup><a id="fn.30" class="footnum" href="#fnr.30" role="doc-backlink">30</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">a deliberate action designed to step into a difficult situation, improve outcome</p></div></div>
+
+<div class="footdef"><sup><a id="fn.31" class="footnum" href="#fnr.31" role="doc-backlink">31</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">to express disagreement, disapproval</p></div></div>
+
+
+</div>
+</div></div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026-10-10 Sat</p>
+<p class="author">Author: ArcaLunar</p>
+</div>
+</body>
+</html>

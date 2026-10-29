@@ -226,24 +226,24 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgfd0ec0e">1. Motivation</a></li>
-<li><a href="#org95ce190">2. Continuous Normalizing Flow</a></li>
-<li><a href="#orgd15be8c">3. Condition Flow Matching (CFM)</a>
+<li><a href="#orgb0eaba1">1. Motivation</a></li>
+<li><a href="#orgbed798b">2. Continuous Normalizing Flow</a></li>
+<li><a href="#orgba1aa12">3. Condition Flow Matching (CFM)</a>
 <ul>
-<li><a href="#org625ed52">3.1. Using Linear Interpolation to Simplify CFM</a></li>
+<li><a href="#orge9b3d4a">3.1. Using Linear Interpolation to Simplify CFM</a></li>
 </ul>
 </li>
-<li><a href="#orgb137009">4. Flow Matching Algorithm</a>
+<li><a href="#orgdf5b9a4">4. Flow Matching Algorithm</a>
 <ul>
-<li><a href="#orgf0791cf">4.1. Training</a></li>
-<li><a href="#org705fe79">4.2. Inference</a></li>
+<li><a href="#org2accbe7">4.1. Training</a></li>
+<li><a href="#orgce5fc05">4.2. Inference</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfd0ec0e" class="outline-2">
-<h2 id="orgfd0ec0e"><span class="section-number-2">1.</span> Motivation</h2>
+<div id="outline-container-orgb0eaba1" class="outline-2">
+<h2 id="orgb0eaba1"><span class="section-number-2">1.</span> Motivation</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 In Diffusion models, we start from a sampled Gaussian noise, and then take multiple steps to gradually <b>denoise</b> to obtain a clean image.
@@ -254,8 +254,8 @@ How about directly transforming a noise into a clean image? Can&rsquo;t we just 
 </p>
 </div>
 </div>
-<div id="outline-container-org95ce190" class="outline-2">
-<h2 id="org95ce190"><span class="section-number-2">2.</span> Continuous Normalizing Flow</h2>
+<div id="outline-container-orgbed798b" class="outline-2">
+<h2 id="orgbed798b"><span class="section-number-2">2.</span> Continuous Normalizing Flow</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 FM is built on continuous normalizing flow (CNF)
@@ -279,8 +279,8 @@ The issue is that, we don&rsquo;t know \(u_{t}(x)\). It turns out that, we have 
 </p>
 </div>
 </div>
-<div id="outline-container-orgd15be8c" class="outline-2">
-<h2 id="orgd15be8c"><span class="section-number-2">3.</span> Condition Flow Matching (CFM)</h2>
+<div id="outline-container-orgba1aa12" class="outline-2">
+<h2 id="orgba1aa12"><span class="section-number-2">3.</span> Condition Flow Matching (CFM)</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Since we don&rsquo;t know \(u_{t}(x)\), we can optimize using the conditioned version of velocity field \(u_{t}(x|x_{1})\) conditioned by ground truth \(x_{1}\). We define the CFM loss
@@ -300,15 +300,15 @@ x\sim p_{t}(x|x_{1})
 Indeed, we can mathematically prove that \(\nabla_{\theta} \mathcal{L}_{CFM} = \nabla_{\theta} \mathcal{L}_{FM}\). Therefore, at last, \(v_{\theta}\) learnt with CFM loss will converge to the correct \(u_{t}(x)\) one learnt with FM loss.
 </p>
 
-<div class="proof" id="org23d67fe">
+<div class="proof" id="orgb5d1645">
 <p>
 We&rsquo;ll prove \(\nabla_{\theta} \mathcal{L}_{CFM}(\theta) = \nabla_{\theta} \mathcal{L}_{FM}(\theta)\).
 </p>
 
 </div>
 </div>
-<div id="outline-container-org625ed52" class="outline-3">
-<h3 id="org625ed52"><span class="section-number-3">3.1.</span> Using Linear Interpolation to Simplify CFM</h3>
+<div id="outline-container-orge9b3d4a" class="outline-3">
+<h3 id="orge9b3d4a"><span class="section-number-3">3.1.</span> Using Linear Interpolation to Simplify CFM</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 The simplest path from noise to clear image is <b>linear path</b>, therefore
@@ -332,15 +332,15 @@ Therefore, the CFM loss now becomes
 </div>
 </div>
 </div>
-<div id="outline-container-orgb137009" class="outline-2">
-<h2 id="orgb137009"><span class="section-number-2">4.</span> Flow Matching Algorithm</h2>
+<div id="outline-container-orgdf5b9a4" class="outline-2">
+<h2 id="orgdf5b9a4"><span class="section-number-2">4.</span> Flow Matching Algorithm</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 So now, we can describe the training and inference algorithm with flow matching.
 </p>
 </div>
-<div id="outline-container-orgf0791cf" class="outline-3">
-<h3 id="orgf0791cf"><span class="section-number-3">4.1.</span> Training</h3>
+<div id="outline-container-org2accbe7" class="outline-3">
+<h3 id="org2accbe7"><span class="section-number-3">4.1.</span> Training</h3>
 <div class="outline-text-3" id="text-4-1">
 <ol class="org-ol">
 <li>Sample a ground truth \(x_{1}\) from dataset</li>
@@ -352,8 +352,8 @@ So now, we can describe the training and inference algorithm with flow matching.
 </ol>
 </div>
 </div>
-<div id="outline-container-org705fe79" class="outline-3">
-<h3 id="org705fe79"><span class="section-number-3">4.2.</span> Inference</h3>
+<div id="outline-container-orgce5fc05" class="outline-3">
+<h3 id="orgce5fc05"><span class="section-number-3">4.2.</span> Inference</h3>
 <div class="outline-text-3" id="text-4-2">
 <ol class="org-ol">
 <li>Sample an initial noise \(x_{0}\)</li>

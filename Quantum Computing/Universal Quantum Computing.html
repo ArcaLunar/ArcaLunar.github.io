@@ -227,20 +227,20 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7f18c2f">1. Motivation</a></li>
-<li><a href="#org01ed9f8">2. State Distance</a></li>
-<li><a href="#org79a58b3">3. Gate Distance</a>
+<li><a href="#orgccb37a3">1. Motivation</a></li>
+<li><a href="#org8e98abd">2. State Distance</a></li>
+<li><a href="#org1fe019f">3. Gate Distance</a>
 <ul>
-<li><a href="#orgffada60">3.1. Approximation of Gates</a></li>
+<li><a href="#org04e1644">3.1. Approximation of Gates</a></li>
 </ul>
 </li>
-<li><a href="#org5b16420">4. Universal Gate Set for Qubit Gates</a></li>
-<li><a href="#orgd14b2cd">5. Solovay-Kitaev Algorithm</a></li>
+<li><a href="#org610311c">4. Universal Gate Set for Qubit Gates</a></li>
+<li><a href="#org0342b59">5. Solovay-Kitaev Algorithm</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org7f18c2f" class="outline-2">
-<h2 id="org7f18c2f"><span class="section-number-2">1.</span> Motivation</h2>
+<div id="outline-container-orgccb37a3" class="outline-2">
+<h2 id="orgccb37a3"><span class="section-number-2">1.</span> Motivation</h2>
 <div class="outline-text-2" id="text-1">
 <dl class="org-dl">
 <dt>Universality</dt><dd>We say a set of gates is <i>universal</i>, if it can be used to generate any arbitrary computation.</dd>
@@ -251,10 +251,10 @@ Any legitimate unitary matrix is a proper quantum gate. However, just like class
 </p>
 </div>
 </div>
-<div id="outline-container-org01ed9f8" class="outline-2">
-<h2 id="org01ed9f8"><span class="section-number-2">2.</span> State Distance</h2>
+<div id="outline-container-org8e98abd" class="outline-2">
+<h2 id="org8e98abd"><span class="section-number-2">2.</span> State Distance</h2>
 <div class="outline-text-2" id="text-2">
-<div class="definition" id="org0ec7fdb">
+<div class="definition" id="org9e47dda">
 <p>
 Given states \(\ket{\psi}, \ket{\phi}\), their similarity is measured by <b>fidelity</b>
 </p>
@@ -268,7 +268,7 @@ The higher their fidelity is, the closer the states are. The <b>distance</b> bet
 </p>
 
 <p>
-\[ d(\ket{\psi}, \ket{\phi}) = \min_{\gamma} \| \ket{\psi} - e^{i\gamma}\ket{phi} \| \]
+\[ d(\ket{\psi}, \ket{\phi}) = \min_{\gamma} \| \ket{\psi} - e^{i\gamma}\ket{\phi} \| \]
 </p>
 
 <p>
@@ -289,28 +289,28 @@ Note the \(e^{i\gamma}\), since <span class="underline">states are equal up to a
 </div>
 </div>
 </div>
-<div id="outline-container-org79a58b3" class="outline-2">
-<h2 id="org79a58b3"><span class="section-number-2">3.</span> Gate Distance</h2>
+<div id="outline-container-org1fe019f" class="outline-2">
+<h2 id="org1fe019f"><span class="section-number-2">3.</span> Gate Distance</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Similarly, we can define distance between gates.
 </p>
 
-<div class="definition" id="orgb471a2e">
+<div class="definition" id="orgc4ba313">
 <p>
 Suppose gate \(U,V\), the distance between them is
 </p>
 
 <p>
-\[ d(U,V) = \max_{\ket{\psi}} d(V\ket{\psi}, U\ket{\psi}) = \max_{\ket{\psi}} \min_{\gamma} \| (V - e^{i\gamma}U) \ket{\psi} \| \]
+\[ d(V,U) = \max_{\ket{\psi}} d(V\ket{\psi}, U\ket{\psi}) = \max_{\ket{\psi}} \min_{\gamma} \| (V - e^{i\gamma}U) \ket{\psi} \| \]
 </p>
 
 </div>
 </div>
-<div id="outline-container-orgffada60" class="outline-3">
-<h3 id="orgffada60"><span class="section-number-3">3.1.</span> Approximation of Gates</h3>
+<div id="outline-container-org04e1644" class="outline-3">
+<h3 id="org04e1644"><span class="section-number-3">3.1.</span> Approximation of Gates</h3>
 <div class="outline-text-3" id="text-3-1">
-<div class="definition" id="org16b6267">
+<div class="definition" id="orga27dced">
 <p>
 A gate of \(U'\) is said to be \(\epsilon\)-close to gate \(U\), if \(d(U', U) \le \epsilon\).
 </p>
@@ -321,8 +321,8 @@ A gate of \(U'\) is said to be \(\epsilon\)-close to gate \(U\), if \(d(U', U) \
 </div>
 </div>
 </div>
-<div id="outline-container-org5b16420" class="outline-2">
-<h2 id="org5b16420"><span class="section-number-2">4.</span> Universal Gate Set for Qubit Gates</h2>
+<div id="outline-container-org610311c" class="outline-2">
+<h2 id="org610311c"><span class="section-number-2">4.</span> Universal Gate Set for Qubit Gates</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 The ultimate goal is: we want to find a small set of gates, such that any quantum computation can be well-approximated by a circuit consisting only of initializing qubits in \(\ket{0}\), <b>gates from this sets</b>, and measurement in the computational basis.
@@ -335,8 +335,8 @@ Out strategy is to divide-and-conquer: first find a set of <b>single-qubit</b> g
 <hr />
 </div>
 </div>
-<div id="outline-container-orgd14b2cd" class="outline-2">
-<h2 id="orgd14b2cd"><span class="section-number-2">5.</span> Solovay-Kitaev Algorithm</h2>
+<div id="outline-container-org0342b59" class="outline-2">
+<h2 id="org0342b59"><span class="section-number-2">5.</span> Solovay-Kitaev Algorithm</h2>
 <div class="outline-text-2" id="text-5">
 <div class="theorem">
 <p>
@@ -349,7 +349,7 @@ For any gate \(U\), given a (finite) universal set, there exists an algorithm th
 
 </div>
 
-<div class="note" id="org8ffe2b4">
+<div class="note" id="org82cc530">
 <p>
 <b>Compiling Quantum Circuits</b>
 </p>

@@ -226,13 +226,13 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org6baa3a2">1. Left-Factoring the Grammars</a>
+<li><a href="#org2f0796f">1. Left-Factoring the Grammars</a>
 <ul>
-<li><a href="#orgf6975db">1.1. Parsing table</a></li>
-<li><a href="#org1fde93b">1.2. Stack</a></li>
+<li><a href="#org96d302a">1.1. Parsing table</a></li>
+<li><a href="#org3bf22e6">1.2. Stack</a></li>
 </ul>
 </li>
-<li><a href="#orgf3c9529">2. First Sets</a></li>
+<li><a href="#org2075a2a">2. First Sets</a></li>
 </ul>
 </div>
 </div>
@@ -243,8 +243,8 @@ Like recursive rescent parsing, but parser can &ldquo;predict&rdquo; which produ
 <p>
 Predictive parsers accept \(LL(k)\) grammars, which means &ldquo;left-to-right&rdquo;, &ldquo;left-most derivation&rdquo; and &ldquo;\(k\)-tokens to lookahead&rdquo;. <b>In \(LL(k)\), at each step, only one choice of production.</b>
 </p>
-<div id="outline-container-org6baa3a2" class="outline-2">
-<h2 id="org6baa3a2"><span class="section-number-2">1.</span> Left-Factoring the Grammars</h2>
+<div id="outline-container-org2f0796f" class="outline-2">
+<h2 id="org2f0796f"><span class="section-number-2">1.</span> Left-Factoring the Grammars</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The goal is to eliminate common prefixes of terminals, by <b>extracting common prefixes to a production</b>. e.g., the following production
@@ -265,16 +265,16 @@ E &\to T\, X \\
 X &\to +E\, |\, \epsilon
 \end{split}
 </div>
-<div id="outline-container-orgf6975db" class="outline-3">
-<h3 id="orgf6975db"><span class="section-number-3">1.1.</span> Parsing table</h3>
+<div id="outline-container-org96d302a" class="outline-3">
+<h3 id="org96d302a"><span class="section-number-3">1.1.</span> Parsing table</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 The \(LL(1)\) parsing table has rows representing <i>current non-terminal</i> and columns representing <i>next token</i>, and the cell tells <i>which production to use for parsing</i>.
 </p>
 </div>
 </div>
-<div id="outline-container-org1fde93b" class="outline-3">
-<h3 id="org1fde93b"><span class="section-number-3">1.2.</span> Stack</h3>
+<div id="outline-container-org3bf22e6" class="outline-3">
+<h3 id="org3bf22e6"><span class="section-number-3">1.2.</span> Stack</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 We may also need a <i>stack</i> to record frontier of the parse tree, including <i>non-terminals</i> that have yet to be expanded, <i>terminals</i> that have yet to matched against the input. Top of stack always tells the leftmost pending terminal or non-terminal.
@@ -312,8 +312,8 @@ And we reject on reaching error state, accept on end of input and empty stack.
 </div>
 </div>
 </div>
-<div id="outline-container-orgf3c9529" class="outline-2">
-<h2 id="orgf3c9529"><span class="section-number-2">2.</span> First Sets</h2>
+<div id="outline-container-org2075a2a" class="outline-2">
+<h2 id="org2075a2a"><span class="section-number-2">2.</span> First Sets</h2>
 </div>
 </div>
 <div id="postamble" class="status">

@@ -212,6 +212,9 @@
 <script src="../.assets/foldable-lists.js"></script>
 <script src="../.assets/home.js"></script>
 <script src="../.assets/article.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous"/>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
 </head>
 <body>
 <div id="preamble" class="status">
@@ -220,7 +223,76 @@
 <div id="content" class="content">
 <h1 class="title">LTX2: Efficient Joint Audio-Visual Foundation Model</h1>
 <p class="article-desc">LTX2 is a foundation model for text-to-audio-video (T2AV) and text-image-to-audio-video (TI2AV) with the input image being the first frame of video.</p>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgf877df5">1. Video and Audio Latent Space</a>
+<ul>
+<li><a href="#org719950b">1.1. Video VAE</a>
+<ul>
+<li><a href="#orge2e161d">1.1.1. Spacial and Temporal Compression</a></li>
+<li><a href="#org2e8f330">1.1.2. Casual VAE</a></li>
+<li><a href="#org5f7ac16">1.1.3. Positional Embedding for Video Latent Space</a></li>
+</ul>
+</li>
+<li><a href="#orgfcfac9b">1.2. Audio VAE</a></li>
+</ul>
+</li>
+</ul>
 </div>
+</div>
+<div id="outline-container-orgf877df5" class="outline-2">
+<h2 id="orgf877df5"><span class="section-number-2">1.</span> Video and Audio Latent Space</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+LTX2 follows the latent diffusion architecture. It <b>decouples</b> the latent spaces of videos and audios. Speaking of latent spaces, it requires an <i>encoder</i> to map videos or audios into a latent tensor and a <i>decoder</i> to map the latent tensor back into videos or audios.
+</p>
+</div>
+<div id="outline-container-org719950b" class="outline-3">
+<h3 id="org719950b"><span class="section-number-3">1.1.</span> Video VAE</h3>
+<div class="outline-text-3" id="text-1-1">
+</div>
+<div id="outline-container-orge2e161d" class="outline-4">
+<h4 id="orge2e161d"><span class="section-number-4">1.1.1.</span> Spacial and Temporal Compression</h4>
+<div class="outline-text-4" id="text-1-1-1">
+<p>
+Videos need to be compressed at 3 dimensions: height, width, and <i>time</i><sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup>. Therefore, a video VAE encoder maps a video of shape \([B,3,T,H,W]\) into a latent tensor of shape \([B,C,t,h,w]\), where \(B\) is the batch size; \(T,H,W\) are duration (the number of frames), frame height, frame width respectively; \(C\) is the channel size in latent space (usually larger than \(3\) to capture more features); \(t,h,w\) are downsampled duration, height, and width by a certain factor such that \(t=T/r_{t}, h=H/r_{s}, w=W/r_{s}\)<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup>
+</p>
+</div>
+</div>
+<div id="outline-container-org2e8f330" class="outline-4">
+<h4 id="org2e8f330"><span class="section-number-4">1.1.2.</span> Casual VAE</h4>
+<div class="outline-text-4" id="text-1-1-2">
+<p>
+During convolution, kernels are only allows to inspect current and prior frames, to avoid information leakage from future frames.
+</p>
+</div>
+</div>
+<div id="outline-container-org5f7ac16" class="outline-4">
+<h4 id="org5f7ac16"><span class="section-number-4">1.1.3.</span> Positional Embedding for Video Latent Space</h4>
+<div class="outline-text-4" id="text-1-1-3">
+<p>
+As a video has 3 dimensions, therefore, <span class="underline">3D RoPE</span> is applied to \(t,h,w\) before the latent tensor is <i>sequentialized</i> and sent to Transformer blocks.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgfcfac9b" class="outline-3">
+<h3 id="orgfcfac9b"><span class="section-number-3">1.2.</span> Audio VAE</h3>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">The intuition is that, nearby frames may contain redundant information, therefore they can be compressed.</p></div></div>
+
+<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">Note here, factors are the same for height and width, but not for the time-axis.</p></div></div>
+
+
+</div>
+</div></div>
 <div id="postamble" class="status">
 <p class="date">Date: 2026-09-27 Sun</p>
 <p class="author">Author: ArcaLunar</p>

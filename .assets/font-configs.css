@@ -15,7 +15,7 @@
     Menlo, Consolas, monospace;
 
   /* Code blocks and inline code: pre, samp, code chrome. */
-  --font-code: "M+1Code Nerd Font", "LXGW Wenkai Mono", monospace;
+  --font-code: "Inconsolata", "LXGW Wenkai Mono", monospace;
 
   /* Small monospace labels in article pages (org tags, priorities, keys). */
   --font-label-mono: "Anthropic Mono Web", "LXGW Wenkai Mono", monospace;

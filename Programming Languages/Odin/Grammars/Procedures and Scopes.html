@@ -221,25 +221,25 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgcea4a76">1. Default Parameters and Named Arguments</a>
+<li><a href="#org85d88c2">1. Default Parameters and Named Arguments</a>
 <ul>
-<li><a href="#orga23d662">1.1. Immutable Reference By Default</a></li>
+<li><a href="#orga4bb363">1.1. Immutable Reference By Default</a></li>
 </ul>
 </li>
-<li><a href="#orga8d4db2">2. Multiple Return Values</a></li>
-<li><a href="#orgd6200ee">3. Named Return Values</a></li>
-<li><a href="#orgba139a9">4. Nested Procedures and Captured Variables</a>
+<li><a href="#org82e222e">2. Multiple Return Values</a></li>
+<li><a href="#orge2dac62">3. Named Return Values</a></li>
+<li><a href="#orgc48784c">4. Nested Procedures and Captured Variables</a>
 <ul>
-<li><a href="#org9780cfb">4.1. Static Variables within Procedures</a></li>
+<li><a href="#org001c4a0">4.1. Static Variables within Procedures</a></li>
 </ul>
 </li>
-<li><a href="#orga591b76">5. Explicit Overloading</a></li>
-<li><a href="#orgb4d060a">6. Run Procedures at Startup and Shutdown</a></li>
+<li><a href="#org9490f7e">5. Explicit Overloading</a></li>
+<li><a href="#org321cd61">6. Run Procedures at Startup and Shutdown</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcea4a76" class="outline-2">
-<h2 id="orgcea4a76"><span class="section-number-2">1.</span> Default Parameters and Named Arguments</h2>
+<div id="outline-container-org85d88c2" class="outline-2">
+<h2 id="org85d88c2"><span class="section-number-2">1.</span> Default Parameters and Named Arguments</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 We can give default value to parameters.
@@ -279,8 +279,8 @@ Note, <span class="underline">parameters are immutable</span>. To modify paramet
 To modify the data, we can pass as pointer.
 </p>
 </div>
-<div id="outline-container-orga23d662" class="outline-3">
-<h3 id="orga23d662"><span class="section-number-3">1.1.</span> Immutable Reference By Default</h3>
+<div id="outline-container-orga4bb363" class="outline-3">
+<h3 id="orga4bb363"><span class="section-number-3">1.1.</span> Immutable Reference By Default</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Note: <span class="underline">A parameter that is larger than 16 bytes</span> will automatically be passed as an immutable reference.
@@ -288,8 +288,8 @@ Note: <span class="underline">A parameter that is larger than 16 bytes</span> wi
 </div>
 </div>
 </div>
-<div id="outline-container-orga8d4db2" class="outline-2">
-<h2 id="orga8d4db2"><span class="section-number-2">2.</span> Multiple Return Values</h2>
+<div id="outline-container-org82e222e" class="outline-2">
+<h2 id="org82e222e"><span class="section-number-2">2.</span> Multiple Return Values</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Return as a tuple.
@@ -315,8 +315,8 @@ By default, return values can be ignored. If you want to force users to handle r
 </div>
 </div>
 </div>
-<div id="outline-container-orgd6200ee" class="outline-2">
-<h2 id="orgd6200ee"><span class="section-number-2">3.</span> Named Return Values</h2>
+<div id="outline-container-orge2dac62" class="outline-2">
+<h2 id="orge2dac62"><span class="section-number-2">3.</span> Named Return Values</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 We can give names to return values, they act like normal variables pre-declared.
@@ -336,15 +336,15 @@ We can give names to return values, they act like normal variables pre-declared.
 </div>
 </div>
 </div>
-<div id="outline-container-orgba139a9" class="outline-2">
-<h2 id="orgba139a9"><span class="section-number-2">4.</span> Nested Procedures and Captured Variables</h2>
+<div id="outline-container-orgc48784c" class="outline-2">
+<h2 id="orgc48784c"><span class="section-number-2">4.</span> Nested Procedures and Captured Variables</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 We can declare a procedure within a procedure. Such procedures can use <span class="underline">global variables and constants</span>, but not <span class="underline">variables declared locally in parental procedure</span>.
 </p>
 </div>
-<div id="outline-container-org9780cfb" class="outline-3">
-<h3 id="org9780cfb"><span class="section-number-3">4.1.</span> Static Variables within Procedures</h3>
+<div id="outline-container-org001c4a0" class="outline-3">
+<h3 id="org001c4a0"><span class="section-number-3">4.1.</span> Static Variables within Procedures</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 We can declare static variables within procedures with <code>@static</code> tag.
@@ -361,8 +361,8 @@ A static variable bahaves like a global variable, but it&rsquo;s only accessible
 </div>
 </div>
 </div>
-<div id="outline-container-orga591b76" class="outline-2">
-<h2 id="orga591b76"><span class="section-number-2">5.</span> Explicit Overloading</h2>
+<div id="outline-container-org9490f7e" class="outline-2">
+<h2 id="org9490f7e"><span class="section-number-2">5.</span> Explicit Overloading</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 We can use explicit overloading to make 2 or more procedures exist under the same name. Note in the following example how <code>length</code> procedure is declared
@@ -385,8 +385,8 @@ We can use explicit overloading to make 2 or more procedures exist under the sam
 </div>
 </div>
 </div>
-<div id="outline-container-orgb4d060a" class="outline-2">
-<h2 id="orgb4d060a"><span class="section-number-2">6.</span> Run Procedures at Startup and Shutdown</h2>
+<div id="outline-container-org321cd61" class="outline-2">
+<h2 id="org321cd61"><span class="section-number-2">6.</span> Run Procedures at Startup and Shutdown</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 Put <code>@init</code> before the startup procedure and <code>@fini</code> before ending procedure.

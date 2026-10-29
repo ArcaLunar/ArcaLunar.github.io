@@ -224,18 +224,18 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org36c2237">1. Environment and Frames</a></li>
-<li><a href="#org13feaeb">2. Understanding Closure in Scheme</a>
+<li><a href="#orge32b5a2">1. Environment and Frames</a></li>
+<li><a href="#org18b9f10">2. Understanding Closure in Scheme</a>
 <ul>
-<li><a href="#org81a58f2">2.1. Creation</a></li>
-<li><a href="#org4d20493">2.2. Invocation</a></li>
+<li><a href="#org8bae093">2.1. Creation</a></li>
+<li><a href="#org838bbca">2.2. Invocation</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org36c2237" class="outline-2">
-<h2 id="org36c2237"><span class="section-number-2">1.</span> Environment and Frames</h2>
+<div id="outline-container-orge32b5a2" class="outline-2">
+<h2 id="orge32b5a2"><span class="section-number-2">1.</span> Environment and Frames</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 In Scheme runtime, <b>environment</b> records the mapping between variable names and values. An environment consists of a chain of <b>frames</b> where:
@@ -252,15 +252,15 @@ When Scheme wants to find a variable, it starts from the current frame, all the 
 </p>
 </div>
 </div>
-<div id="outline-container-org13feaeb" class="outline-2">
-<h2 id="org13feaeb"><span class="section-number-2">2.</span> Understanding Closure in Scheme</h2>
+<div id="outline-container-org18b9f10" class="outline-2">
+<h2 id="org18b9f10"><span class="section-number-2">2.</span> Understanding Closure in Scheme</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 To understand closures&rsquo; behaviours, we have to investigate what happens at the time of its creation and its invocation.
 </p>
 </div>
-<div id="outline-container-org81a58f2" class="outline-3">
-<h3 id="org81a58f2"><span class="section-number-3">2.1.</span> Creation</h3>
+<div id="outline-container-org8bae093" class="outline-3">
+<h3 id="org8bae093"><span class="section-number-3">2.1.</span> Creation</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 When the closure is created through <code>lambda</code> expressions, Scheme does not execute the function body. Instead, it generates a <b>procedure object</b> that contains:
@@ -276,8 +276,8 @@ So closure is just code + environment.
 </p>
 </div>
 </div>
-<div id="outline-container-org4d20493" class="outline-3">
-<h3 id="org4d20493"><span class="section-number-3">2.2.</span> Invocation</h3>
+<div id="outline-container-org838bbca" class="outline-3">
+<h3 id="org838bbca"><span class="section-number-3">2.2.</span> Invocation</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 Upon invocation, Scheme

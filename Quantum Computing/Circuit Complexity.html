@@ -227,23 +227,23 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7b88c7e">1. Quantum Circuit Complexity</a></li>
-<li><a href="#org94d04f7">2. Query Complexity</a>
+<li><a href="#org8e9a281">1. Quantum Circuit Complexity</a></li>
+<li><a href="#org407a6c1">2. Query Complexity</a>
 <ul>
-<li><a href="#org0253594">2.1. Oracle Model and Ancilla Qubits</a></li>
+<li><a href="#orga8f7355">2.1. Oracle Model and Ancilla Qubits</a></li>
 </ul>
 </li>
-<li><a href="#org5de45b3">3. Deutsch-Jozsa Algorithm</a>
+<li><a href="#org0ed93f0">3. Deutsch-Jozsa Algorithm</a>
 <ul>
-<li><a href="#org7720d77">3.1. The Phase Kick-Back Trick</a></li>
-<li><a href="#orgc90fa84">3.2. The Algorithm</a></li>
+<li><a href="#orga15e357">3.1. The Phase Kick-Back Trick</a></li>
+<li><a href="#org33db457">3.2. The Algorithm</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org7b88c7e" class="outline-2">
-<h2 id="org7b88c7e"><span class="section-number-2">1.</span> Quantum Circuit Complexity</h2>
+<div id="outline-container-org8e9a281" class="outline-2">
+<h2 id="org8e9a281"><span class="section-number-2">1.</span> Quantum Circuit Complexity</h2>
 <div class="outline-text-2" id="text-1">
 <dl class="org-dl">
 <dt>Quantum Circuit Complexity</dt><dd>is the (minimum) number of elementary operations required to compile a quantum circuit. Say, if expressing a quantum circuit \(C\) requires \(N\) elementary circuit, i.e., \(C=e_{1}e_{2}\dots e_{N}\), then the circuit complexity is \(N\).</dd>
@@ -254,8 +254,8 @@ From the definition, we can see that quantum circuit complexity simply models th
 </p>
 </div>
 </div>
-<div id="outline-container-org94d04f7" class="outline-2">
-<h2 id="org94d04f7"><span class="section-number-2">2.</span> Query Complexity</h2>
+<div id="outline-container-org407a6c1" class="outline-2">
+<h2 id="org407a6c1"><span class="section-number-2">2.</span> Query Complexity</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Sometimes, we use <b>query complexity</b> to further abstract quantum circuit complexity and form a pure mathematical model.
@@ -275,8 +275,8 @@ To do this, we abstract like this: suppose we want to know the properties of an 
 Here, we only care about <i>query complexity</i>, since oracle complexity is more related to hardware implementation.
 </p>
 </div>
-<div id="outline-container-org0253594" class="outline-3">
-<h3 id="org0253594"><span class="section-number-3">2.1.</span> Oracle Model and Ancilla Qubits</h3>
+<div id="outline-container-orga8f7355" class="outline-3">
+<h3 id="orga8f7355"><span class="section-number-3">2.1.</span> Oracle Model and Ancilla Qubits</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 We want to accelerate using quantum computing. However, quantum computing requires gates to be <b>unitary</b> (therefore <b>reversible</b>). To make any classic function \(f:\{0,1,\dots,M-1\}\mapsto\{0,1,\dots,N-1\}\) reversible, we introduce <b>ancilla qubit</b> \(\ket{q}\) to model the oracle<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup> \(O_{f}\)
@@ -292,10 +292,10 @@ where \(q \oplus f(x) := q + f(x) \mod N\) denotes modulo-add. Note the tensor p
 </div>
 </div>
 </div>
-<div id="outline-container-org5de45b3" class="outline-2">
-<h2 id="org5de45b3"><span class="section-number-2">3.</span> Deutsch-Jozsa Algorithm</h2>
+<div id="outline-container-org0ed93f0" class="outline-2">
+<h2 id="org0ed93f0"><span class="section-number-2">3.</span> Deutsch-Jozsa Algorithm</h2>
 <div class="outline-text-2" id="text-3">
-<div class="note" id="orgeeec264">
+<div class="note" id="org814b825">
 <p>
 <b>The Deutsch Game</b>
 </p>
@@ -314,8 +314,8 @@ The player is given an <b>unknown</b> \(f\) which is guaranteed to be either con
 In classic settings, the above problems requires \(2^{n-1}+1\) queries in worst case. However, using quantum computing, we can answer this in just 1 query.
 </p>
 </div>
-<div id="outline-container-org7720d77" class="outline-3">
-<h3 id="org7720d77"><span class="section-number-3">3.1.</span> The Phase Kick-Back Trick</h3>
+<div id="outline-container-orga15e357" class="outline-3">
+<h3 id="orga15e357"><span class="section-number-3">3.1.</span> The Phase Kick-Back Trick</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 First, let&rsquo;s introduce the phase kick-base trick. We initialize the ancilla qubit \(\ket{q}\) to \(\ket{-}=\frac{1}{\sqrt{2}}(\ket{0}-\ket{1})\). And by expanding, we know that
@@ -350,8 +350,8 @@ Therefore, the observable is <b>independent</b> from the ancilla qubit \(\ket{q}
 </p>
 </div>
 </div>
-<div id="outline-container-orgc90fa84" class="outline-3">
-<h3 id="orgc90fa84"><span class="section-number-3">3.2.</span> The Algorithm</h3>
+<div id="outline-container-org33db457" class="outline-3">
+<h3 id="org33db457"><span class="section-number-3">3.2.</span> The Algorithm</h3>
 <div class="outline-text-3" id="text-3-2">
 <ol class="org-ol">
 <li>We first initialize all \(n\) qubits to \(\ket{0}^{\otimes n}\)<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup>.</li>
@@ -365,7 +365,7 @@ Therefore, the observable is <b>independent</b> from the ancilla qubit \(\ket{q}
 Then, output constant if the amplitude of \(\ket{00\dots 0}\) is \(1\), otherwise balanced (and in this case, the amplitude must be \(0\)).
 </p>
 
-<div class="proof" id="orgdec59b3">
+<div class="proof" id="orgdc982c1">
 <p>
 How it works?
 </p>
