@@ -13,7 +13,6 @@ import { headingAnchors } from "./src/lib/heading-anchors"
 
 export default defineConfig({
   site: "https://arcalunar.github.io",
-  base: "/astro",
   compressHTML: true,
   prefetch: { prefetchAll: true },
   integrations: [
