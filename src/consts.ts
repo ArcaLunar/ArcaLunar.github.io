@@ -3,6 +3,7 @@ import Email from "@/assets/icons/email.svg"
 import GitHub from "@/assets/icons/github.svg"
 import RSS from "@/assets/icons/rss.svg"
 import Twitter from "@/assets/icons/twitter.svg"
+import { withBase } from "@/lib/utils"
 
 export const SITE = {
   title: "astro-erudite",
@@ -14,14 +15,12 @@ export const SITE = {
 } as const
 
 export const NAVIGATION = [
-  { href: "/blog", label: "Blog" },
-  { href: "/projects", label: "Projects" },
-  { href: "/authors", label: "Authors" },
+  { href: withBase("/blog"), label: "Blog" },
+  { href: withBase("/projects"), label: "Projects" },
+  { href: withBase("/authors"), label: "Authors" },
 ]
 
 export const SOCIALS: { href: string; label: string; icon: SvgComponent }[] = [
-  { href: "https://github.com/jktrn", label: "GitHub", icon: GitHub },
-  { href: "https://twitter.com/enscrbe", label: "Twitter", icon: Twitter },
-  { href: "mailto:jason@enscribe.dev", label: "Email", icon: Email },
-  { href: "/rss.xml", label: "RSS", icon: RSS },
+  { href: "https://github.com/ArcaLunar", label: "GitHub", icon: GitHub },
+  // { href: "/rss.xml", label: "RSS", icon: RSS },
 ]
