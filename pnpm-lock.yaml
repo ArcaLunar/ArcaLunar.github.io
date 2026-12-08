@@ -38,9 +38,6 @@ importers:
       hastscript:
         specifier: ^9.0.1
         version: 9.0.3
-      satteri:
-        specifier: ^0.11.7
-        version: 0.11.7
       satteri-expressive-code:
         specifier: ^0.1.15
         version: 0.1.32(satteri@0.11.7)
