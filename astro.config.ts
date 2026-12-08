@@ -12,7 +12,8 @@ import { headingNamespace } from "./src/lib/heading-namespace"
 import { headingAnchors } from "./src/lib/heading-anchors"
 
 export default defineConfig({
-  site: "https://astro-erudite.vercel.app",
+  site: "https://arcalunar.github.io",
+  base: "/astro",
   compressHTML: true,
   prefetch: { prefetchAll: true },
   integrations: [
