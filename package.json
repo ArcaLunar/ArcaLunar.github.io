@@ -14,18 +14,18 @@
     "format:check": "biome format ."
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.3.2",
+    "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/rss": "^4.0.18",
     "@astrojs/sitemap": "^3.7.3",
-    "@expressive-code/plugin-collapsible-sections": "^0.42.0",
-    "@expressive-code/plugin-line-numbers": "^0.42.0",
-    "astro": "^7.0.2",
+    "@expressive-code/plugin-collapsible-sections": "^0.44.4",
+    "@expressive-code/plugin-line-numbers": "^0.44.4",
+    "astro": "^7.5.0",
     "github-slugger": "^2.0.0",
     "hast-util-select": "^6.0.4",
     "hast-util-to-html": "^9.0.5",
     "hastscript": "^9.0.1",
     "satteri-expressive-code": "^0.1.15",
-    "temml": "^0.13.3"
+    "temml": "^0.14.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
